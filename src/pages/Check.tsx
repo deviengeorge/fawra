@@ -9,6 +9,8 @@ import { Receipt } from '../components/Receipt';
 import { date } from '../lib/format';
 import { computeBill, type BillLine } from '../lib/money';
 import { running } from '../lib/session';
+import { shareText } from '../lib/share';
+import { summaryText } from '../lib/summary';
 import { useStore } from '../store';
 
 export function Check() {
@@ -17,6 +19,7 @@ export function Check() {
   const navigate = useNavigate();
   const [paying, setPaying] = useState(false);
   const [receipt, setReceipt] = useState<BillLine | null>(null);
+  const [copied, setCopied] = useState(false);
   const session = data.sessions.find((s) => s.id === id);
 
   if (!session) return <Navigate to="/" replace />;
@@ -56,6 +59,9 @@ export function Check() {
         <span>المتجمع</span><b>{bill.collected} ج</b>
       </div>
       </div>
+
+      <button onClick={async () => setCopied(await shareText(summaryText(session, bill)))}>ابعت الملخص للجروب</button>
+      {copied && <p role="status">الملخص اتنسخ، الزقه في الجروب</p>}
 
       {!paid && (
         <>

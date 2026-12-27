@@ -32,3 +32,17 @@ export async function shareFile(file: File) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+/** True when the text went to the clipboard instead of a share sheet. */
+export async function shareText(text: string) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      return false;
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') return false;
+    }
+  }
+  await navigator.clipboard.writeText(text);
+  return true;
+}

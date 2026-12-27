@@ -22,3 +22,12 @@ test('receipt is available before paying', async ({ page }) => {
   await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click();
   await expect(dialog(page)).toContainText('60 ج');
 });
+
+test('group summary is one message', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await oneHour(page);
+  await button(page, 'ابعت الملخص للجروب').click();
+  await expect(page.getByRole('status')).toHaveText('الملخص اتنسخ، الزقه في الجروب');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('علي: 60 ج');
+});
