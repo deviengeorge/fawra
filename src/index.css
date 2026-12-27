@@ -25,7 +25,6 @@ button.danger { background: var(--live); color: #fff; }
 
 input { color: var(--ink); background: var(--strap); border: 0; border-radius: 2px; padding: .65rem .8rem; min-width: 0; width: 100%; caret-color: var(--field); }
 input.price { width: 6rem; flex: none; }
-input[type='file'] { background: transparent; color: inherit; padding-inline: 0; }
 label { display: flex; flex-direction: column; gap: .3rem; font-size: .875rem; }
 label em { color: var(--clock); font-style: normal; }
 form, fieldset { display: flex; flex-direction: column; gap: .6rem; }
@@ -46,7 +45,6 @@ fieldset { border: 0; border-block-start: 2px solid var(--field-line); margin: 0
 .card.big strong { font-size: 2rem; }
 .card.big > span { color: var(--ink); }
 .money { font: 800 1.75rem var(--display); background: var(--field); color: #fff; padding-inline: .7rem; font-variant-numeric: tabular-nums; }
-.card.file { background: transparent; color: var(--text); clip-path: none; box-shadow: inset 0 0 0 1.5px var(--field-line); }
 
 ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
 li { display: flex; align-items: center; gap: .5rem; background: var(--field-deep); padding: .4rem .5rem .4rem .8rem; }
@@ -142,7 +140,6 @@ button svg { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
 .card.fixture .kickoff { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink); font: 800 1rem var(--display); }
 .kickoff svg { width: 2.25rem; height: 2.25rem; }
 
-input[type='file']::file-selector-button { font: 700 1rem var(--display); background: var(--strap); color: var(--ink); border: 0; border-radius: 2px; padding: .5rem 1rem; margin-inline-end: .75rem; cursor: pointer; }
 
 .card.next { flex-direction: row; align-items: center; justify-content: space-between; }
 .card.next svg { width: 1.75rem; height: 1.75rem; }
@@ -150,4 +147,7 @@ input[type='file']::file-selector-button { font: 700 1rem var(--display); backgr
 .chip strong { overflow-wrap: break-word; line-height: 1.35; }
 .chip small { min-width: 2.75rem; }
 button.remove { width: 2.75rem; padding: 0; }
+.file { position: relative; align-items: center; justify-content: center; min-height: 3rem; font: 700 1.1rem var(--display); box-shadow: inset 0 0 0 1.5px var(--field-line); cursor: pointer; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid var(--clock); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
