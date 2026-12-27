@@ -219,3 +219,9 @@ test('people who never played are one line on the check', async ({ page }) => {
   await expect(card(page, 'عمر')).toHaveCount(0);
   await expect(page.getByText('ما لعبوش: عمر')).toBeVisible();
 });
+
+test('confirming payment does not look like a delete', async ({ page }) => {
+  await oneHour(page);
+  await button(page, 'تم الدفع').click();
+  await expect(button(page, 'أيوه، اتدفع')).toHaveClass('go');
+});

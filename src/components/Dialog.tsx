@@ -41,11 +41,11 @@ export function Dialog({ title, onClose, alert = !onClose, x = true, children }:
   );
 }
 
-export function Confirm({ title, yes, onYes, onClose }: { title: string; yes: string; onYes: () => void; onClose: () => void }) {
+export function Confirm({ title, yes, tone = 'danger', onYes, onClose }: { title: string; yes: string; tone?: 'danger' | 'go'; onYes: () => void; onClose: () => void }) {
   return (
     <Dialog title={title} onClose={onClose} alert x={false}>
       <div className="confirm">
-        <button className="danger" onClick={() => { onClose(); onYes(); }}>{yes}</button>
+        <button className={tone} onClick={() => { onClose(); onYes(); }}>{yes}</button>
         <Radix.Close className="ghost">إقفل</Radix.Close>
       </div>
     </Dialog>

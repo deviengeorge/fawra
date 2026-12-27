@@ -143,7 +143,7 @@ export function Check() {
       )}
       {paying && (
         <Confirm
-          title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" onClose={() => setPaying(false)}
+          title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" tone="go" onClose={() => setPaying(false)}
           onYes={() => updateSession(session.id, (s) => ({ ...s, status: 'paid' }))}
         />
       )}
