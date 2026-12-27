@@ -184,3 +184,15 @@ test('playing on after a typed check drops the typed number', async ({ page }) =
   await at(page, 120);
   await expect(chip(page, 'علي')).toContainText('120 ج');
 });
+
+test('the shop number cannot be below the orders', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, /^بيبسي/).click();
+  await dialog(page).getByRole('button', { name: /علي/ }).click();
+  await button(page, 'تمام').click();
+  await button(page, 'الحساب').click();
+  await button(page, 'التشيك طلع رقم تاني؟').click();
+  await dialog(page).getByRole('spinbutton').fill('5');
+  await button(page, 'احفظ').click();
+  await expect(dialog(page)).toBeVisible();
+});

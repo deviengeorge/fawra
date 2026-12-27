@@ -107,7 +107,7 @@ export function Check() {
             updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
             setActual(null);
           }}>
-            <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={0} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
+            <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={session.orders.reduce((sum, o) => sum + o.price, 0)} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
             <button>احفظ</button>
           </form>
         </Dialog>
