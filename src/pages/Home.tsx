@@ -55,7 +55,7 @@ export function Home() {
       {stats && (
         <div className="tiles">
           <Link className="card" to="/history">
-            <span>مصاريف الشهر ده</span>
+            <span>مصاريف الشلة الشهر ده</span>
             <strong>{stats.spent} ج</strong>
           </Link>
           {stats.top && (
