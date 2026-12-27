@@ -34,6 +34,7 @@ python scripts/og.py   # redraw public/og.png (needs Python Playwright)
 - `src/lib/`: pure logic, no React (`money`, `session`, `storage`, `share`)
 - `src/store.tsx`: all data, saved to `localStorage` key `ps-room`
 - `src/pages/`, `src/components/`: UI. `Dialog.tsx` wraps Radix Dialog
+- `src/index.css`: app styles. Tailwind v4: tokens in `@theme`, shared shapes in `@layer components`, one-off layout as utilities on the 4px scale
 - `index.html` + `src/landing.css`: static landing, no React
 - `src/styles/theme.css`: color tokens shared by app and landing
 

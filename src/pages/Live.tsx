@@ -122,7 +122,7 @@ function Board({ session }: { session: Session }) {
         />
       </div>
       {idle(line.id) && (
-        <button className="ghost remove" aria-label={`شيل ${line.name}`} onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}><Icon name="close" /></button>
+        <button className="ghost w-11 px-0" aria-label={`شيل ${line.name}`} onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}><Icon name="close" /></button>
       )}
     </motion.div>
   );
@@ -145,13 +145,13 @@ function Board({ session }: { session: Session }) {
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
       </button>
 
-      <h2>في الملعب</h2>
-      <div className="squad pitch">
+      <h2>في الملعب <small><bdi>{pitch.length} من 4</bdi></small></h2>
+      <div className="pitch">
         {pitch.map(player)}
         {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
       </div>
       <h2>على الدكة</h2>
-      <div className="squad bench">
+      <div className="bench">
         {bench.map(player)}
         <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
       </div>
@@ -159,9 +159,9 @@ function Board({ session }: { session: Session }) {
       {session.players.length > 0 && (
         <>
           <h2>الطلبات</h2>
-          <div className="items">
+          <div className="grid2">
             {session.room.items.map((item) => (
-              <button key={item.id} className="ghost" onClick={() => setOrdering(item)}>{item.name} · {item.price} ج</button>
+              <button key={item.id} className="ghost justify-between" onClick={() => setOrdering(item)}>{item.name} <span className="text-soft">{item.price} ج</span></button>
             ))}
             <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>+ حاجة تانية</button>
           </div>
@@ -170,9 +170,9 @@ function Board({ session }: { session: Session }) {
       <ul>
         <AnimatePresence>
           {session.orders.map((o) => (
-            <motion.li key={o.id} layout initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
-              <span>{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
-              <button className="ghost" aria-label="امسح الطلب" onClick={() => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}><Icon name="close" /></button>
+            <motion.li className="flex items-center gap-2 rounded-row bg-deep py-1 ps-4 pe-1" key={o.id} layout initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
+              <span className="flex-1">{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
+              <button className="icon" aria-label="امسح الطلب" onClick={() => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}><Icon name="close" /></button>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -183,7 +183,7 @@ function Board({ session }: { session: Session }) {
         </button>
       )}
 
-      <div className="row end">
+      <div className="stack mt-6">
         {!checkInBar && <button onClick={toCheck}>الحساب</button>}
         <button className="ghost" onClick={() => setDiscarding(true)}>إلغاء القعدة</button>
       </div>
@@ -221,7 +221,7 @@ function Board({ session }: { session: Session }) {
             {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}><Avatar id={p.id} />+ {p.name}</button>)}
           </div>
           <form className="row" onSubmit={createAndJoin}>
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
+            <input className="flex-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
             <button>ضيف</button>
           </form>
         </Dialog>
@@ -246,12 +246,12 @@ function Board({ session }: { session: Session }) {
               const taken = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name);
               const count = taken.length;
               return (
-                <span className="stepper" role="group" aria-label={p.name} key={p.id}>
+                <span className="flex gap-1" role="group" aria-label={p.name} key={p.id}>
                   <button className={count ? 'toggle on' : 'ghost'} onClick={() =>
                     patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
                   }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
                   {count > 0 && (
-                    <button className="ghost" aria-label="شيل واحد" onClick={() =>
+                    <button className="ghost w-tap px-0" aria-label="شيل واحد" onClick={() =>
                       patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
                     }>−</button>
                   )}

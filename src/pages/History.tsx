@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Avatar } from '../components/Avatar';
 import { date } from '../lib/format';
 import { computeBill } from '../lib/money';
 import { useStore } from '../store';
@@ -10,15 +11,20 @@ export function History() {
     <>
       <h1>السجل</h1>
       {paid.length === 0 && <p className="muted">لسه مفيش قعدات مدفوعة</p>}
-      {paid.map((s) => (
-        <Link className="card" key={s.id} to={`/check/${s.id}`}>
-          <div className="row"><strong>{s.room.name}</strong><b className="money">{computeBill(s, 0).collected} ج</b></div>
-          <span>{date(s.createdAt)}</span>
-          {!!s.paidIds?.length && computeBill(s, 0).lines.some((l) => l.total > 0 && !s.paidIds!.includes(l.id)) && (
-            <span>لسه في ناس ما دفعتش</span>
-          )}
-        </Link>
-      ))}
+      {paid.map((s) => {
+        const bill = computeBill(s, 0);
+        const owing = !!s.paidIds?.length && bill.lines.some((l) => l.total > 0 && !s.paidIds!.includes(l.id));
+        return (
+          <Link className="card" key={s.id} to={`/check/${s.id}`}>
+            <div className="row"><strong>{s.room.name}</strong><b className="money">{bill.collected} ج</b></div>
+            <div className="row">
+              <span className="meta">{date(s.createdAt)}</span>
+              <span className="flex -space-x-2 space-x-reverse">{bill.lines.filter((l) => l.total > 0).map((l) => <Avatar key={l.id} id={l.id} />)}</span>
+            </div>
+            {owing && <span className="self-start rounded-full bg-clock px-3 text-label font-bold">لسه في ناس ما دفعتش</span>}
+          </Link>
+        );
+      })}
     </>
   );
 }

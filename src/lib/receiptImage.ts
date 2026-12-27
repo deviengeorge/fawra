@@ -1,0 +1,74 @@
+import { clock, date } from './format';
+import type { BillLine } from './money';
+import type { Session } from './types';
+
+const W = 360;
+const SCALE = 3;
+const HEAD = 100;
+const WHO = 80;
+const ROW = 38;
+const SUM = 76;
+const display = (px: number) => `800 ${px}px 'Changa Variable'`;
+const body = (px: number, weight = 400) => `${weight} ${px}px 'Alexandria Variable'`;
+
+/** Drawn straight on a canvas: DOM screenshots (foreignObject) fail on phone browsers. */
+export async function receiptImage(session: Session, line: BillLine, avatar: string) {
+  const rows: [string, string][] = [
+    ['وقت السنجل', clock(line.singleMs)],
+    ['وقت المالتي', clock(line.multiMs)],
+    ['حساب اللعب', `${line.play} ج`],
+    ...line.items.map((o): [string, string] => [o.name, `${o.price} ج`]),
+  ];
+  // Arabic and Latin are separate font files, each fetched only when asked for its own text
+  const sample = `فورة صفارة النهاية الإجمالي ${session.room.name} ${line.name} ${rows.join(' ')} 0123456789`;
+  await Promise.all([display(20), body(14), body(14, 700)].map((f) => document.fonts.load(f, sample)));
+  const robot = new Image();
+  robot.src = avatar;
+  await robot.decode();
+
+  const height = HEAD + WHO + rows.length * ROW + 16 + SUM;
+  const canvas = document.createElement('canvas');
+  canvas.width = W * SCALE;
+  canvas.height = height * SCALE;
+  const ctx = canvas.getContext('2d')!;
+  ctx.scale(SCALE, SCALE);
+  ctx.direction = 'rtl';
+  ctx.textBaseline = 'middle';
+  const css = getComputedStyle(document.documentElement);
+  const color = (name: string) => css.getPropertyValue(`--${name}`).trim();
+  const box = (y: number, h: number, fill: string) => {
+    ctx.fillStyle = color(fill);
+    ctx.fillRect(0, y, W, h);
+  };
+  // 'right' is the reading start in Arabic
+  const text = (value: string, y: number, font: string, fill: string, side: 'right' | 'left' = 'right', inset = 20, max = W - 40) => {
+    ctx.font = font;
+    ctx.fillStyle = color(fill);
+    ctx.textAlign = side;
+    ctx.fillText(value, side === 'right' ? W - inset : inset, y, max);
+  };
+
+  box(0, height, 'strap');
+  box(0, HEAD, 'field');
+  text('فورة · صفارة النهاية', 24, body(13), 'soft');
+  text(session.room.name, 53, display(24), 'text');
+  text(date(session.createdAt), 80, body(13), 'soft');
+
+  ctx.drawImage(robot, W - 68, HEAD + 16, 48, 48);
+  text(line.name, HEAD + 42, display(36), 'ink', 'right', 80, W - 100);
+
+  rows.forEach(([label, value], i) => {
+    const y = HEAD + WHO + i * ROW;
+    text(label, y + ROW / 2, body(15), 'ink', 'right', 20, 220);
+    text(value, y + ROW / 2, body(15, 700), 'ink', 'left');
+    box(y + ROW - 1, 1, 'rule');
+  });
+
+  box(height - SUM, SUM, 'field');
+  text('الإجمالي', height - SUM / 2, body(16, 700), 'text');
+  text(`${line.total} ج`, height - SUM / 2 + 5, display(40), 'text', 'left');
+
+  const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
+  if (!blob) throw new Error('render failed');
+  return new File([blob], `receipt-${line.name}.png`, { type: 'image/png' });
+}

@@ -6,7 +6,7 @@
 - App: https://hesab-elroom.vercel.app/app/
 - Modes: 1-2 players = single price, 3-4 players = multi price, per room per hour
 - Each share is rounded up to a whole Egyptian pound
-- Receipts: PNG or PDF, shared through the phone share sheet (for example WhatsApp)
+- Receipts: image or text message, shared through the phone share sheet (for example WhatsApp)
 
 ## أسئلة
 

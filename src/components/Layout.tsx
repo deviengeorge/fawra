@@ -1,4 +1,5 @@
 import { MotionConfig, motion } from 'motion/react';
+import { useLayoutEffect } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { Icon } from './Icon';
 import { Backup } from '../pages/Backup';
@@ -19,6 +20,8 @@ const NAV = [
 
 export function Layout() {
   const location = useLocation();
+  // a new screen starts at its top, not where the last one was scrolled to
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
   return (
     <MotionConfig reducedMotion="user">
       {/* enter animation only: AnimatePresence exit got stuck on the old page */}

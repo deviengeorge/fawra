@@ -40,7 +40,7 @@ export function Players() {
     <>
       <h1>الزباين</h1>
       <form className="row" onSubmit={add}>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
+        <input className="flex-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
         <button>ضيف</button>
       </form>
       {taken(name) && <p className="error">الاسم موجود</p>}
@@ -48,9 +48,9 @@ export function Players() {
       <ul>
         <AnimatePresence>
           {data.players.map((p) => (
-            <motion.li key={p.id} layout initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ opacity: 0, x: 60 }}>
+            <motion.li className="flex items-center gap-3 rounded-row bg-deep py-2 ps-4 pe-2" key={p.id} layout initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ opacity: 0, x: 60 }}>
               <Avatar id={p.id} />
-              <span>{p.name}</span>
+              <span className="min-w-0 flex-1 font-display text-title font-bold wrap-anywhere">{p.name}</span>
               <button className="icon" aria-label="عدّل" onClick={() => setEditing(p)}><Icon name="edit" /></button>
               <button className="icon trash" aria-label="امسح" onClick={() => setRemoving(p)}><Icon name="trash" /></button>
             </motion.li>

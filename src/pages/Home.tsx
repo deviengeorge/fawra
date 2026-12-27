@@ -42,7 +42,7 @@ export function Home() {
             {data.rooms.map((room) => (
               <button key={room.id} className="card fixture" onClick={() => start(room)}>
                 <strong>{room.name}</strong>
-                <span className="prices">
+                <span className="chips col-start-1">
                   <span>سنجل <b>{room.singlePrice} ج</b></span>
                   <span>مالتي <b>{room.multiPrice} ج</b></span>
                 </span>
@@ -53,14 +53,14 @@ export function Home() {
         </>
       )}
       {stats && (
-        <div className="tiles">
+        <div className="tiles mt-2">
           <Link className="card" to="/history">
-            <span>مصاريف الشلة الشهر ده</span>
+            <span className="meta">مصاريف الشلة الشهر ده</span>
             <strong>{stats.spent} ج</strong>
           </Link>
           {stats.top && (
             <Link className="card" to="/players">
-              <span>أكتر واحد لعب</span>
+              <span className="meta">أكتر واحد لعب</span>
               <strong><Avatar id={stats.top.id} /> {stats.top.name}</strong>
             </Link>
           )}
@@ -84,7 +84,7 @@ function LiveWidget({ session }: { session: Session }) {
         <Clock ms={bill.roomSingleMs + bill.roomMultiMs} />
       </div>
       <div className="row">
-        <span className="faces">{ids.map((id) => <Avatar key={id} id={id} />)}</span>
+        <span className="flex gap-1">{ids.map((id) => <Avatar key={id} id={id} />)}</span>
         <b className="money">{bill.roomCheck} ج</b>
       </div>
       <span>{!ids.length && session.periods.length > 0 ? 'العداد واقف، حاسبوا أو كمّلوا' : `${forgotten(session.periods, now) ? 'نسيتوا العداد؟ ' : ''}كمّل الماتش`}</span>

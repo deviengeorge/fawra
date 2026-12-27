@@ -46,9 +46,15 @@ export function Rooms() {
       {data.rooms.length === 0 && <p className="muted">ضيف الروم اللي بتروحوها بأسعارها، وبعدين ابدأ من الرئيسية.</p>}
       {data.rooms.map((r) => (
         <div className="card" key={r.id}>
-          <strong>{r.name}</strong>
-          <span>سنجل {r.singlePrice} ج · مالتي {r.multiPrice} ج · {r.items.length} صنف</span>
           <div className="row">
+            <strong>{r.name}</strong>
+            <span className="meta">{r.items.length} صنف</span>
+          </div>
+          <div className="chips">
+            <span>سنجل <b>{r.singlePrice} ج</b></span>
+            <span>مالتي <b>{r.multiPrice} ج</b></span>
+          </div>
+          <div className="acts">
             <button className="ghost" onClick={() => setDraft(toDraft(r))}><Icon name="edit" />عدّل</button>
             <button className="ghost" onClick={() => setRemoving(r)}><Icon name="trash" />امسح</button>
           </div>
@@ -64,9 +70,9 @@ export function Rooms() {
             <h3>المنيو</h3>
             {draft.items.map((i) => (
               <div className="row" key={i.id}>
-                <input required pattern=".*\S.*" placeholder="الصنف" aria-label="الصنف" value={i.name} onChange={(e) => setItem(i.id, { name: e.target.value })} />
-                <input {...price} className="price" placeholder="السعر" aria-label="السعر" value={i.price} onChange={(e) => setItem(i.id, { price: e.target.value })} />
-                <button type="button" className="ghost" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}><Icon name="close" /></button>
+                <input className="flex-1" required pattern=".*\S.*" placeholder="الصنف" aria-label="الصنف" value={i.name} onChange={(e) => setItem(i.id, { name: e.target.value })} />
+                <input {...price} className="w-24 flex-none" placeholder="السعر" aria-label="السعر" value={i.price} onChange={(e) => setItem(i.id, { price: e.target.value })} />
+                <button type="button" className="icon" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}><Icon name="close" /></button>
               </div>
             ))}
             <button type="button" className="ghost" onClick={() => setDraft({ ...draft, items: [...draft.items, { id: uid(), name: '', price: '' }] })}>+ صنف</button>

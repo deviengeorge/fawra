@@ -51,14 +51,15 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
   await button(page, 'أيوه، اتدفع').click();
   await card(page, 'عمر').getByRole('button', { name: 'الإيصال' }).click();
 
-  for (const [label, magic] of [['ابعت صورة', '\x89PNG'], ['ابعت PDF', '%PDF']] as const) {
-    const [download] = await Promise.all([page.waitForEvent('download'), button(page, label).click()]);
-    const file = test.info().outputPath(download.suggestedFilename());
-    await download.saveAs(file);
-    const bytes = await readFile(file);
-    expect(bytes.subarray(0, 4).toString('latin1')).toBe(magic);
-    expect(bytes.length).toBeGreaterThan(5000);
-  }
+  await expect(dialog(page).getByRole('img', { name: /إيصال عمر/ })).toBeVisible();
+  await expect(button(page, 'ابعت PDF')).toHaveCount(0);
+  await expect(dialog(page).getByRole('link', { name: 'ابعت رسالة' })).toHaveAttribute('href', /wa\.me/);
+  const [download] = await Promise.all([page.waitForEvent('download'), button(page, 'ابعت صورة').click()]);
+  const file = test.info().outputPath(download.suggestedFilename());
+  await download.saveAs(file);
+  const bytes = await readFile(file);
+  expect(bytes.subarray(0, 4).toString('latin1')).toBe('\x89PNG');
+  expect(bytes.length).toBeGreaterThan(5000);
   await dialog(page).screenshot({ path: test.info().outputPath('receipt-dialog.png') });
   await button(page, 'إقفل').click();
 

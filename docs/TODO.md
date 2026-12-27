@@ -15,5 +15,5 @@ From screenshots of every screen at 412x839 and 360x640
 - [x] Content peeking between action bar and nav
 
 ## Open
-- [ ] Try on a real phone: install, offline, WhatsApp share (image and PDF)
+- [ ] Try on a real phone: install, offline, WhatsApp share (image and text)
 - [ ] Period editor date format follows the phone's language, check on an Arabic phone

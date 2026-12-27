@@ -21,7 +21,7 @@ const oneHour = async (page: import('@playwright/test').Page) => {
 test('receipt is available before paying', async ({ page }) => {
   await oneHour(page);
   await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click();
-  await expect(dialog(page)).toContainText('60 ج');
+  await expect(dialog(page).getByRole('img', { name: 'إيصال علي: 60 ج' })).toBeVisible();
 });
 
 test('group summary is one message', async ({ page, context }) => {

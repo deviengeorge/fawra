@@ -1,4 +1,7 @@
 const PATHS = {
+  send: 'M20 4 3 11l7 3 3 7zM10 14l10-10',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+  check: 'M4 12.5 9.500 18 20 6.500',
   edit: 'M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
   close: 'M6 6l12 12M18 6L6 18',
