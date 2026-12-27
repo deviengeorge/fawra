@@ -1,0 +1,57 @@
+# حساب الروم (Hesab El Room)
+
+Offline PWA that splits a PlayStation room check among friends in Egypt: each pays
+for their own playing time plus their own orders.
+
+Live: https://hesab-elroom.vercel.app (landing `/`, app `/app/`). Push to `main`
+deploys through Vercel.
+
+## Read first
+
+| File | Holds |
+|---|---|
+| `PRODUCT.md` | users, purpose, what not to invent |
+| `DESIGN.md` | visual system (football broadcast, night pitch green) |
+| `docs/superpowers/specs/*-design.md` | behavior and money rules (source of truth) |
+| `docs/TODO.md` | open items |
+
+`docs/superpowers/plans/` is the first build plan: history, not current code.
+The spec's look and dialog details predate the redesign; `DESIGN.md` and the code win.
+
+## Commands
+
+```bash
+npm run dev
+npm test            # money, periods, backup parsing
+npm run test:e2e    # builds, serves, runs Playwright
+BASE_URL=https://hesab-elroom.vercel.app npm run test:e2e   # against live
+SHOTS=/some/dir npm run test:e2e shots                      # every screen, two phone sizes
+python scripts/og.py   # redraw public/og.png (needs Python Playwright)
+```
+
+## Code
+
+- `src/lib/`: pure logic, no React (`money`, `session`, `storage`, `share`)
+- `src/store.tsx`: all data, saved to `localStorage` key `ps-room`
+- `src/pages/`, `src/components/`: UI. `Dialog.tsx` wraps Radix Dialog
+- `index.html` + `src/landing.css`: static landing, no React
+- `src/styles/theme.css`: color tokens shared by app and landing
+
+## Rules
+
+- UI text is Egyptian Arabic, RTL, Western digits, CSS logical properties
+- Money: whole pounds; per player, both modes summed then rounded up once
+- 1-2 players = Single, 3-4 = Multi; max 4 per period
+- A session copies room prices and menu at start; edits never change old sessions
+- Changing the saved data shape needs a `version` bump and a migration in `storage.ts`
+- Staff alert must stay blocking (no outside tap or Escape)
+- Used in dim rooms: no blue theme, no pure white surfaces
+- Never invent testimonials or usage numbers; not affiliated with Sony
+
+## Gotchas
+
+- `AnimatePresence` page exit got stuck on the old page: use enter animation only,
+  and never start content at `opacity: 0`
+- e2e tests set time with `page.clock.setFixedTime`, which stalls fade animations
+- `vite.config.ts` rewrite and `vercel.json` rewrite for `/app/*` must stay in step
+- Repo is meant to become public: no emails, local paths, tokens or `.env` files
