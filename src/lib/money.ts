@@ -30,9 +30,15 @@ export function computeBill(s: Session, now: number) {
   const ts = all.single || 1n;
   const tm = all.multi || 1n;
 
+  const ordersTotal = s.orders.reduce((sum, o) => sum + o.price, 0);
+  const clockCost = cost.single + cost.multi;
+  // the shop's number replaces the clock's: orders are fixed, play shares scale to the rest
+  const target = s.actual === undefined || !clockCost ? null : BigInt(Math.max(0, s.actual - ordersTotal));
+
   const lines = s.players.map((player) => {
     const m = mine.get(player.id)!;
-    const play = ceilDiv(m.single * cost.single * tm + m.multi * cost.multi * ts, ts * tm * HOUR);
+    const share = m.single * cost.single * tm + m.multi * cost.multi * ts;
+    const play = target === null ? ceilDiv(share, ts * tm * HOUR) : ceilDiv(share * target, ts * tm * clockCost);
     const items = s.orders.filter((o) => o.playerId === player.id);
     const orders = items.reduce((sum, o) => sum + o.price, 0);
     return {
@@ -42,12 +48,11 @@ export function computeBill(s: Session, now: number) {
     };
   });
 
-  const ordersTotal = s.orders.reduce((sum, o) => sum + o.price, 0);
   return {
     lines,
     roomSingleMs: Number(room.single),
     roomMultiMs: Number(room.multi),
-    roomCheck: ceilDiv(cost.single + cost.multi, HOUR) + ordersTotal,
+    roomCheck: target === null ? ceilDiv(clockCost, HOUR) + ordersTotal : s.actual!,
     collected: lines.reduce((sum, l) => sum + l.total, 0),
   };
 }

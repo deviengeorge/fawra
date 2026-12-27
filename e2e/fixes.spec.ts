@@ -97,3 +97,11 @@ test('picking players says the clock is not running yet', async ({ page }) => {
   await chip(page, 'علي').click();
   await expect(page.getByText('العداد لسه واقف، دوس ابدأ')).toBeVisible();
 });
+
+test('the shop number can replace the clock', async ({ page }) => {
+  await oneHour(page);
+  await button(page, 'التشيك طلع رقم تاني؟').click();
+  await dialog(page).getByRole('spinbutton').fill('50');
+  await button(page, 'احفظ').click();
+  await expect(card(page, 'علي').locator('.money')).toHaveText('50 ج');
+});

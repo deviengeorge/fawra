@@ -33,6 +33,16 @@ describe('computeBill', () => {
     expect(totals(s)).toMatchObject({ ali: 30, omar: 30 });
   });
 
+  it('splits the real check by play share, orders unchanged', () => {
+    const s = session({
+      periods: [p(0, 45, 'ali', 'omar'), p(45, 60, 'ali')],
+      orders: [{ id: '1', playerId: 'omar', name: 'Tea', price: 15 }],
+      actual: 85,
+    });
+    expect(totals(s)).toMatchObject({ ali: 40, omar: 45 });
+    expect(computeBill(s, 0).roomCheck).toBe(85);
+  });
+
   it('counts a running period up to now; idle members pay 0', () => {
     const s = session({ periods: [p(0, null, 'ali')] });
     expect(totals(s, 30 * min)).toEqual({ ali: 30, omar: 0, sara: 0, mo: 0, hany: 0 });

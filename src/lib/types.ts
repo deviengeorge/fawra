@@ -11,6 +11,8 @@ export type Session = {
   orders: Order[];
   status: 'open' | 'paid';
   createdAt: number;
+  /** What the shop really charged, when it differs from the clock. */
+  actual?: number;
 };
-export type Data = { version: 1; players: Player[]; rooms: Room[]; sessions: Session[] };
+export type Data = { version: 2; players: Player[]; rooms: Room[]; sessions: Session[] };
 export type Mode = 'single' | 'multi';

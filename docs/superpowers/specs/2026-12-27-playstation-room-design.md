@@ -101,6 +101,10 @@ Example, Single at 100 EGP per hour: Ali and Omar play 15 minutes, then Ali play
 45 minutes with nobody else. Room time is 60 minutes, cost 100. Ali has 60 of 75
 player minutes and pays 80. Omar pays 20.
 
+If the shop charges a different amount (rounding, discount), it can be entered
+before marking paid. Orders keep their prices; play shares scale to the rest, each
+still rounded up once.
+
 ## Ending and receipts
 
 Marking a session paid locks it and saves it to history.

@@ -22,6 +22,7 @@ export function Check() {
   const [copied, setCopied] = useState(false);
   const [stopped, setStopped] = useState(false);
   const now = useNow();
+  const [actual, setActual] = useState<string | null>(null);
   const session = data.sessions.find((s) => s.id === id);
 
   if (!session) return <Navigate to="/" replace />;
@@ -79,12 +80,26 @@ export function Check() {
 
           {!paid && (
             <>
-              <PeriodEditor session={session} onSave={(periods) => updateSession(session.id, (s) => ({ ...s, periods }))} />
+              <button className="ghost" onClick={() => setActual(String(session.actual ?? ''))}>التشيك طلع رقم تاني؟</button>
+          <PeriodEditor session={session} onSave={(periods) => updateSession(session.id, (s) => ({ ...s, periods }))} />
               <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
               <button className="ghost" onClick={() => navigate('/session')}>رجوع للقعدة</button>
             </>
           )}
         </>
+      )}
+
+      {actual !== null && (
+        <Dialog title="المحل حسب كام؟" onClose={() => setActual(null)}>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
+            setActual(null);
+          }}>
+            <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={0} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
+            <button>احفظ</button>
+          </form>
+        </Dialog>
       )}
 
       {stopped && (

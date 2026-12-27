@@ -1,7 +1,7 @@
 import type { Data } from './types';
 
 const KEY = 'ps-room';
-export const emptyData = (): Data => ({ version: 1, players: [], rooms: [], sessions: [] });
+export const emptyData = (): Data => ({ version: 2, players: [], rooms: [], sessions: [] });
 
 type Check = (v: unknown) => boolean;
 const str: Check = (v) => typeof v === 'string';
@@ -23,9 +23,10 @@ const session = obj({
   orders: list(obj({ id: str, playerId: str, name: str, price: money })),
   status: (v) => v === 'open' || v === 'paid',
   createdAt: time,
+  actual: (v) => v === undefined || money(v),
 });
 const data = obj({
-  version: (v) => v === 1,
+  version: (v) => v === 1 || v === 2,
   players: list(player),
   rooms: list(room),
   sessions: list(session),
@@ -34,7 +35,8 @@ const data = obj({
 export function parseBackup(json: string): Data {
   const value: unknown = JSON.parse(json);
   if (!data(value)) throw new Error('invalid backup');
-  return value as Data;
+  // v1 to v2 only added optional session fields
+  return { ...(value as Data), version: 2 };
 }
 
 export function load(): Data {
