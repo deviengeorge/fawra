@@ -48,21 +48,25 @@ const detail = (l: BillLine, time = true) => {
   ].join('، ');
 };
 
+// chat apps take a line's direction from its first letter: the mark keeps Latin names and digits from flipping it
+const rtl = (lines: string[]) => lines.filter(Boolean).map((l) => `\u200F${l}`).join('\n');
+
 /** One WhatsApp message for the whole group. */
 export const summaryText = (session: Session, bill: Bill) =>
-  [
+  rtl([
     `فورة · ${session.room.name}`,
     ...bill.lines.filter((l) => l.total > 0).map((l) => `${l.name}: ${l.total} ج (${detail(l)})${session.paidIds?.includes(l.id) ? ' ✓ دفع' : ''}`),
     `الإجمالي: ${bill.collected} ج`,
-  ].join('\n');
+  ]);
 
 /** One player's own share, to send to them alone. `detailed` adds each stretch they played. */
 export const playerText = (session: Session, line: BillLine, live: boolean, detailed = false) =>
-  [
+  rtl([
     `فورة · ${session.room.name}`,
-    `${line.name}، عليك ${line.total} ج${live ? ' لحد دلوقتي' : ''}`,
-    detail(line, !detailed), // the stretches carry the time
+    `يا ${line.name}، عليك ${line.total} ج${live ? ' لحد دلوقتي' : ''}`,
+    // the stretches carry the time, so only the orders are left to list
+    detailed ? (line.items.length ? `طلبات: ${detail(line, false)}` : '') : detail(line),
     ...(detailed
-      ? timeline(session, line.id, Date.now()).map((s) => `${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`)
+      ? timeline(session, line.id, Date.now()).map((s) => `من ${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`)
       : []),
-  ].join('\n');
+  ]);

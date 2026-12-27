@@ -11,7 +11,7 @@ it('lists only players who owe, then the total', () => {
     periods: [{ id: 'p', start: 0, end: 3_600_000, playerIds: ['a'] }],
     orders: [],
   };
-  expect(summaryText(s, computeBill(s, 0))).toBe('فورة · أرينا\nعلي: 60 ج (لعب ساعة)\nالإجمالي: 60 ج');
+  expect(summaryText(s, computeBill(s, 0))).toBe('\u200Fفورة · أرينا\n\u200Fعلي: 60 ج (لعب ساعة)\n\u200Fالإجمالي: 60 ج');
 });
 
 it('tells a player who they played with, when and for how long', () => {
@@ -36,4 +36,16 @@ it('tells a player who they played with, when and for how long', () => {
   expect(playerText(s, dLine, false, true)).toContain('20 دقيقة سنجل مع بيشوي = 10 ج');
   expect(playerText(s, dLine, false)).not.toContain('بيشوي');
   expect(playerText(s, rLine, false, true)).toContain('10 دقائق سنجل لوحدك = 10 ج');
+});
+
+it('starts every line right to left, even with Latin names', () => {
+  const s: Session = {
+    id: 's', status: 'open', createdAt: 0,
+    room: { id: 'r', name: 'Arena', singlePrice: 60, multiPrice: 90, items: [] },
+    players: [{ id: 'd', name: 'Devien' }],
+    periods: [{ id: '1', start: 0, end: 60_000, playerIds: ['d'] }],
+    orders: [],
+  };
+  const lines = playerText(s, computeBill(s, 0).lines[0], false, true).split('\n');
+  for (const line of lines) expect(line).toMatch(/^\u200F[\u0621-\u064A]/);
 });
