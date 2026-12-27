@@ -2,7 +2,7 @@ import { expect, type Page } from '@playwright/test';
 
 export const T0 = new Date('2026-05-01T20:00:00+03:00').getTime();
 export const at = (page: Page, minutes: number) => page.clock.setFixedTime(T0 + minutes * 60_000);
-export const dialog = (page: Page) => page.locator('dialog[open]');
+export const dialog = (page: Page) => page.locator('[role="dialog"], [role="alertdialog"]');
 export const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 export const chip = (page: Page, name: string) => page.locator('button.chip', { hasText: name });
 export const card = (page: Page, name: string) =>
