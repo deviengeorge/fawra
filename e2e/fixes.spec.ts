@@ -156,3 +156,18 @@ test('a clock left running for hours is flagged', async ({ page }) => {
   await at(page, 180);
   await expect(page.getByRole('alert')).toContainText('نسيتوه');
 });
+
+test('a quantity can be taken back down to zero', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, /^بيبسي/).click();
+  const ali = dialog(page).getByRole('group', { name: 'علي' });
+  await ali.getByRole('button', { name: /علي/ }).click();
+  await ali.getByRole('button', { name: /علي/ }).click();
+  await button(page, 'تمام').click();
+  await button(page, /^بيبسي/).click();
+  await ali.getByRole('button', { name: 'شيل واحد' }).click();
+  await ali.getByRole('button', { name: 'شيل واحد' }).click();
+  await expect(ali.getByRole('button')).toHaveCount(1);
+  await button(page, 'تمام').click();
+  await expect(page.getByRole('listitem')).toHaveCount(0);
+});

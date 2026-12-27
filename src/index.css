@@ -34,6 +34,8 @@ fieldset { border: 0; border-block-start: 2px solid var(--field-line); margin: 0
 .end { margin-block-start: 1.5rem; }
 .items { display: flex; flex-wrap: wrap; gap: .5rem; }
 .toggle { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--field-line); }
+.stepper { display: flex; gap: .25rem; }
+.stepper > [aria-label] { width: 3rem; padding: 0; }
 .toggle.on { background: var(--clock); color: var(--ink); box-shadow: none; }
 
 /* name strap: the one list shape used everywhere */

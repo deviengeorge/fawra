@@ -239,11 +239,19 @@ function Board({ session }: { session: Session }) {
         <Dialog title={`مين أخد ${ordering.name}؟`} onClose={() => setOrdering(null)}>
           <div className="items">
             {session.players.map((p) => {
-              const count = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name).length;
+              const taken = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name);
+              const count = taken.length;
               return (
-                <button key={p.id} className={count ? 'toggle on' : 'ghost'} onClick={() =>
-                  patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
-                }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
+                <span className="stepper" role="group" aria-label={p.name} key={p.id}>
+                  <button className={count ? 'toggle on' : 'ghost'} onClick={() =>
+                    patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
+                  }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
+                  {count > 0 && (
+                    <button className="ghost" aria-label="شيل واحد" onClick={() =>
+                      patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
+                    }>−</button>
+                  )}
+                </span>
               );
             })}
           </div>
