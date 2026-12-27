@@ -51,7 +51,8 @@ typography:
 rounded:
   none: "0px"
   xs: "2px"
-  card: "16px"
+  card: "24px"
+  button: "14px"
 spacing:
   hair: "2px"
   sm: "8px"
@@ -62,7 +63,7 @@ components:
     backgroundColor: "{colors.strap}"
     textColor: "{colors.ink}"
     typography: "{typography.action}"
-    rounded: "{rounded.xs}"
+    rounded: "{rounded.button}"
     padding: "5.6px 17.6px"
     height: "48px"
   button-go:
@@ -74,11 +75,11 @@ components:
     textColor: "{colors.strap}"
   button-ghost:
     textColor: "{colors.strap}"
-    rounded: "{rounded.xs}"
+    rounded: "{rounded.button}"
   input:
     backgroundColor: "{colors.strap}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xs}"
+    rounded: "{rounded.button}"
     padding: "10.4px 12.8px"
   name-strap:
     backgroundColor: "{colors.strap}"
@@ -102,112 +103,31 @@ components:
 
 # Design System: حساب الروم
 
-## Overview
-**Creative North Star: "The Match Broadcast"**
-
-The night is a televised match. Players are on the pitch or on the bench, a change is a substitution, and the bill is the full-time card. The interface is the graphics package laid over that match: a solid night pitch green field, white name straps, yellow clock blocks and a red live dot.
-
-Everything is flat and solid, in rounded app cards, so it reads at a glance on a phone passed around a room. It rejects the dark neon gaming dashboard: no gradients, no glows, no shadows. The layout is Arabic right-to-left and both surfaces (landing and app) share one theme file.
-
-**Key Characteristics:**
-- Solid night pitch green field, never a gradient.
-- White straps with one slanted bottom corner.
-- Yellow marks time, money and the current choice.
-- Changa for names and numbers, Alexandria for reading.
-- Flat: separation by tone and 2px gaps, not shadow.
-
-## Colors
-A saturated broadcast palette: one blue field, white straps, one yellow and one red with fixed jobs.
-
-### Primary
-- **Broadcast night pitch green** (`field`): page and sheet background, action bar, receipt header.
-
-### Secondary
-- **Clock Yellow** (`clock`): clock blocks, money, primary action, active nav, selected toggle, focus ring, warnings.
-
-### Tertiary
-- **Live Red** (`live`): live dot and running-mode badge, stop and delete buttons.
-
-### Neutral
-- **Deep night pitch green** (`field-deep`): pitch, list rows, totals, nav bar, table head.
-- **Pitch Line** (`field-line`): ghost outlines and separators on the field.
-- **Strap White** (`strap`): straps, buttons, inputs, scorebug, table, receipt.
-- **Strap Ink** (`ink`) and **Soft Ink** (`ink-soft`): text and secondary text on white.
-- **Floodlight Lavender** (`soft`): secondary text on the field, idle nav, selected bench chip.
-- **Strap Hairline** (`hairline`): row dividers inside white tables and receipts.
-
-### Named Rules
-
-**The Yellow Scoreboard Rule.** Clock Yellow is for time, money, the primary action and the current selection (plus focus and warnings). Text on it is always Strap Ink.
-
-**The Live Red Rule.** Red means the meter is running or an action stops or destroys. It is never decoration.
-
-## Typography
-**Display Font:** Changa Variable (sans-serif). **Body Font:** Alexandria Variable (sans-serif). Both self-hosted, both Arabic-capable; Changa is heavy and compact like broadcast lettering.
-
-### Hierarchy
-- **Display** (800, clamp(2.6rem, 12vw, 5.5rem), 1.25): Landing headline only.
-- **Headline** (800, 2.25rem, 1.25): App page titles.
-- **Title** (800, 1.35rem, 1.25): Section heads and strap names.
-- **Clock** (700, 2.1rem, 1): Running room clock, tabular figures.
-- **Action** (700, 1.1rem, 1.6): Button labels.
-- **Body** (400, 1rem, 1.6): Reading text.
-- **Label** (400, 0.875rem, 1.6): Field labels, muted notes.
-
-### Named Rules
-
-**The Two Voices Rule.** Changa carries names, numbers, headings and buttons; Alexandria carries everything read as a sentence.
-
-## Layout
-A single centered column: 32rem in the app, 40rem on the landing page. App padding is 1.25rem 1rem with 13rem at the bottom to clear the fixed layers: the action bar at the thumb sits above a five-item bottom nav, and both respect the safe area. Stacks are tight (0.5rem; 2px between straps and rows), and landing sections are 4.5rem apart. Sizing is fluid through `clamp` and max-width; there are no width breakpoints.
-
-## Elevation & Depth
-Flat. Depth is tonal: night pitch green field, Deep night pitch green wells, white straps on top. The bottom sheet is set off by a 6px Clock Yellow top edge and a dimmed backdrop (rgb(2 9 6 / .8)).
-
-### Named Rules
-
-**The Flat Feed Rule.** No drop shadows. Outlines are drawn with inset 1.5px lines; surfaces separate by tone and 2px gaps.
-
-## Shapes
-Cards, scorebug, lists and wells have 16px corners (`--radius`); buttons and inputs 2px. The strap cut (bottom-left corner sliced 14px, `--cut`) stays on the primary button and selected player chips. Separators are 2px Pitch Line rules or 2px gaps.
-
-## Components
-### Buttons
-Solid blocks in Changa. Default is white with ink, at least 3rem tall. `go` is yellow, 3.5rem, 1.4rem text. `danger` is red with white. `ghost` is transparent with an inset 1.5px Pitch Line outline. `small` is 2.25rem. Hover dims to 94% brightness, press scales to 0.97, disabled is 45% opacity, focus is a 3px yellow outline offset 2px. The landing call to action is a yellow strap with the slanted cut and an inward ink focus ring.
-
-### Inputs
-White, ink text, 2px radius, no border, labels stacked above in 0.875rem. Fieldsets open with a 2px Pitch Line rule. Errors are bold yellow text.
-
-### Name Strap
-The list shape: white rounded card, 800 Changa name with a Soft Ink line beneath. The big variant is solid yellow for the lead item. A money figure sits in a yellow block.
-
-### Home
-App bar, then the live match widget (yellow card) or a swipeable room carousel (CSS scroll snap), then two stat tiles once history exists.
-
-### Scorebug (signature)
-A white bar with room name and mode, butted against a yellow clock block. While running, the mode turns red with a blinking round dot.
-
-### Pitch and Bench (signature)
-The pitch is a Deep night pitch green well. A selected player is a white cut strap (Lavender if selected but not yet applied); an unselected one is an outlined chip. A playing player's cost gets a yellow block. Players slide between the two in 0.3s; a fifth selection shakes the chip.
-
-### Navigation
-Fixed bottom bar in Deep night pitch green, line icons over 0.7rem labels; the active item is a solid yellow block with ink.
-
-### Bottom Sheet
-Dialogs rise from the bottom in 0.28s on the field colour with the yellow top edge.
-
-## Do's and Don'ts
-### Do:
+<!-- impeccable:design-map -->
+Name: حساب الروم
+Colors: primary: field #10261c; secondary: clock #f2c71b; tertiary: live #d4281c; neutral: field-deep #0a1a13; neutral: field-line #3d6650; neutral: strap #e6ece4; neutral: ink #0d1f16 (+3 more in the sidecar)
+Fonts: Changa Variable (display, headline, title, clock, action); Alexandria Variable (body, label)
+Type sizes: display clamp(2.6rem, 12vw, 5.5rem), headline 2.25rem, title 1.35rem, clock 2.1rem, action 1.1rem, body 1rem, label 0.875rem
+Spacing: hair 2px, sm 8px, md 16px, section 72px
+Radius: none 0px, xs 2px, card 24px, button 14px
+North Star: "The Match Broadcast"
+Rules:
+- The Yellow Scoreboard Rule. Clock Yellow is for time, money, the primary action and the current selection (plus focus and warnings).
+- The Live Red Rule. Red means the meter is running or an action stops or destroys.
+- The Two Voices Rule. Changa carries names, numbers, headings and buttons; Alexandria carries everything read as a sentence.
+- The Flat Feed Rule. No drop shadows.
+Don't:
+- Don't use gradients, glows or shadows.
+- Don't drift toward a dark neon gaming dashboard.
+- Don't round corners beyond 24px.
+- Don't put white or yellow text on Clock Yellow; use Strap Ink.
+- Don't imply affiliation with Sony or PlayStation.
+Do:
 - Do build lists of people and records as rounded cards.
 - Do set running figures with tabular numerals and wrap clock strings in `bdi` for RTL.
 - Do keep touch targets at 48px or more for main actions.
 - Do use logical properties (inline, block) so RTL holds.
 - Do stop all animation under `prefers-reduced-motion`.
 - Do label example names and amounts as examples.
-
-### Don't:
-- Don't use gradients, glows or shadows.
-- Don't drift toward a dark neon gaming dashboard.
-- Don't round corners beyond 16px.
-- Don't put white or yellow text on Clock Yellow; use Strap Ink.
-- Don't imply affiliation with Sony or PlayStation.
+Components (14): Buttons, Inputs, Name Strap, Home, Scorebug (signature), Navigation, Bottom Sheet, Primary Button, Go Button, Danger Button, Ghost Button, Input, Scorebug, Bottom Nav
+Full: .impeccable/design-full.md (read a section when you need its detail)
