@@ -9,7 +9,7 @@ import { PlayerChip } from '../components/PlayerChip';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, running, switchAlert } from '../lib/session';
-import type { Item, Player, Session } from '../lib/types';
+import type { Item, Period, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
 
@@ -33,6 +33,7 @@ function Board({ session }: { session: Session }) {
   const [ordering, setOrdering] = useState<Item | null>(null);
   const [custom, setCustom] = useState<{ name: string; price: string } | null>(null);
   const [prices, setPrices] = useState<{ single: string; multi: string } | null>(null);
+  const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const [discarding, setDiscarding] = useState(false);
 
   const bill = computeBill(session, now);
@@ -51,6 +52,7 @@ function Board({ session }: { session: Session }) {
     // whole seconds, so hand-edited times line up with recorded ones
     const at = Math.floor(Date.now() / 1000) * 1000;
     patch((s) => ({ ...s, periods: apply(s.periods, ids, at) }));
+    setBeforeStop(null);
     const kind = switchAlert(current.length, ids.length);
     const names = (list: string[], not: string[]) =>
       session.players.filter((p) => list.includes(p.id) && !not.includes(p.id)).map((p) => p.name);
@@ -74,6 +76,23 @@ function Board({ session }: { session: Session }) {
     e.preventDefault();
     patch((s) => ({ ...s, room: { ...s.room, singlePrice: Number(prices!.single), multiPrice: Number(prices!.multi) } }));
     setPrices(null);
+  };
+
+  const stop = () => {
+    const before = session.periods;
+    setDraft([]);
+    commit([]);
+    setBeforeStop(before);
+  };
+
+  // as if stop was never pressed: the clock also counts the seconds in between
+  const undoStop = () => {
+    const before = beforeStop!;
+    const ids = running(before)!.playerIds;
+    patch((s) => ({ ...s, periods: before }));
+    setDraft(ids);
+    setBeforeStop(null);
+    setAlert({ text: ALERTS[modeOf(ids.length)], subs: { in: [], out: [] } });
   };
 
   const toCheck = () => navigate(`/check/${session.id}`); // looking must not stop the clock
@@ -157,15 +176,16 @@ function Board({ session }: { session: Session }) {
         <button className="ghost" onClick={() => setDiscarding(true)}>إلغاء القعدة</button>
       </div>
 
-      {(changed || current.length > 0) && (
+      {(changed || current.length > 0 || beforeStop) && (
         <div className="actions">
           {changed && draft.length > 0 && (
             <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
               {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
             </motion.button>
           )}
+          {beforeStop && !changed && <button className="go" onClick={undoStop}>رجّع العداد</button>}
           {checkInBar && <button className="go" onClick={toCheck}>الحساب</button>}
-          {current.length > 0 && <button className="danger" onClick={() => { setDraft([]); commit([]); }}>إيقاف</button>}
+          {current.length > 0 && <button className="danger" onClick={stop}>إيقاف</button>}
         </div>
       )}
 

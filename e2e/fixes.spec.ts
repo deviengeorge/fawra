@@ -77,3 +77,17 @@ test('several of the same drink in one go', async ({ page }) => {
   await button(page, 'تمام').click();
   await expect(page.getByRole('listitem')).toHaveCount(3);
 });
+
+test('an accidental stop can be undone', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 30);
+  await button(page, 'إيقاف').click();
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+  await button(page, 'رجّع العداد').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 60);
+  await expect(chip(page, 'علي')).toContainText('1:00:00');
+});
