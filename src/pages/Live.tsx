@@ -31,6 +31,7 @@ function Board({ session }: { session: Session }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [ordering, setOrdering] = useState<Item | null>(null);
+  const [custom, setCustom] = useState<{ name: string; price: string } | null>(null);
   const [prices, setPrices] = useState<{ single: string; multi: string } | null>(null);
   const [discarding, setDiscarding] = useState(false);
 
@@ -129,13 +130,14 @@ function Board({ session }: { session: Session }) {
         <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
       </div>
 
-      {session.room.items.length > 0 && session.players.length > 0 && (
+      {session.players.length > 0 && (
         <>
           <h2>الطلبات</h2>
           <div className="items">
             {session.room.items.map((item) => (
               <button key={item.id} className="ghost" onClick={() => setOrdering(item)}>{item.name} · {item.price} ج</button>
             ))}
+            <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>+ حاجة تانية</button>
           </div>
         </>
       )}
@@ -188,6 +190,19 @@ function Board({ session }: { session: Session }) {
           <form className="row" onSubmit={createAndJoin}>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
             <button>ضيف</button>
+          </form>
+        </Dialog>
+      )}
+      {custom && (
+        <Dialog title="طلب مش في المنيو" onClose={() => setCustom(null)}>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            setOrdering({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
+            setCustom(null);
+          }}>
+            <label>الصنف<input required pattern=".*\S.*" value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} /></label>
+            <label>السعر<input type="number" inputMode="numeric" min={0} step={1} required value={custom.price} onChange={(e) => setCustom({ ...custom, price: e.target.value })} /></label>
+            <button>اختار مين أخده</button>
           </form>
         </Dialog>
       )}

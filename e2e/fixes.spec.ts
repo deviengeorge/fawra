@@ -57,3 +57,13 @@ test('a wrong price can be fixed in the open session', async ({ page }) => {
   await at(page, 60);
   await expect(chip(page, 'علي')).toContainText('100 ج');
 });
+
+test('order something that is not on the menu', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, '+ حاجة تانية').click();
+  await dialog(page).getByLabel('الصنف').fill('قهوة');
+  await dialog(page).getByLabel('السعر').fill('25');
+  await button(page, 'اختار مين أخده').click();
+  await dialog(page).getByRole('button', { name: 'علي' }).click();
+  await expect(page.getByRole('listitem')).toContainText('علي: قهوة · 25 ج');
+});
