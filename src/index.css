@@ -146,4 +146,8 @@ input[type='file']::file-selector-button { font: 700 1rem var(--display); backgr
 
 .card.next { flex-direction: row; align-items: center; justify-content: space-between; }
 .card.next svg { width: 1.75rem; height: 1.75rem; }
+.chip { gap: .5rem; padding-inline: .75rem; }
+.chip strong { overflow-wrap: break-word; line-height: 1.35; }
+.chip small { min-width: 2.75rem; }
+button.remove { width: 2.75rem; padding: 0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

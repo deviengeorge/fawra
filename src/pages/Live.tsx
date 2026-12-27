@@ -86,7 +86,7 @@ function Board({ session }: { session: Session }) {
         />
       </div>
       {idle(line.id) && (
-        <button className="ghost small" onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}>شيل</button>
+        <button className="ghost remove" aria-label={`شيل ${line.name}`} onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}><Icon name="close" /></button>
       )}
     </motion.div>
   );
