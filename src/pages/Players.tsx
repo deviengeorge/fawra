@@ -26,7 +26,7 @@ export function Players() {
     e.preventDefault();
     const next = editing!.name.trim();
     if (!next || taken(next, editing!.id)) return;
-    const renamed = (p: Player) => (p.id === editing!.id ? { ...p, name: next } : p);
+    const renamed = (p: Player) => (p.id === editing!.id ? { ...p, name: next, phone: editing!.phone?.trim() || undefined } : p);
     // the open session follows the fix; paid ones stay as they were
     update((d) => ({
       ...d,
@@ -58,10 +58,11 @@ export function Players() {
         </AnimatePresence>
       </ul>
       {editing && (
-        <Dialog title="تعديل الاسم" onClose={() => setEditing(null)}>
+        <Dialog title="تعديل اللاعب" onClose={() => setEditing(null)}>
           <form onSubmit={rename}>
             <input autoFocus value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} aria-label="الاسم" />
             {taken(editing.name, editing.id) && <p className="error">الاسم موجود</p>}
+            <label>رقم الواتساب (اختياري)<input type="tel" dir="ltr" value={editing.phone ?? ''} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></label>
             <button>احفظ</button>
           </form>
         </Dialog>

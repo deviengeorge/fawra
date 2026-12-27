@@ -231,3 +231,17 @@ test('home says a stopped session is waiting to be settled', async ({ page }) =>
   await nav(page, 'الرئيسية');
   await expect(page.getByRole('link', { name: /حاسبوا أو كمّلوا/ })).toBeVisible();
 });
+
+test('each player gets their own cost on WhatsApp', async ({ page }) => {
+  await oneHour(page);
+  await nav(page, 'اللعيبة');
+  await button(page, 'عدّل').first().click();
+  await dialog(page).getByLabel('رقم الواتساب (اختياري)').fill('01012345678');
+  await button(page, 'احفظ').click();
+  await nav(page, 'الرئيسية');
+  await page.getByRole('link', { name: /حاسبوا أو كمّلوا/ }).click();
+  await button(page, 'الحساب').click();
+  const href = (await card(page, 'علي').getByRole('link', { name: 'ابعتله واتساب' }).getAttribute('href'))!;
+  expect(href).toContain('https://wa.me/201012345678?text=');
+  expect(decodeURIComponent(href)).toContain('علي، عليك 60 ج');
+});

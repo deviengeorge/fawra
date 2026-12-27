@@ -114,6 +114,9 @@ Once the timer is stopped, before or after paying, each player gets a receipt: d
 items with prices, total. Exported as PNG (`html-to-image`) or PDF (`jsPDF`
 holding that image), made on the phone. The browser renders the Arabic text.
 
+Each player card also has a WhatsApp button that sends only that player's share
+(`wa.me`, to the optional number saved on the player).
+
 Share opens the phone's share sheet, where the user picks WhatsApp and the
 contact. Where file sharing is unsupported, the file downloads instead.
 

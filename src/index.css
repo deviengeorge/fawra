@@ -19,6 +19,7 @@ button:hover:not(:disabled) { filter: brightness(.94); }
 button:active:not(:disabled) { transform: scale(.97); }
 button:disabled { opacity: .45; cursor: default; }
 button.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--field-line); }
+a.button { display: flex; align-items: center; justify-content: center; min-height: 3rem; margin-block-start: .4rem; border-radius: var(--radius-btn); font: 700 1.1rem var(--display); background: var(--field); color: #fff; }
 button.small { min-height: 2.25rem; font-size: .9rem; }
 button.go { background: var(--clock); font-size: 1.4rem; min-height: 3.5rem; }
 button.danger { background: var(--live); color: #fff; }

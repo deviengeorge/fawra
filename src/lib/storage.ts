@@ -1,7 +1,7 @@
 import type { Data } from './types';
 
 const KEY = 'ps-room';
-export const emptyData = (): Data => ({ version: 2, players: [], rooms: [], sessions: [] });
+export const emptyData = (): Data => ({ version: 3, players: [], rooms: [], sessions: [] });
 
 type Check = (v: unknown) => boolean;
 const str: Check = (v) => typeof v === 'string';
@@ -12,7 +12,7 @@ const obj = (shape: Record<string, Check>): Check => (v) =>
   typeof v === 'object' && v !== null &&
   Object.entries(shape).every(([k, c]) => c((v as Record<string, unknown>)[k]));
 
-const player = obj({ id: str, name: str });
+const player = obj({ id: str, name: str, phone: (v) => v === undefined || str(v) });
 const item = obj({ id: str, name: str, price: money });
 const room = obj({ id: str, name: str, singlePrice: money, multiPrice: money, items: list(item) });
 const session = obj({
@@ -27,7 +27,7 @@ const session = obj({
   paidIds: (v) => v === undefined || list(str)(v),
 });
 const data = obj({
-  version: (v) => v === 1 || v === 2,
+  version: (v) => v === 1 || v === 2 || v === 3,
   players: list(player),
   rooms: list(room),
   sessions: list(session),
@@ -36,8 +36,8 @@ const data = obj({
 export function parseBackup(json: string): Data {
   const value: unknown = JSON.parse(json);
   if (!data(value)) throw new Error('invalid backup');
-  // v1 to v2 only added optional session fields
-  return { ...(value as Data), version: 2 };
+  // v2 and v3 only added optional fields
+  return { ...(value as Data), version: 3 };
 }
 
 export function load(): Data {

@@ -1,4 +1,4 @@
-export type Player = { id: string; name: string };
+export type Player = { id: string; name: string; phone?: string };
 export type Item = { id: string; name: string; price: number };
 export type Room = { id: string; name: string; singlePrice: number; multiPrice: number; items: Item[] };
 export type Period = { id: string; start: number; end: number | null; playerIds: string[] };
@@ -16,5 +16,5 @@ export type Session = {
   /** Players who already handed over their money. */
   paidIds?: string[];
 };
-export type Data = { version: 2; players: Player[]; rooms: Room[]; sessions: Session[] };
+export type Data = { version: 3; players: Player[]; rooms: Room[]; sessions: Session[] };
 export type Mode = 'single' | 'multi';

@@ -46,3 +46,9 @@ export async function shareText(text: string) {
   await navigator.clipboard.writeText(text);
   return true;
 }
+
+/** wa.me wants country code and digits only; without a number WhatsApp asks who to send to. */
+export const waLink = (phone: string | undefined, text: string) => {
+  const digits = (phone ?? '').replace(/\D/g, '').replace(/^00/, '').replace(/^0/, '20');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+};

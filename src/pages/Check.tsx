@@ -9,8 +9,8 @@ import { Receipt } from '../components/Receipt';
 import { date, MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, running } from '../lib/session';
-import { shareText } from '../lib/share';
-import { summaryText } from '../lib/summary';
+import { shareText, waLink } from '../lib/share';
+import { playerText, summaryText } from '../lib/summary';
 import type { Period } from '../lib/types';
 import { useStore } from '../store';
 
@@ -74,6 +74,9 @@ export function Check() {
             <div className="row"><Avatar id={line.id} /><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
+            {line.total > 0 && (
+              <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, live))}>ابعتله واتساب</a>
+            )}
             {!live && line.total > 0 && (
               <button className={session.paidIds?.includes(line.id) ? 'toggle on' : 'ghost'} aria-pressed={!!session.paidIds?.includes(line.id)} onClick={() => togglePaid(line.id)}>{session.paidIds?.includes(line.id) ? 'دفع ✓' : 'علّم إنه دفع'}</button>
             )}
