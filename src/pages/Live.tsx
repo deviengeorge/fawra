@@ -9,7 +9,7 @@ import { PlayerChip } from '../components/PlayerChip';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, running, switchAlert } from '../lib/session';
-import type { Item, Period, Player, Session } from '../lib/types';
+import type { Item, Order, Period, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
 
@@ -34,6 +34,7 @@ function Board({ session }: { session: Session }) {
   const [custom, setCustom] = useState<{ name: string; price: string } | null>(null);
   const [prices, setPrices] = useState<{ single: string; multi: string } | null>(null);
   const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
+  const [removed, setRemoved] = useState<Order | null>(null);
   const [discarding, setDiscarding] = useState(false);
 
   const bill = computeBill(session, now);
@@ -165,11 +166,16 @@ function Board({ session }: { session: Session }) {
           {session.orders.map((o) => (
             <motion.li key={o.id} layout initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
               <span>{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
-              <button className="ghost" aria-label="امسح الطلب" onClick={() => patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }))}><Icon name="close" /></button>
+              <button className="ghost" aria-label="امسح الطلب" onClick={() => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}><Icon name="close" /></button>
             </motion.li>
           ))}
         </AnimatePresence>
       </ul>
+      {removed && (
+        <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: [...s.orders, removed] })); setRemoved(null); }}>
+          رجّع {removed.name} اللي اتمسح
+        </button>
+      )}
 
       <div className="row end">
         {!checkInBar && <button onClick={toCheck}>الحساب</button>}

@@ -122,3 +122,14 @@ test('a test session can be deleted from history', async ({ page }) => {
   await button(page, 'امسح القعدة').click();
   await expect(page.getByText('لسه مفيش قعدات مدفوعة')).toBeVisible();
 });
+
+test('a deleted order can be brought back', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, /^بيبسي/).click();
+  await dialog(page).getByRole('button', { name: /علي/ }).click();
+  await button(page, 'تمام').click();
+  await button(page, 'امسح الطلب').click();
+  await expect(page.getByRole('listitem')).toHaveCount(0);
+  await button(page, 'رجّع بيبسي اللي اتمسح').click();
+  await expect(page.getByRole('listitem')).toContainText('علي: بيبسي');
+});
