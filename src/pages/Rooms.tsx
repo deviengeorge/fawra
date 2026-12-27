@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
@@ -19,7 +20,12 @@ const price = { type: 'number', inputMode: 'numeric', min: 0, step: 1, required:
 
 export function Rooms() {
   const { data, update } = useStore();
-  const [draft, setDraft] = useState<Draft | null>(null);
+  // home sends the room to edit when its card is held
+  const edit = useLocation().state?.edit as string | undefined;
+  const [draft, setDraft] = useState<Draft | null>(() => {
+    const room = data.rooms.find((r) => r.id === edit);
+    return room ? toDraft(room) : null;
+  });
   const [removing, setRemoving] = useState<Room | null>(null);
 
   const submit = (e: FormEvent) => {

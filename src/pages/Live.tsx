@@ -6,7 +6,10 @@ import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import { PlayerChip } from '../components/PlayerChip';
-import { MODE } from '../lib/format';
+import { useHold } from '../components/useHold';
+import { duration, MODE } from '../lib/format';
+import { waLink } from '../lib/share';
+import { playerText } from '../lib/summary';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, forgotten, running, switchAlert } from '../lib/session';
 import type { Item, Order, Period, Player, Session } from '../lib/types';
@@ -37,6 +40,10 @@ function Board({ session }: { session: Session }) {
   const [removed, setRemoved] = useState<Order | null>(null);
   const [discarding, setDiscarding] = useState(false);
 
+  const hold = useHold();
+  const [menu, setMenu] = useState('');
+  const [round, setRound] = useState<{ name: string; ids: string[] } | null>(null);
+  const [holdHint, setHoldHint] = useState(false);
   const bill = computeBill(session, now);
   const changed = draft.length !== current.length || draft.some((id) => !current.includes(id));
   // while the match runs and nothing is pending, the check sits in the thumb bar
@@ -100,6 +107,19 @@ function Board({ session }: { session: Session }) {
     setAlert({ text: ALERTS[modeOf(ids.length)], subs: { in: [], out: [] } });
   };
 
+  const addOrder = (playerId: string, item: { name: string; price: number }, id = uid()) =>
+    patch((s) => ({ ...s, orders: [...s.orders, { id, playerId, name: item.name, price: item.price }] }));
+
+  // one of this for everyone playing
+  const buyRound = (item: Item) => {
+    const on = current.length ? current : draft;
+    const ids = on.map(() => uid());
+    on.forEach((playerId, i) => addOrder(playerId, item, ids[i]));
+    if (on.length) setRound({ name: item.name, ids });
+  };
+
+  const menuLine = bill.lines.find((l) => l.id === menu);
+
   const toCheck = () => navigate(`/check/${session.id}`); // looking must not stop the clock
 
   const idle = (id: string) =>
@@ -117,7 +137,7 @@ function Board({ session }: { session: Session }) {
       <div>
         <PlayerChip
           line={line} selected={draft.includes(line.id)} playing={current.includes(line.id)}
-          shake={shake.id === line.id ? shake.n : 0} onTap={() => tap(line.id)}
+          shake={shake.id === line.id ? shake.n : 0} onTap={() => tap(line.id)} holding={hold(() => setMenu(line.id))}
           change={!current.length || draft.includes(line.id) === current.includes(line.id) ? undefined : draft.includes(line.id) ? 'in' : 'out'}
         />
       </div>
@@ -161,16 +181,22 @@ function Board({ session }: { session: Session }) {
           <h2>الطلبات</h2>
           <div className="grid2">
             {session.room.items.map((item) => (
-              <button key={item.id} className="ghost justify-between" onClick={() => setOrdering(item)}>{item.name} <span className="text-soft">{item.price} ج</span></button>
+              <button key={item.id} className="ghost justify-between" onClick={() => setOrdering(item)} {...hold(() => buyRound(item))}>{item.name} <span className="text-soft">{item.price} ج</span></button>
             ))}
             <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>+ حاجة تانية</button>
           </div>
         </>
       )}
+      {session.players.length > 0 && <p className="muted">دوس مطوّل على زبون أو صنف للاختصارات</p>}
+      {round && round.ids.some((id) => session.orders.some((o) => o.id === id)) && (
+        <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: s.orders.filter((o) => !round.ids.includes(o.id)) })); setRound(null); }}>
+          الغي الدور: {round.name} للي في الملعب
+        </button>
+      )}
       <ul>
         <AnimatePresence>
           {session.orders.map((o) => (
-            <motion.li className="flex items-center gap-2 rounded-row bg-deep py-1 ps-4 pe-1" key={o.id} layout initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
+            <motion.li className="flex items-center gap-2 rounded-row bg-deep py-1 ps-4 pe-1" key={o.id} layout {...hold(() => addOrder(o.playerId, o))} initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
               <span className="flex-1">{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
               <button className="icon" aria-label="امسح الطلب" onClick={() => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}><Icon name="close" /></button>
             </motion.li>
@@ -191,6 +217,7 @@ function Board({ session }: { session: Session }) {
       <AnimatePresence>
       {(changed || current.length > 0 || beforeStop) && (
         <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
+          {holdHint && current.length > 0 && <p className="hint" role="status">دوس مطوّل علشان توقف</p>}
           {!current.length && draft.length > 0 && <p className="hint" role="status">العداد لسه واقف، دوس ابدأ</p>}
           {changed && draft.length > 0 && (
             <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
@@ -199,7 +226,11 @@ function Board({ session }: { session: Session }) {
           )}
           {beforeStop && !changed && <button className="go" onClick={undoStop}>رجّع العداد</button>}
           {checkInBar && <button className="go" onClick={toCheck}>الحساب</button>}
-          {current.length > 0 && <button className="danger" onClick={stop}>إيقاف</button>}
+          {current.length > 0 && <button
+            className="danger hold" {...hold(() => { setHoldHint(false); stop(); })}
+            // a keyboard press has no finger to hold down, so it stops at once
+            onClick={(e) => (e.detail ? setHoldHint(true) : stop())}
+          >إيقاف</button>}
         </motion.div>
       )}
       </AnimatePresence>
@@ -281,6 +312,24 @@ function Board({ session }: { session: Session }) {
               </p>
             ))}
             <button onClick={() => setAlert(null)}>تمام، قولتله</button>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {menuLine && (
+          <Dialog title={menuLine.name} onClose={() => setMenu('')}>
+            <p>{duration(menuLine.singleMs + menuLine.multiMs)} لعب · عليه <b>{menuLine.total} ج</b> لحد دلوقتي</p>
+            <div className="grid2">
+              {session.room.items.map((item) => {
+                const n = menuLine.items.filter((o) => o.name === item.name).length;
+                return (
+                  <button key={item.id} className={n ? 'toggle on' : 'ghost'} onClick={() => addOrder(menuLine.id, item)}>
+                    {item.name}{n > 0 && ` ×${n}`}
+                  </button>
+                );
+              })}
+            </div>
+            <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === menuLine.id)?.phone, playerText(session, menuLine, current.length > 0))}>ابعتله واتساب</a>
           </Dialog>
         )}
       </Sheets>

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession } from './helpers';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, hold } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await at(page, 0);
@@ -38,7 +38,7 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
 
   await at(page, 90);
   await expect(chip(page, 'علي')).toContainText('1:30:00');
-  await button(page, 'إيقاف').click();
+  await hold(page, button(page, 'إيقاف'));
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await button(page, 'الحساب').click();
 

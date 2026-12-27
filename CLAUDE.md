@@ -46,6 +46,7 @@ python scripts/og.py   # redraw og.png and PWA icons (needs Python Playwright)
 - A session copies room prices and menu at start; edits never change old sessions
 - Changing the saved data shape needs a `version` bump and a migration in `storage.ts`
 - Staff alert must stay blocking (no outside tap or Escape)
+- Long press (`useHold`) is a shortcut only, except إيقاف which needs it
 - Used in dim rooms: no blue theme, no pure white surfaces
 - Never invent testimonials or usage numbers; not affiliated with Sony
 

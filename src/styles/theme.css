@@ -1,17 +1,26 @@
 @import '@fontsource-variable/changa';
 @import '@fontsource-variable/alexandria';
 
+/* digits and the clock colon only; all other letters fall through to the next family */
+@font-face {
+  font-family: 'Num';
+  src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0030-003A;
+}
+
 :root {
   --field: #10261c; --field-deep: #0a1a13; --field-line: #3d6650;
   --strap: #e6ece4; --ink: #0d1f16; --ink-soft: #3f5a4a;
   --text: #ffffff; --soft: #a9c2b2;
   --clock: #f2c71b; --live: #d4281c; --warn: #f2c71b;
-  --display: 'Changa Variable', sans-serif;
+  --display: 'Num', 'Changa Variable', sans-serif;
   --cut: polygon(0 0, 100% 0, 100% 100%, 14px 100%);
   --rule: #cbd6cc;
   --radius: 24px; --radius-btn: 14px;
   color-scheme: dark; background: var(--field); color: var(--text);
-  font-family: 'Alexandria Variable', sans-serif; font-size: 16px; line-height: 1.6;
+  font-family: 'Num', 'Alexandria Variable', sans-serif; font-size: 16px; line-height: 1.6;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100dvh; }

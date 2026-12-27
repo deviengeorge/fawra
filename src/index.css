@@ -20,7 +20,7 @@
   --color-current: currentColor;
 
   --font-display: var(--display);
-  --font-sans: 'Alexandria Variable', sans-serif;
+  --font-sans: 'Num', 'Alexandria Variable', sans-serif;
 
   --text-label: 0.875rem;
   --text-title: 1.35rem;
@@ -73,6 +73,12 @@
   button.small { @apply min-h-10 text-sm; }
   button.icon { @apply size-tap flex-none rounded-full bg-fg/8 p-0 text-fg; }
   button.icon.trash { @apply text-[#ff8a7f]; }
+
+  /* long press: no text selection or callout under the finger */
+  [data-hold] { @apply select-none; -webkit-touch-callout: none; }
+  button.hold { @apply relative overflow-hidden; }
+  button.hold::after { content: ''; @apply absolute inset-x-0 bottom-0 h-1.5 origin-right scale-x-0 bg-fg; }
+  button.hold:active::after { @apply scale-x-100; transition: scale 0.5s linear; }
 
   .muted { @apply text-label text-soft; }
   .error { @apply font-bold text-clock; }
@@ -172,8 +178,12 @@
   .sheet::before { content: ''; @apply h-1 w-11 self-center rounded-full bg-line; }
   .sheet-head { @apply flex items-center justify-between gap-3; }
   .sheet h2 { @apply m-0 text-2xl; }
-  .receipt-scroll { @apply shrink-0 overflow-auto; }
-  .receipt { @apply mx-auto block w-full max-w-90 rounded-btn; }
+  /* a fixed frame; the whole receipt always fits inside it, total included */
+  .receipt-frame { @apply mx-auto max-h-[45dvh] w-full max-w-90 shrink-0; container-type: size; }
+  /* the pale block is the placeholder, at the picture's exact shape */
+  .receipt { @apply mx-auto overflow-hidden rounded-btn bg-strap ring-1 ring-line; }
+  .receipt:not(:has(img)) { @apply animate-pulse; }
+  .receipt img { @apply block size-full; }
 
   /* home */
   .appbar { @apply flex items-center justify-between; }

@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 export const T0 = new Date('2026-05-01T20:00:00+03:00').getTime();
 export const at = (page: Page, minutes: number) => page.clock.setFixedTime(T0 + minutes * 60_000);
@@ -7,6 +7,14 @@ export const button = (page: Page, name: string | RegExp) => page.getByRole('but
 export const chip = (page: Page, name: string) => page.locator('button.chip', { hasText: name });
 export const card = (page: Page, name: string) =>
   page.locator('.card').filter({ has: page.locator('strong', { hasText: name }) });
+/** A long press, the way a finger does it. */
+export const hold = async (page: Page, target: Locator) => {
+  await target.scrollIntoViewIfNeeded();
+  await target.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(700);
+  await page.mouse.up();
+};
 export const nav = (page: Page, name: string) => page.locator('nav').getByRole('link', { name }).click();
 
 export async function createRoom(page: Page) {

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession } from './helpers';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, hold } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await at(page, 0);
@@ -84,7 +84,7 @@ test('an accidental stop can be undone', async ({ page }) => {
   await button(page, 'ابدأ سنجل').click();
   await acknowledge(page, 'قول للستاف يشغّل سنجل');
   await at(page, 30);
-  await button(page, 'إيقاف').click();
+  await hold(page, button(page, 'إيقاف'));
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await button(page, 'رجّع العداد').click();
   await acknowledge(page, 'قول للستاف يشغّل سنجل');

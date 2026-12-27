@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { Clock, useNow } from '../components/Clock';
 import { Icon } from '../components/Icon';
+import { useHold } from '../components/useHold';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf } from '../lib/money';
 import { forgotten, running } from '../lib/session';
@@ -13,6 +14,7 @@ import { useStore } from '../store';
 export function Home() {
   const { data, update } = useStore();
   const navigate = useNavigate();
+  const hold = useHold();
   const open = data.sessions.find((s) => s.status === 'open');
   const stats = homeStats(data.sessions, Date.now());
 
@@ -40,7 +42,7 @@ export function Home() {
           {data.rooms.length === 0 && <Link className="card next" to="/rooms">ضيف أول روم <Icon name="next" /></Link>}
           <div className="carousel">
             {data.rooms.map((room) => (
-              <button key={room.id} className="card fixture" onClick={() => start(room)}>
+              <button key={room.id} className="card fixture" onClick={() => start(room)} {...hold(() => navigate('/rooms', { state: { edit: room.id } }))}>
                 <strong>{room.name}</strong>
                 <span className="chips col-start-1">
                   <span>سنجل <b>{room.singlePrice} ج</b></span>

@@ -4,10 +4,11 @@ import type { BillLine } from '../lib/money';
 import { Clock } from './Clock';
 import { Count } from './Count';
 import { Icon } from './Icon';
+import type { useHold } from './useHold';
 
-type Props = { line: BillLine; selected: boolean; playing: boolean; shake: number; change?: 'in' | 'out'; onTap: () => void };
+type Props = { line: BillLine; selected: boolean; playing: boolean; shake: number; change?: 'in' | 'out'; onTap: () => void; holding: ReturnType<ReturnType<typeof useHold>> };
 
-export function PlayerChip({ line, selected, playing, shake, change, onTap }: Props) {
+export function PlayerChip({ line, selected, playing, shake, change, onTap, holding }: Props) {
   // never played: just a name, so a full bench does not push orders off screen
   const idle = !selected && !change && line.singleMs + line.multiMs === 0 && line.total === 0;
   return (
@@ -17,6 +18,7 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap }: Pr
       aria-pressed={selected}
       animate={shake ? { x: [0, -8, 8, -5, 5, 0] } : undefined}
       onClick={onTap}
+      {...holding}
     >
       <Avatar id={line.id} />
       <strong>{line.name}</strong>

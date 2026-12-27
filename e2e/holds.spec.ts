@@ -1,0 +1,78 @@
+import { expect, test } from '@playwright/test';
+import { acknowledge, at, button, chip, createRoom, dialog, hold, nav, startSession } from './helpers';
+
+test.beforeEach(async ({ page }) => {
+  await at(page, 0);
+  await createRoom(page);
+});
+
+const onPitch = async (page: import('@playwright/test').Page) => {
+  await startSession(page, ['علي', 'عمر']);
+  await chip(page, 'علي').click();
+  await chip(page, 'عمر').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+};
+
+test('holding a player opens his menu without moving him', async ({ page }) => {
+  await onPitch(page);
+  await at(page, 60);
+  await hold(page, chip(page, 'علي'));
+  await expect(dialog(page)).toContainText('30 ج');
+  await dialog(page).getByRole('button', { name: /بيبسي/ }).click();
+  await expect(dialog(page).getByRole('link', { name: 'ابعتله واتساب' })).toBeVisible();
+  await button(page, 'إقفل').click();
+  await expect(chip(page, 'علي')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('li')).toHaveText(['علي: بيبسي · 20 ج']);
+});
+
+test('holding a drink orders one for everyone on the pitch; holding an order repeats it', async ({ page }) => {
+  await onPitch(page);
+  await hold(page, button(page, /^بيبسي/));
+  await expect(page.locator('li')).toHaveCount(2);
+  await button(page, /الغي الدور/).click();
+  await expect(page.locator('li')).toHaveCount(0);
+  await hold(page, button(page, /^بيبسي/));
+  await hold(page, page.locator('li').first());
+  await expect(page.locator('li')).toHaveCount(3);
+});
+
+test('a tap does not stop the clock, a hold does', async ({ page }) => {
+  await onPitch(page);
+  await button(page, 'إيقاف').click();
+  await expect(page.getByRole('status')).toHaveText('دوس مطوّل علشان توقف');
+  await expect(page.getByRole('alertdialog')).toHaveCount(0);
+  await hold(page, button(page, 'إيقاف'));
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+});
+
+test('holding a room on home edits it', async ({ page }) => {
+  await nav(page, 'الرئيسية');
+  await hold(page, page.locator('button.card', { hasText: 'أرينا' }));
+  await expect(page.getByRole('dialog', { name: 'الروم' })).toBeVisible();
+});
+
+test('the receipt does not move while it loads or switches detail', async ({ page }) => {
+  await onPitch(page);
+  await at(page, 60);
+  await hold(page, button(page, 'إيقاف'));
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+  await button(page, 'الحساب').click();
+  await page.getByRole('button', { name: 'الإيصال' }).first().click();
+  const send = button(page, /ابعت صورة|بيتجهز/);
+  await expect(dialog(page).getByRole('img', { name: /إيصال/ })).toBeVisible();
+  await page.waitForTimeout(500); // the sheet has finished sliding in
+  const before = await send.boundingBox();
+  // watch every frame across the switch, not just the end state
+  await page.evaluate(() => {
+    const seen: number[] = ((window as unknown as { tops: number[] }).tops = []);
+    const look = () => { seen.push(Math.round(document.querySelector('.receipt-frame')!.getBoundingClientRect().height)); requestAnimationFrame(look); };
+    look();
+  });
+  for (let i = 0; i < 2; i++) {
+    await button(page, /بالتفاصيل/).click();
+    await page.waitForTimeout(400);
+  }
+  expect(await send.boundingBox()).toEqual(before);
+  expect(new Set(await page.evaluate(() => (window as unknown as { tops: number[] }).tops)).size).toBe(1);
+});
