@@ -24,6 +24,7 @@ const session = obj({
   status: (v) => v === 'open' || v === 'paid',
   createdAt: time,
   actual: (v) => v === undefined || money(v),
+  paidIds: (v) => v === undefined || list(str)(v),
 });
 const data = obj({
   version: (v) => v === 1 || v === 2,

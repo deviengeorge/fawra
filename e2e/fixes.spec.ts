@@ -105,3 +105,11 @@ test('the shop number can replace the clock', async ({ page }) => {
   await button(page, 'احفظ').click();
   await expect(card(page, 'علي').locator('.money')).toHaveText('50 ج');
 });
+
+test('mark who already paid', async ({ page }) => {
+  await oneHour(page);
+  const paid = card(page, 'علي').getByRole('button', { name: 'دفع', exact: true });
+  await paid.click();
+  await expect(paid).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.totals b').last()).toHaveText('0 ج');
+});

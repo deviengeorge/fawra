@@ -30,6 +30,12 @@ export function Check() {
   const paid = session.status === 'paid';
   const live = !!running(session.periods);
   const bill = computeBill(session, now);
+  const togglePaid = (pid: string) =>
+    updateSession(session.id, (s) => {
+      const ids = s.paidIds ?? [];
+      return { ...s, paidIds: ids.includes(pid) ? ids.filter((x) => x !== pid) : [...ids, pid] };
+    });
+  const owed = bill.lines.filter((l) => !session.paidIds?.includes(l.id)).reduce((sum, l) => sum + l.total, 0);
   const stop = () => {
     const at = Math.floor(Date.now() / 1000) * 1000;
     updateSession(session.id, (s) => ({ ...s, periods: apply(s.periods, [], at) }));
@@ -57,6 +63,9 @@ export function Check() {
             <div className="row"><Avatar id={line.id} /><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
+            {!live && line.total > 0 && (
+              <button className={session.paidIds?.includes(line.id) ? 'toggle on' : 'ghost'} aria-pressed={!!session.paidIds?.includes(line.id)} onClick={() => togglePaid(line.id)}>دفع</button>
+            )}
             {!live && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
           </motion.div>
         );
@@ -65,6 +74,7 @@ export function Check() {
       <div className="totals">
         <span>تشيك المحل</span><b>{bill.roomCheck} ج</b>
         <span>المتجمع</span><b>{bill.collected} ج</b>
+        {!!session.paidIds?.length && <><span>لسه ما اتدفعش</span><b>{owed} ج</b></>}
       </div>
       </div>
 
@@ -109,7 +119,7 @@ export function Check() {
       )}
       {paying && (
         <Confirm
-          title="كله دفع؟ مش هتقدر تعدّل بعد كده" yes="أيوه، اتدفع" onClose={() => setPaying(false)}
+          title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" onClose={() => setPaying(false)}
           onYes={() => updateSession(session.id, (s) => ({ ...s, status: 'paid' }))}
         />
       )}

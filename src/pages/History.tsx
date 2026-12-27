@@ -14,6 +14,9 @@ export function History() {
         <Link className="card" key={s.id} to={`/check/${s.id}`}>
           <div className="row"><strong>{s.room.name}</strong><b className="money">{computeBill(s, 0).collected} ج</b></div>
           <span>{date(s.createdAt)}</span>
+          {!!s.paidIds?.length && computeBill(s, 0).lines.some((l) => l.total > 0 && !s.paidIds!.includes(l.id)) && (
+            <span>لسه في ناس ما دفعتش</span>
+          )}
         </Link>
       ))}
     </>

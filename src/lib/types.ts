@@ -13,6 +13,8 @@ export type Session = {
   createdAt: number;
   /** What the shop really charged, when it differs from the clock. */
   actual?: number;
+  /** Players who already handed over their money. */
+  paidIds?: string[];
 };
 export type Data = { version: 2; players: Player[]; rooms: Room[]; sessions: Session[] };
 export type Mode = 'single' | 'multi';
