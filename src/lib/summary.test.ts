@@ -11,5 +11,5 @@ it('lists only players who owe, then the total', () => {
     periods: [{ id: 'p', start: 0, end: 3_600_000, playerIds: ['a'] }],
     orders: [],
   };
-  expect(summaryText(s, computeBill(s, 0))).toBe('حساب الروم · أرينا\nعلي: 60 ج\nالإجمالي: 60 ج');
+  expect(summaryText(s, computeBill(s, 0))).toBe('حساب الروم · أرينا\nعلي: 60 ج (لعب 1:00:00)\nالإجمالي: 60 ج');
 });
