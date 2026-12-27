@@ -113,6 +113,8 @@ Marking a session paid locks it and saves it to history.
 Once the timer is stopped, before or after paying, each player gets a receipt: date, room, Single minutes, Multi minutes, play cost,
 items with prices, total. Shared as a PNG drawn on a
 canvas on the phone (`receiptImage.ts`), or as a WhatsApp text message.
+A toggle in the receipt adds each stretch the player was on: from, to, duration,
+mode and who with.
 
 Each player card also has a WhatsApp button that sends only that player's share
 (`wa.me`, to the optional number saved on the player).

@@ -7,4 +7,7 @@ export function clock(ms: number) {
 const dateFormat = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
 export const date = (ms: number) => dateFormat.format(ms);
 
+const timeFormat = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeStyle: 'short' });
+export const time = (ms: number) => timeFormat.format(ms);
+
 export const MODE = { single: 'سنجل', multi: 'مالتي' } as const;

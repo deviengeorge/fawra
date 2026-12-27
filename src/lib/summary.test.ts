@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { computeBill } from './money';
-import { summaryText } from './summary';
+import { playerText, summaryText, timeline } from './summary';
 import type { Session } from './types';
 
 it('lists only players who owe, then the total', () => {
@@ -12,4 +12,28 @@ it('lists only players who owe, then the total', () => {
     orders: [],
   };
   expect(summaryText(s, computeBill(s, 0))).toBe('فورة · أرينا\nعلي: 60 ج (لعب 1:00:00)\nالإجمالي: 60 ج');
+});
+
+it('tells a player who they played with, when and for how long', () => {
+  const m = 60_000;
+  const s: Session = {
+    id: 's', status: 'open', createdAt: 0,
+    room: { id: 'r', name: 'أرينا', singlePrice: 60, multiPrice: 90, items: [] },
+    players: [{ id: 'd', name: 'ديفين' }, { id: 'b', name: 'بيشوي' }, { id: 'r', name: 'روماني' }],
+    periods: [
+      { id: '1', start: 0, end: 10 * m, playerIds: ['d', 'b'] },
+      { id: '2', start: 10 * m, end: 20 * m, playerIds: ['b', 'd'] }, // same pair goes on: one stretch
+      { id: '3', start: 20 * m, end: 60 * m, playerIds: ['d', 'r'] },
+      { id: '4', start: 70 * m, end: 80 * m, playerIds: ['r'] },
+    ],
+    orders: [],
+  };
+  expect(timeline(s, 'd', 0)).toEqual([
+    { start: 0, end: 20 * m, mode: 'single', others: ['بيشوي'] },
+    { start: 20 * m, end: 60 * m, mode: 'single', others: ['روماني'] },
+  ]);
+  const [dLine, , rLine] = computeBill(s, 0).lines;
+  expect(playerText(s, dLine, false, true)).toContain('سنجل 0:20:00 مع بيشوي');
+  expect(playerText(s, dLine, false)).not.toContain('بيشوي');
+  expect(playerText(s, rLine, false, true)).toContain('سنجل 0:10:00 لوحدك');
 });

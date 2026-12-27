@@ -1,5 +1,6 @@
-import { clock, date } from './format';
+import { clock, date, MODE } from './format';
 import type { BillLine } from './money';
+import { company, span, timeline } from './summary';
 import type { Session } from './types';
 
 const W = 360;
@@ -7,13 +8,18 @@ const SCALE = 3;
 const HEAD = 100;
 const WHO = 80;
 const ROW = 38;
+const TALL = 58;
 const SUM = 76;
 const display = (px: number) => `800 ${px}px 'Changa Variable'`;
 const body = (px: number, weight = 400) => `${weight} ${px}px 'Alexandria Variable'`;
 
 /** Drawn straight on a canvas: DOM screenshots (foreignObject) fail on phone browsers. */
-export async function receiptImage(session: Session, line: BillLine, avatar: string) {
-  const rows: [string, string][] = [
+export async function receiptImage(session: Session, line: BillLine, avatar: string, detailed: boolean) {
+  // label, value, and a smaller line under the label
+  const rows: [string, string, string?][] = [
+    ...(detailed
+      ? timeline(session, line.id, Date.now()).map((s): [string, string, string] => [company(s), clock(s.end - s.start), `${span(s)} · ${MODE[s.mode]}`])
+      : []),
     ['وقت السنجل', clock(line.singleMs)],
     ['وقت المالتي', clock(line.multiMs)],
     ['حساب اللعب', `${line.play} ج`],
@@ -26,7 +32,7 @@ export async function receiptImage(session: Session, line: BillLine, avatar: str
   robot.src = avatar;
   await robot.decode();
 
-  const height = HEAD + WHO + rows.length * ROW + 16 + SUM;
+  const height = HEAD + WHO + rows.reduce((sum, r) => sum + (r[2] ? TALL : ROW), 0) + 16 + SUM;
   const canvas = document.createElement('canvas');
   canvas.width = W * SCALE;
   canvas.height = height * SCALE;
@@ -57,12 +63,15 @@ export async function receiptImage(session: Session, line: BillLine, avatar: str
   ctx.drawImage(robot, W - 68, HEAD + 16, 48, 48);
   text(line.name, HEAD + 42, display(36), 'ink', 'right', 80, W - 100);
 
-  rows.forEach(([label, value], i) => {
-    const y = HEAD + WHO + i * ROW;
+  let y = HEAD + WHO;
+  for (const [label, value, under] of rows) {
+    const h = under ? TALL : ROW;
     text(label, y + ROW / 2, body(15), 'ink', 'right', 20, 220);
+    if (under) text(under, y + 40, body(12), 'ink-soft');
     text(value, y + ROW / 2, body(15, 700), 'ink', 'left');
-    box(y + ROW - 1, 1, 'rule');
-  });
+    box(y + h - 1, 1, 'rule');
+    y += h;
+  }
 
   box(height - SUM, SUM, 'field');
   text('الإجمالي', height - SUM / 2, body(16, 700), 'text');
