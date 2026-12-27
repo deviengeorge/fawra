@@ -9,7 +9,7 @@ import './index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StoreProvider>
-    <BrowserRouter>
+    <BrowserRouter basename="/app">
       <Layout />
     </BrowserRouter>
   </StoreProvider>,

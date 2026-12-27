@@ -1,0 +1,123 @@
+import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession } from './helpers';
+
+test.beforeEach(async ({ page }) => {
+  await at(page, 0);
+  await createRoom(page);
+});
+
+test('a full night: timers, staff alerts, orders, check, receipts, history', async ({ page }) => {
+  await startSession(page, ['علي', 'عمر', 'سارة', 'محمد', 'هاني']);
+
+  await chip(page, 'علي').click();
+  await chip(page, 'عمر').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+
+  await at(page, 30);
+  await chip(page, 'سارة').click();
+  await chip(page, 'محمد').click();
+  // a fifth player cannot be selected
+  await chip(page, 'هاني').click();
+  await expect(chip(page, 'هاني')).toHaveAttribute('aria-pressed', 'false');
+  await button(page, 'طبّق مالتي').click();
+  await acknowledge(page, 'قول للستاف يحوّل مالتي');
+
+  await at(page, 60);
+  for (const name of ['عمر', 'سارة', 'محمد']) await chip(page, name).click();
+  await button(page, 'طبّق سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+
+  await button(page, /^بيبسي/).click();
+  await dialog(page).getByRole('button', { name: 'عمر' }).click();
+  await button(page, /^شاي/).click();
+  await dialog(page).getByRole('button', { name: 'هاني' }).click();
+
+  await at(page, 90);
+  await expect(chip(page, 'علي')).toContainText('1:30:00');
+  await button(page, 'إيقاف').click();
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+  await button(page, 'الحساب').click();
+
+  for (const [name, total] of [['علي', 52], ['عمر', 52], ['سارة', 12], ['محمد', 12], ['هاني', 15]] as const) {
+    await expect(card(page, name).locator('.money')).toHaveText(`${total} ج`);
+  }
+  await expect(page.locator('.totals b')).toHaveText(['140 ج', '143 ج']);
+
+  await button(page, 'تم الدفع').click();
+  await button(page, 'أيوه، اتدفع').click();
+  await card(page, 'عمر').getByRole('button', { name: 'الإيصال' }).click();
+
+  for (const [label, magic] of [['ابعت صورة', '\x89PNG'], ['ابعت PDF', '%PDF']] as const) {
+    const [download] = await Promise.all([page.waitForEvent('download'), button(page, label).click()]);
+    const file = test.info().outputPath(download.suggestedFilename());
+    await download.saveAs(file);
+    const bytes = await readFile(file);
+    expect(bytes.subarray(0, 4).toString('latin1')).toBe(magic);
+    expect(bytes.length).toBeGreaterThan(5000);
+  }
+  await dialog(page).screenshot({ path: test.info().outputPath('receipt-dialog.png') });
+  await button(page, 'إقفل').click();
+
+  await nav(page, 'السجل');
+  await expect(card(page, 'أرينا')).toContainText('143 ج');
+});
+
+test('a running timer survives reload; forgotten stop can be fixed', async ({ page }) => {
+  await startSession(page, ['علي', 'عمر']);
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+
+  await at(page, 120);
+  await page.reload();
+  await expect(chip(page, 'علي')).toContainText('2:00:00');
+
+  await button(page, 'الحساب').click();
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+  await expect(page).toHaveURL(/\/check\//);
+  await expect(card(page, 'علي').locator('.money')).toHaveText('120 ج');
+
+  await button(page, /عدّل الأوقات/).click();
+  const end = dialog(page).getByLabel('لحد');
+  await end.fill('2026-05-01T19:00');
+  await button(page, 'احفظ الأوقات').click();
+  await expect(dialog(page).getByRole('alert')).toHaveText('النهاية لازم تبقى بعد البداية');
+  await end.fill('2026-05-01T21:00');
+  await button(page, 'احفظ الأوقات').click();
+  await expect(card(page, 'علي').locator('.money')).toHaveText('60 ج');
+});
+
+test('price changes do not alter the running session', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await nav(page, 'الرومات');
+  await button(page, 'عدّل').click();
+  await dialog(page).getByLabel('سعر السنجل في الساعة').fill('100');
+  await button(page, 'احفظ').click();
+  await nav(page, 'الرئيسية');
+  await page.getByRole('link', { name: /كمّل القعدة/ }).click();
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 60);
+  await expect(chip(page, 'علي')).toContainText('60 ج');
+});
+
+test('backup export, bad import, restore', async ({ page }) => {
+  await nav(page, 'النسخة');
+  const [download] = await Promise.all([page.waitForEvent('download'), button(page, 'احفظ نسخة').click()]);
+  const file = test.info().outputPath('backup.txt');
+  await download.saveAs(file);
+
+  const input = page.locator('input[type=file]');
+  await input.setInputFiles({ name: 'bad.txt', mimeType: 'text/plain', buffer: Buffer.from('nope') });
+  await expect(page.getByRole('status')).toHaveText('الملف ده مش نسخة سليمة');
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await input.setInputFiles(file);
+  await dialog(page).getByRole('button', { name: 'استرجع', exact: true }).click();
+  await nav(page, 'الرومات');
+  await expect(card(page, 'أرينا')).toBeVisible();
+});
