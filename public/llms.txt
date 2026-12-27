@@ -1,0 +1,30 @@
+# حساب الروم (Hesab El Room)
+
+> Free Egyptian Arabic web app that splits a PlayStation room bill among friends by each person's actual playing time, plus their own orders. Works offline, no account, data stays on the phone. Not affiliated with Sony.
+
+- Site: https://hesab-elroom.vercel.app/
+- App: https://hesab-elroom.vercel.app/app/
+- Modes: 1-2 players = single price, 3-4 players = multi price, per room per hour
+- Each share is rounded up to a whole Egyptian pound
+- Receipts: PNG or PDF, shared through the phone share sheet (for example WhatsApp)
+
+## أسئلة
+
+### إزاي بيتقسم حساب روم البلايستيشن؟
+وقت السنجل ووقت المالتي كل واحد بيتحسب لوحده. تمن كل وقت بيتقسم على اللعيبة بنسبة الدقايق اللي كل واحد لعبها، وبعدين بتتضاف طلباته. نصيب كل واحد بيتقرب لفوق لأقرب جنيه.
+
+### اللي قاعد في الروم ومالعبش بيدفع؟
+لأ. اللي مالعبش حساب لعبه صفر، ولو طلب مشروب أو أكل بيدفع تمنه بس.
+
+### إمتى بيتحسب سنجل وإمتى مالتي؟
+لاعب أو اتنين سنجل، و3 أو 4 مالتي. التطبيق بيبدل لوحده ويفكرك تقول للستاف يحول العداد.
+
+### التطبيق ببلاش؟
+أيوه، ببلاش ومن غير تسجيل ولا إعلانات.
+
+### بيشتغل من غير نت؟
+أيوه، بعد ما تفتحه أول مرة بيشتغل من غير إنترنت، وتقدر تضيفه على الشاشة الرئيسية زي أي تطبيق.
+
+### بياناتنا بتروح فين؟
+بتفضل على موبايلك بس. مفيش سيرفر ولا حساب. وتقدر تعمل نسخة احتياطية في ملف.
+
