@@ -9,9 +9,13 @@ def b64(path):
 
 
 files = 'node_modules/@fontsource-variable/changa/files/changa-{}-wght-normal.woff2'
-icon = Path('public/icon.svg').read_text()
-# the share image uses the controller alone, without the icon's square and pitch lines
-pad = icon[icon.index('  <g transform'):icon.rindex('</svg>')]
+pad = """<g transform="translate(256 262) scale(.92) translate(-256 -272)">
+<path fill="#e6ece4" d="M152 150h208c62 0 90 57 102 148 10 76-10 112-44 112-32 0-48-34-78-68H172c-30 34-46 68-78 68-34 0-54-36-44-112 12-91 40-148 102-148z"/>
+<path fill="#0d1f16" d="M146 190h28v28h28v28h-28v28h-28v-28h-28v-28h28z"/>
+<g fill="#f2c71b" stroke="#0d1f16" stroke-width="8"><circle cx="358" cy="196" r="20"/><circle cx="318" cy="236" r="20"/><circle cx="358" cy="276" r="20"/></g>
+<circle cx="398" cy="236" r="20" fill="#d4281c" stroke="#0d1f16" stroke-width="8"/>
+<g fill="#0d1f16"><circle cx="213" cy="302" r="28"/><circle cx="299" cy="302" r="28"/></g>
+<rect x="228" y="182" width="56" height="20" rx="10" fill="#d4281c"/></g>"""
 html = f"""<html dir="rtl"><style>
 @font-face{{font-family:C;font-weight:200 800;src:url(data:font/woff2;base64,{b64(files.format('arabic'))});unicode-range:U+0600-06FF}}
 @font-face{{font-family:C;font-weight:200 800;src:url(data:font/woff2;base64,{b64(files.format('latin'))});unicode-range:U+0000-00FF}}

@@ -14,6 +14,18 @@ p { margin: 0; }
 .cta:focus-visible { outline-offset: -5px; outline-color: var(--ink); }
 .note { color: var(--soft); font-size: .85rem; }
 
+.brand { display: flex; align-items: center; gap: .6rem; margin-block-start: 1.25rem; font: 800 1.5rem var(--display); }
+.brand img { border-radius: var(--radius-btn); box-shadow: 0 0 0 1px var(--field-line); }
+
+/* the arguments everyone knows, each answered */
+.pains { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.pains li { background: var(--strap); color: var(--ink); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+.pains li:nth-child(odd) { rotate: -1deg; }
+.pains li:nth-child(even) { rotate: 1deg; }
+.pains li:first-child { background: var(--clock); }
+.pains h3 { font-size: 1.6rem; margin-block-end: .35rem; }
+.pains p { max-width: 45ch; }
+
 /* example broadcast */
 .broadcast { margin-block: 1.5rem 0; }
 .broadcast figcaption { color: var(--soft); font-size: .85rem; margin-block-end: .5rem; }

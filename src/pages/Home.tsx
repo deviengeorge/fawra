@@ -28,7 +28,7 @@ export function Home() {
   return (
     <>
       <header className="appbar">
-        <h1>فورة</h1>
+        <h1 className="flex items-center gap-3"><img className="size-12 rounded-btn ring-1 ring-line" src="/icon.svg" alt="" />فورة</h1>
         <Link to="/backup" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
       </header>
       <p className="muted">كل واحد يدفع على قد ما لعب.</p>
