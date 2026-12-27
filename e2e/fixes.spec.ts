@@ -213,3 +213,9 @@ test('a stop from the check page can be undone', async ({ page }) => {
   await at(page, 90);
   await expect(card(page, 'علي').locator('.money')).toHaveText('90 ج');
 });
+
+test('people who never played are one line on the check', async ({ page }) => {
+  await oneHour(page);
+  await expect(card(page, 'عمر')).toHaveCount(0);
+  await expect(page.getByText('ما لعبوش: عمر')).toBeVisible();
+});

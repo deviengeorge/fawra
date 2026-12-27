@@ -33,6 +33,8 @@ export function Check() {
   const paid = session.status === 'paid';
   const live = !!running(session.periods);
   const bill = computeBill(session, now);
+  const took = (l: BillLine) => l.singleMs + l.multiMs > 0 || l.items.length > 0;
+  const out = bill.lines.filter((l) => !took(l)).map((l) => l.name);
   const togglePaid = (pid: string) =>
     updateSession(session.id, (s) => {
       const ids = s.paidIds ?? [];
@@ -63,8 +65,7 @@ export function Check() {
         <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
       </header>
 
-      {bill.lines.map((line, i) => {
-        const hasReceipt = line.singleMs + line.multiMs > 0 || line.items.length > 0;
+      {bill.lines.filter(took).map((line, i) => {
         return (
           <motion.div
             className={`card stat${line.total ? '' : ' zero'}`} key={line.id}
@@ -76,10 +77,12 @@ export function Check() {
             {!live && line.total > 0 && (
               <button className={session.paidIds?.includes(line.id) ? 'toggle on' : 'ghost'} aria-pressed={!!session.paidIds?.includes(line.id)} onClick={() => togglePaid(line.id)}>{session.paidIds?.includes(line.id) ? 'دفع ✓' : 'علّم إنه دفع'}</button>
             )}
-            {!live && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
+            {!live && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
           </motion.div>
         );
       })}
+
+      {out.length > 0 && <p className="muted">ما لعبوش: {out.join('، ')}</p>}
 
       <div className="totals">
         <span>تشيك المحل</span><b>{bill.roomCheck} ج</b>
