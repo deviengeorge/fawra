@@ -1,3 +1,4 @@
+import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
@@ -159,7 +160,7 @@ function Board({ session }: { session: Session }) {
       {adding && (
         <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
           <div className="items">
-            {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}>+ {p.name}</button>)}
+            {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}><Avatar id={p.id} />+ {p.name}</button>)}
           </div>
           <form className="row" onSubmit={createAndJoin}>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
@@ -174,7 +175,7 @@ function Board({ session }: { session: Session }) {
               <button key={p.id} className="ghost" onClick={() => {
                 patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }));
                 setOrdering(null);
-              }}>{p.name}</button>
+              }}><Avatar id={p.id} />{p.name}</button>
             ))}
           </div>
         </Dialog>

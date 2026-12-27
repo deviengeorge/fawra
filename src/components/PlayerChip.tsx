@@ -1,3 +1,4 @@
+import { Avatar } from './Avatar';
 import { motion } from 'motion/react';
 import type { BillLine } from '../lib/money';
 import { Clock } from './Clock';
@@ -14,6 +15,7 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap }: Pr
       animate={shake ? { x: [0, -8, 8, -5, 5, 0] } : undefined}
       onClick={onTap}
     >
+      <Avatar id={line.id} />
       <strong>{line.name}</strong>
       {change && (
         <span className={`sub ${change}`}><Icon name={change} />{change === 'in' ? 'داخل' : 'خارج'}</span>

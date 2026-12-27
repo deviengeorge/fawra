@@ -1,3 +1,4 @@
+import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog } from '../components/Dialog';
@@ -41,6 +42,7 @@ export function Players() {
         <AnimatePresence>
           {data.players.map((p) => (
             <motion.li key={p.id} layout initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ opacity: 0, x: 60 }}>
+              <Avatar id={p.id} />
               <span>{p.name}</span>
               <button className="ghost" onClick={() => setEditing(p)}>عدّل</button>
               <button className="ghost" onClick={() => setRemoving(p)}>امسح</button>

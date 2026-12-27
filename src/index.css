@@ -151,3 +151,5 @@ button.remove { width: 2.75rem; padding: 0; }
 .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .file:focus-within { outline: 3px solid var(--clock); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.avatar { width: 2.25rem; height: 2.25rem; flex: none; vertical-align: middle; }
+button:has(> .avatar):not(.chip) { display: inline-flex; align-items: center; gap: .5rem; }

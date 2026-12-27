@@ -1,3 +1,4 @@
+import { Avatar } from './Avatar';
 import { useState } from 'react';
 import { validatePeriods, type PeriodError } from '../lib/session';
 import type { Period, Session } from '../lib/types';
@@ -59,7 +60,7 @@ export function PeriodEditor({ session, onSave }: { session: Session; onSave: (p
                       key={player.id} className={on ? 'toggle on' : 'toggle'} aria-pressed={on}
                       disabled={!on && p.playerIds.length >= 4}
                       onClick={() => set(p.id, { playerIds: on ? p.playerIds.filter((x) => x !== player.id) : [...p.playerIds, player.id] })}
-                    >{player.name}</button>
+                    ><Avatar id={player.id} />{player.name}</button>
                   );
                 })}
               </div>

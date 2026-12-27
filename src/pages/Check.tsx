@@ -1,3 +1,4 @@
+import { Avatar } from '../components/Avatar';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
@@ -42,7 +43,7 @@ export function Check() {
             className={`card stat${line.total ? '' : ' zero'}`} key={line.id}
             initial={{ y: 24 }} animate={{ y: 0 }} transition={{ delay: i * 0.07 }}
           >
-            <div className="row"><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
+            <div className="row"><Avatar id={line.id} /><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
             {paid && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}

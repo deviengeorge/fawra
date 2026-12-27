@@ -1,3 +1,4 @@
+import { Avatar } from './Avatar';
 import { useEffect, useRef, useState } from 'react';
 import { clock, date } from '../lib/format';
 import type { BillLine } from '../lib/money';
@@ -29,7 +30,7 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
             <h3>{session.room.name}</h3>
             <p>{date(session.createdAt)}</p>
           </header>
-          <p className="who">{line.name}</p>
+          <p className="who"><Avatar id={line.id} /> {line.name}</p>
           <dl>
             <dt>وقت السنجل</dt><dd><bdi>{clock(line.singleMs)}</bdi></dd>
             <dt>وقت المالتي</dt><dd><bdi>{clock(line.multiMs)}</bdi></dd>
