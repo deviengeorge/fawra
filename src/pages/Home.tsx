@@ -87,7 +87,7 @@ function LiveWidget({ session }: { session: Session }) {
         <span className="faces">{ids.map((id) => <Avatar key={id} id={id} />)}</span>
         <b className="money">{bill.roomCheck} ج</b>
       </div>
-      <span>{forgotten(session.periods, now) ? 'نسيتوا العداد؟ ' : ''}كمّل الماتش</span>
+      <span>{!ids.length && session.periods.length > 0 ? 'العداد واقف، حاسبوا أو كمّلوا' : `${forgotten(session.periods, now) ? 'نسيتوا العداد؟ ' : ''}كمّل الماتش`}</span>
     </Link>
   );
 }

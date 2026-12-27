@@ -225,3 +225,9 @@ test('confirming payment does not look like a delete', async ({ page }) => {
   await button(page, 'تم الدفع').click();
   await expect(button(page, 'أيوه، اتدفع')).toHaveClass('go');
 });
+
+test('home says a stopped session is waiting to be settled', async ({ page }) => {
+  await oneHour(page);
+  await nav(page, 'الرئيسية');
+  await expect(page.getByRole('link', { name: /حاسبوا أو كمّلوا/ })).toBeVisible();
+});
