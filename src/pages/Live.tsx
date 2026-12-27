@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon';
 import { PlayerChip } from '../components/PlayerChip';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
-import { apply, running, switchAlert } from '../lib/session';
+import { apply, forgotten, running, switchAlert } from '../lib/session';
 import type { Item, Order, Period, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
@@ -134,6 +134,8 @@ function Board({ session }: { session: Session }) {
         </div>
         <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
       </header>
+
+      {forgotten(session.periods, now) && <p className="error" role="alert">العداد شغال بقاله أكتر من 3 ساعات، نسيتوه؟</p>}
 
       <button className="ghost small" onClick={() => setPrices({ single: String(session.room.singlePrice), multi: String(session.room.multiPrice) })}>
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل

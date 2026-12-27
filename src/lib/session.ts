@@ -4,6 +4,12 @@ import type { Mode, Period } from './types';
 
 export const running = (periods: Period[]) => periods.find((p) => p.end === null);
 
+/** Running unchanged this long: probably nobody pressed stop. */
+export const forgotten = (periods: Period[], now: number) => {
+  const current = running(periods);
+  return !!current && now - current.start >= 3 * 3_600_000;
+};
+
 const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((id) => b.includes(id));
 
 export function apply(periods: Period[], playerIds: string[], now: number): Period[] {

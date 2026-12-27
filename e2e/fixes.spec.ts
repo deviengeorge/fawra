@@ -144,3 +144,15 @@ test('renaming a player fixes the open session too', async ({ page }) => {
   await page.getByRole('link', { name: /كمّل الماتش/ }).click();
   await expect(chip(page, 'علاء')).toBeVisible();
 });
+
+test('a clock left running for hours is flagged', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 179);
+  await expect(chip(page, 'علي')).toContainText('2:59:00');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await at(page, 180);
+  await expect(page.getByRole('alert')).toContainText('نسيتوه');
+});

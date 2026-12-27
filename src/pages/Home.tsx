@@ -4,7 +4,7 @@ import { Clock, useNow } from '../components/Clock';
 import { Icon } from '../components/Icon';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf } from '../lib/money';
-import { running } from '../lib/session';
+import { forgotten, running } from '../lib/session';
 import { homeStats } from '../lib/stats';
 import { uid } from '../lib/uid';
 import type { Room, Session } from '../lib/types';
@@ -71,7 +71,8 @@ export function Home() {
 }
 
 function LiveWidget({ session }: { session: Session }) {
-  const bill = computeBill(session, useNow());
+  const now = useNow();
+  const bill = computeBill(session, now);
   const ids = running(session.periods)?.playerIds ?? [];
   return (
     <Link className="card big widget" to="/session">
@@ -86,7 +87,7 @@ function LiveWidget({ session }: { session: Session }) {
         <span className="faces">{ids.map((id) => <Avatar key={id} id={id} />)}</span>
         <b className="money">{bill.roomCheck} ج</b>
       </div>
-      <span>كمّل الماتش</span>
+      <span>{forgotten(session.periods, now) ? 'نسيتوا العداد؟ ' : ''}كمّل الماتش</span>
     </Link>
   );
 }
