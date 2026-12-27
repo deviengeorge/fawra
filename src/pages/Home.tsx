@@ -31,7 +31,7 @@ export function Home() {
       ) : (
         <>
           <h2>إنتو في أنهي روم؟</h2>
-          {data.rooms.length === 0 && <Link className="card" to="/rooms">ضيف أول روم <Icon name="next" /></Link>}
+          {data.rooms.length === 0 && <Link className="card next" to="/rooms">ضيف أول روم <Icon name="next" /></Link>}
           {data.rooms.map((room, i) => (
             <motion.button
               key={room.id} className="card fixture"
