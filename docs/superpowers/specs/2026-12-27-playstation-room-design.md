@@ -104,7 +104,7 @@ player minutes and pays 80. Omar pays 20.
 
 Marking a session paid locks it and saves it to history.
 
-Each player gets a receipt: date, room, Single minutes, Multi minutes, play cost,
+Once the timer is stopped, before or after paying, each player gets a receipt: date, room, Single minutes, Multi minutes, play cost,
 items with prices, total. Exported as PNG (`html-to-image`) or PDF (`jsPDF`
 holding that image), made on the phone. The browser renders the Arabic text.
 

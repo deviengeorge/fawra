@@ -46,7 +46,7 @@ export function Check() {
             <div className="row"><Avatar id={line.id} /><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
-            {paid && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
+            {hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
           </motion.div>
         );
       })}
