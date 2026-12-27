@@ -1,5 +1,6 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
-import { Confirm, Dialog } from '../components/Dialog';
+import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import type { Item, Room } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -44,8 +45,9 @@ export function Rooms() {
     <>
       <h1>الرومات</h1>
       {data.rooms.length === 0 && <p className="muted">ضيف الروم اللي بتروحوها بأسعارها، وبعدين ابدأ من الرئيسية.</p>}
-      {data.rooms.map((r) => (
-        <div className="card" key={r.id}>
+      <AnimatePresence>
+      {data.rooms.map((r, i) => (
+        <motion.div className="card" key={r.id} layout initial={{ y: 24 }} animate={{ y: 0 }} exit={{ opacity: 0, x: 80 }} transition={{ delay: i * 0.05 }}>
           <div className="row">
             <strong>{r.name}</strong>
             <span className="meta">{r.items.length} صنف</span>
@@ -58,34 +60,39 @@ export function Rooms() {
             <button className="ghost" onClick={() => setDraft(toDraft(r))}><Icon name="edit" />عدّل</button>
             <button className="ghost" onClick={() => setRemoving(r)}><Icon name="trash" />امسح</button>
           </div>
-        </div>
+        </motion.div>
       ))}
+      </AnimatePresence>
       <button onClick={() => setDraft(toDraft())}>+ روم جديدة</button>
-      {draft && (
-        <Dialog title="الروم" onClose={() => setDraft(null)}>
-          <form onSubmit={submit}>
-            <label>الاسم<input required pattern=".*\S.*" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
-            <label>سعر السنجل في الساعة<input {...price} value={draft.singlePrice} onChange={(e) => setDraft({ ...draft, singlePrice: e.target.value })} /></label>
-            <label>سعر المالتي في الساعة<input {...price} value={draft.multiPrice} onChange={(e) => setDraft({ ...draft, multiPrice: e.target.value })} /></label>
-            <h3>المنيو</h3>
-            {draft.items.map((i) => (
-              <div className="row" key={i.id}>
-                <input className="flex-1" required pattern=".*\S.*" placeholder="الصنف" aria-label="الصنف" value={i.name} onChange={(e) => setItem(i.id, { name: e.target.value })} />
-                <input {...price} className="w-24 flex-none" placeholder="السعر" aria-label="السعر" value={i.price} onChange={(e) => setItem(i.id, { price: e.target.value })} />
-                <button type="button" className="icon" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}><Icon name="close" /></button>
-              </div>
-            ))}
-            <button type="button" className="ghost" onClick={() => setDraft({ ...draft, items: [...draft.items, { id: uid(), name: '', price: '' }] })}>+ صنف</button>
-            <button>احفظ</button>
-          </form>
-        </Dialog>
-      )}
-      {removing && (
-        <Confirm
-          title={`تمسح ${removing.name}؟`} yes="امسح" onClose={() => setRemoving(null)}
-          onYes={() => update((d) => ({ ...d, rooms: d.rooms.filter((r) => r.id !== removing.id) }))}
-        />
-      )}
+      <Sheets>
+        {draft && (
+          <Dialog title="الروم" onClose={() => setDraft(null)}>
+            <form onSubmit={submit}>
+              <label>الاسم<input required pattern=".*\S.*" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
+              <label>سعر السنجل في الساعة<input {...price} value={draft.singlePrice} onChange={(e) => setDraft({ ...draft, singlePrice: e.target.value })} /></label>
+              <label>سعر المالتي في الساعة<input {...price} value={draft.multiPrice} onChange={(e) => setDraft({ ...draft, multiPrice: e.target.value })} /></label>
+              <h3>المنيو</h3>
+              {draft.items.map((i) => (
+                <div className="row" key={i.id}>
+                  <input className="flex-1" required pattern=".*\S.*" placeholder="الصنف" aria-label="الصنف" value={i.name} onChange={(e) => setItem(i.id, { name: e.target.value })} />
+                  <input {...price} className="w-24 flex-none" placeholder="السعر" aria-label="السعر" value={i.price} onChange={(e) => setItem(i.id, { price: e.target.value })} />
+                  <button type="button" className="icon" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}><Icon name="close" /></button>
+                </div>
+              ))}
+              <button type="button" className="ghost" onClick={() => setDraft({ ...draft, items: [...draft.items, { id: uid(), name: '', price: '' }] })}>+ صنف</button>
+              <button>احفظ</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {removing && (
+          <Confirm
+            title={`تمسح ${removing.name}؟`} yes="امسح" onClose={() => setRemoving(null)}
+            onYes={() => update((d) => ({ ...d, rooms: d.rooms.filter((r) => r.id !== removing.id) }))}
+          />
+        )}
+      </Sheets>
     </>
   );
 }

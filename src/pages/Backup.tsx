@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { Confirm } from '../components/Dialog';
+import { Confirm, Sheets } from '../components/Dialog';
 import { shareFile } from '../lib/share';
 import { parseBackup } from '../lib/storage';
 import type { Data } from '../lib/types';
@@ -31,12 +31,14 @@ export function Backup() {
       <button onClick={() => shareFile(new File([JSON.stringify(data)], 'ps-room-backup.txt', { type: 'text/plain' }))}>احفظ نسخة</button>
       <label className="file">استرجع نسخة<input type="file" accept=".txt,.json" onChange={pick} /></label>
       {message && <p role="status">{message}</p>}
-      {incoming && (
-        <Confirm
-          title="ده هيمسح كل البيانات الحالية" yes="استرجع" onClose={() => setIncoming(null)}
-          onYes={() => { update(() => incoming); setMessage('البيانات رجعت'); }}
-        />
-      )}
+      <Sheets>
+        {incoming && (
+          <Confirm
+            title="ده هيمسح كل البيانات الحالية" yes="استرجع" onClose={() => setIncoming(null)}
+            onYes={() => { update(() => incoming); setMessage('البيانات رجعت'); }}
+          />
+        )}
+      </Sheets>
     </>
   );
 }

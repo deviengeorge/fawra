@@ -35,10 +35,8 @@
   --spacing-tap-lg: 3.5rem;
 
   --animate-blink: blink 1.6s steps(2, start) infinite;
-  --animate-sheet: sheet 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   --animate-wipe: wipe 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
   @keyframes blink { to { visibility: hidden; } }
-  @keyframes sheet { from { transform: translateY(100%); } }
   @keyframes wipe { from { transform: translateX(100%); } }
 }
 
@@ -162,13 +160,14 @@
   .actions .danger:not(:only-child) { @apply flex-none; }
 
   nav { @apply fixed inset-x-0 bottom-0 z-3 flex bg-deep; padding-inline: max(0.5rem, (100% - 32rem) / 2); padding-block-end: env(safe-area-inset-bottom); }
-  nav a { @apply my-1.5 flex min-h-13 flex-1 flex-col items-center justify-center gap-0.5 rounded-btn text-xs text-soft; }
+  nav a { @apply relative my-1.5 flex min-h-13 flex-1 flex-col items-center justify-center gap-0.5 rounded-btn text-xs text-soft; }
   nav a svg { @apply size-6; }
-  nav a.active { @apply bg-clock font-bold text-ink; }
+  nav a.active { @apply font-bold text-ink; }
+  nav .pill { @apply absolute inset-0 -z-1 rounded-btn bg-clock; }
 
   /* bottom sheet */
   .backdrop { @apply fixed inset-0 z-10; background: rgb(2 9 6 / 0.8); }
-  .sheet { @apply fixed inset-x-0 bottom-0 z-11 mx-auto flex max-h-[88dvh] w-full max-w-lg animate-sheet flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-card bg-field px-5 pt-3 text-fg; padding-block-end: calc(1.25rem + env(safe-area-inset-bottom)); }
+  .sheet { @apply fixed inset-x-0 bottom-0 z-11 mx-auto flex max-h-[88dvh] w-full max-w-lg flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-card bg-field px-5 pt-3 text-fg; padding-block-end: calc(1.25rem + env(safe-area-inset-bottom)); }
   .sheet > * { @apply shrink-0; }
   .sheet::before { content: ''; @apply h-1 w-11 self-center rounded-full bg-line; }
   .sheet-head { @apply flex items-center justify-between gap-3; }

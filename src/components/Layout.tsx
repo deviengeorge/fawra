@@ -40,8 +40,13 @@ export function Layout() {
       <nav>
         {NAV.map(([to, icon, label]) => (
           <NavLink key={to} to={to} end>
-            <Icon name={icon} />
-            {label}
+            {({ isActive }) => (
+              <>
+                {isActive && <motion.span className="pill" layoutId="nav-pill" transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }} />}
+                <Icon name={icon} />
+                {label}
+              </>
+            )}
           </NavLink>
         ))}
       </nav>

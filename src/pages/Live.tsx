@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
-import { Confirm, Dialog } from '../components/Dialog';
+import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import { PlayerChip } from '../components/PlayerChip';
 import { MODE } from '../lib/format';
@@ -188,8 +188,9 @@ function Board({ session }: { session: Session }) {
         <button className="ghost" onClick={() => setDiscarding(true)}>إلغاء القعدة</button>
       </div>
 
+      <AnimatePresence>
       {(changed || current.length > 0 || beforeStop) && (
-        <div className="actions">
+        <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
           {!current.length && draft.length > 0 && <p className="hint" role="status">العداد لسه واقف، دوس ابدأ</p>}
           {changed && draft.length > 0 && (
             <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
@@ -199,85 +200,98 @@ function Board({ session }: { session: Session }) {
           {beforeStop && !changed && <button className="go" onClick={undoStop}>رجّع العداد</button>}
           {checkInBar && <button className="go" onClick={toCheck}>الحساب</button>}
           {current.length > 0 && <button className="danger" onClick={stop}>إيقاف</button>}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
-      {prices && (
-        <Dialog title="أسعار القعدة دي" onClose={() => setPrices(null)}>
-          <form onSubmit={savePrices}>
-            {(['single', 'multi'] as const).map((mode) => (
-              <label key={mode}>
-                سعر ال{MODE[mode]} في الساعة
-                <input type="number" inputMode="numeric" min={0} step={1} required value={prices[mode]} onChange={(e) => setPrices({ ...prices, [mode]: e.target.value })} />
-              </label>
+      <Sheets>
+        {prices && (
+          <Dialog title="أسعار القعدة دي" onClose={() => setPrices(null)}>
+            <form onSubmit={savePrices}>
+              {(['single', 'multi'] as const).map((mode) => (
+                <label key={mode}>
+                  سعر ال{MODE[mode]} في الساعة
+                  <input type="number" inputMode="numeric" min={0} step={1} required value={prices[mode]} onChange={(e) => setPrices({ ...prices, [mode]: e.target.value })} />
+                </label>
+              ))}
+              <button>احفظ</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {adding && (
+          <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
+            <div className="items">
+              {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}><Avatar id={p.id} />+ {p.name}</button>)}
+            </div>
+            <form className="row" onSubmit={createAndJoin}>
+              <input className="flex-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
+              <button>ضيف</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {custom && (
+          <Dialog title="طلب مش في المنيو" onClose={() => setCustom(null)}>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              setOrdering({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
+              setCustom(null);
+            }}>
+              <label>الصنف<input required pattern=".*\S.*" value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} /></label>
+              <label>السعر<input type="number" inputMode="numeric" min={0} step={1} required value={custom.price} onChange={(e) => setCustom({ ...custom, price: e.target.value })} /></label>
+              <button>اختار مين أخده</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {ordering && (
+          <Dialog title={`مين أخد ${ordering.name}؟`} onClose={() => setOrdering(null)}>
+            <div className="items">
+              {session.players.map((p) => {
+                const taken = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name);
+                const count = taken.length;
+                return (
+                  <span className="flex gap-1" role="group" aria-label={p.name} key={p.id}>
+                    <button className={count ? 'toggle on' : 'ghost'} onClick={() =>
+                      patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
+                    }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
+                    {count > 0 && (
+                      <button className="ghost w-tap px-0" aria-label="شيل واحد" onClick={() =>
+                        patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
+                      }>−</button>
+                    )}
+                  </span>
+                );
+              })}
+            </div>
+            <button onClick={() => setOrdering(null)}>تمام</button>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {alert && (
+          <Dialog title={alert.text}>
+            {(['in', 'out'] as const).map((way) => alert.subs[way].length > 0 && (
+              <p className={`subline ${way}`} key={way}>
+                <Icon name={way} />{way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
+              </p>
             ))}
-            <button>احفظ</button>
-          </form>
-        </Dialog>
-      )}
-      {adding && (
-        <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
-          <div className="items">
-            {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}><Avatar id={p.id} />+ {p.name}</button>)}
-          </div>
-          <form className="row" onSubmit={createAndJoin}>
-            <input className="flex-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
-            <button>ضيف</button>
-          </form>
-        </Dialog>
-      )}
-      {custom && (
-        <Dialog title="طلب مش في المنيو" onClose={() => setCustom(null)}>
-          <form onSubmit={(e) => {
-            e.preventDefault();
-            setOrdering({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
-            setCustom(null);
-          }}>
-            <label>الصنف<input required pattern=".*\S.*" value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} /></label>
-            <label>السعر<input type="number" inputMode="numeric" min={0} step={1} required value={custom.price} onChange={(e) => setCustom({ ...custom, price: e.target.value })} /></label>
-            <button>اختار مين أخده</button>
-          </form>
-        </Dialog>
-      )}
-      {ordering && (
-        <Dialog title={`مين أخد ${ordering.name}؟`} onClose={() => setOrdering(null)}>
-          <div className="items">
-            {session.players.map((p) => {
-              const taken = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name);
-              const count = taken.length;
-              return (
-                <span className="flex gap-1" role="group" aria-label={p.name} key={p.id}>
-                  <button className={count ? 'toggle on' : 'ghost'} onClick={() =>
-                    patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
-                  }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
-                  {count > 0 && (
-                    <button className="ghost w-tap px-0" aria-label="شيل واحد" onClick={() =>
-                      patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
-                    }>−</button>
-                  )}
-                </span>
-              );
-            })}
-          </div>
-          <button onClick={() => setOrdering(null)}>تمام</button>
-        </Dialog>
-      )}
-      {alert && (
-        <Dialog title={alert.text}>
-          {(['in', 'out'] as const).map((way) => alert.subs[way].length > 0 && (
-            <p className={`subline ${way}`} key={way}>
-              <Icon name={way} />{way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
-            </p>
-          ))}
-          <button onClick={() => setAlert(null)}>تمام، قولتله</button>
-        </Dialog>
-      )}
-      {discarding && (
-        <Confirm
-          title="تلغي القعدة وتمسحها؟" yes="امسح القعدة" onClose={() => setDiscarding(false)}
-          onYes={() => update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }))}
-        />
-      )}
+            <button onClick={() => setAlert(null)}>تمام، قولتله</button>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {discarding && (
+          <Confirm
+            title="تلغي القعدة وتمسحها؟" yes="امسح القعدة" onClose={() => setDiscarding(false)}
+            onYes={() => update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }))}
+          />
+        )}
+      </Sheets>
     </>
   );
 }

@@ -1,10 +1,11 @@
 import { Avatar } from '../components/Avatar';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
-import { Confirm, Dialog } from '../components/Dialog';
+import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
+import { Count } from '../components/Count';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
 import { date, MODE } from '../lib/format';
@@ -66,9 +67,9 @@ export function Check() {
       </header>
 
       <div className="totals">
-        <div><span>تشيك المحل</span><b>{bill.roomCheck} ج</b></div>
-        <div><span>المتجمع</span><b>{bill.collected} ج</b></div>
-        {!!session.paidIds?.length && <div className="wide"><span>لسه ما اتدفعش</span><b>{owed} ج</b></div>}
+        <div><span>تشيك المحل</span><b><Count value={bill.roomCheck} /> ج</b></div>
+        <div><span>المتجمع</span><b><Count value={bill.collected} /> ج</b></div>
+        {!!session.paidIds?.length && <div className="wide"><span>لسه ما اتدفعش</span><b><Count value={owed} /> ج</b></div>}
       </div>
 
       {bill.lines.filter(took).map((line, i) => {
@@ -76,7 +77,7 @@ export function Check() {
         return (
           <motion.div
             className={`card stat${line.total ? '' : ' zero'}${done ? ' paid' : ''}`} key={line.id}
-            initial={{ y: 24 }} animate={{ y: 0 }} transition={{ delay: i * 0.07 }}
+            initial={{ y: 24 }} animate={{ y: 0, scale: done ? [1, 1.04, 1] : 1 }} transition={{ delay: done ? 0 : i * 0.07 }}
           >
             <div className="row">
               <span className="flex min-w-0 items-center gap-3"><Avatar id={line.id} /><strong>{line.name}</strong></span>
@@ -119,8 +120,9 @@ export function Check() {
         {paid && <button className="ghost" onClick={() => setDeleting(true)}>امسح القعدة من السجل</button>}
       </div>
 
+      <AnimatePresence>
       {!paid && (
-        <div className="actions">
+        <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
           {live ? (
             <button className="go" onClick={stop}>وقّف العداد وحاسب</button>
           ) : (
@@ -129,43 +131,54 @@ export function Check() {
               <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
             </>
           )}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
-      {actual !== null && (
-        <Dialog title="المحل حسب كام؟" onClose={() => setActual(null)}>
-          <form onSubmit={(e) => {
-            e.preventDefault();
-            updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
-            setActual(null);
-          }}>
-            <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={session.orders.reduce((sum, o) => sum + o.price, 0)} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
-            <button>احفظ</button>
-          </form>
-        </Dialog>
-      )}
+      <Sheets>
+        {actual !== null && (
+          <Dialog title="المحل حسب كام؟" onClose={() => setActual(null)}>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
+              setActual(null);
+            }}>
+              <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={session.orders.reduce((sum, o) => sum + o.price, 0)} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
+              <button>احفظ</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
 
-      {deleting && (
-        <Confirm
-          title="تمسح القعدة دي خالص؟" yes="امسح القعدة" onClose={() => setDeleting(false)}
-          onYes={() => {
-            update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }));
-          }}
-        />
-      )}
+      <Sheets>
+        {deleting && (
+          <Confirm
+            title="تمسح القعدة دي خالص؟" yes="امسح القعدة" onClose={() => setDeleting(false)}
+            onYes={() => {
+              update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }));
+            }}
+          />
+        )}
+      </Sheets>
 
-      {staff && (
-        <Dialog title={staff}>
-          <button onClick={() => setStaff('')}>تمام، قولتله</button>
-        </Dialog>
-      )}
-      {paying && (
-        <Confirm
-          title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" tone="go" onClose={() => setPaying(false)}
-          onYes={() => updateSession(session.id, (s) => ({ ...s, status: 'paid' }))}
-        />
-      )}
-      {receipt && <Receipt session={session} line={receipt} onClose={() => setReceipt(null)} />}
+      <Sheets>
+        {staff && (
+          <Dialog title={staff}>
+            <button onClick={() => setStaff('')}>تمام، قولتله</button>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {paying && (
+          <Confirm
+            title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" tone="go" onClose={() => setPaying(false)}
+            onYes={() => updateSession(session.id, (s) => ({ ...s, status: 'paid' }))}
+          />
+        )}
+      </Sheets>
+      <Sheets>
+        {receipt && <Receipt session={session} line={receipt} onClose={() => setReceipt(null)} />}
+      </Sheets>
     </>
   );
 }

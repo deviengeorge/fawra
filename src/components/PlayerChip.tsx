@@ -2,6 +2,7 @@ import { Avatar } from './Avatar';
 import { motion } from 'motion/react';
 import type { BillLine } from '../lib/money';
 import { Clock } from './Clock';
+import { Count } from './Count';
 import { Icon } from './Icon';
 
 type Props = { line: BillLine; selected: boolean; playing: boolean; shake: number; change?: 'in' | 'out'; onTap: () => void };
@@ -23,7 +24,7 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap }: Pr
         <span className={`sub ${change}`}><Icon name={change} />{change === 'in' ? 'داخل' : 'خارج'}</span>
       )}
       {!idle && <Clock ms={line.singleMs + line.multiMs} />}
-      {!idle && <small>{line.total} ج</small>}
+      {!idle && <small><Count value={line.total} /> ج</small>}
     </motion.button>
   );
 }

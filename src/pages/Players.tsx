@@ -1,7 +1,7 @@
 import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
-import { Confirm, Dialog } from '../components/Dialog';
+import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import type { Player } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -57,22 +57,26 @@ export function Players() {
           ))}
         </AnimatePresence>
       </ul>
-      {editing && (
-        <Dialog title="تعديل الزبون" onClose={() => setEditing(null)}>
-          <form onSubmit={rename}>
-            <input autoFocus value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} aria-label="الاسم" />
-            {taken(editing.name, editing.id) && <p className="error">الاسم موجود</p>}
-            <label>رقم الواتساب (اختياري)<input type="tel" dir="ltr" value={editing.phone ?? ''} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></label>
-            <button>احفظ</button>
-          </form>
-        </Dialog>
-      )}
-      {removing && (
-        <Confirm
-          title={`تمسح ${removing.name}؟`} yes="امسح" onClose={() => setRemoving(null)}
-          onYes={() => update((d) => ({ ...d, players: d.players.filter((p) => p.id !== removing.id) }))}
-        />
-      )}
+      <Sheets>
+        {editing && (
+          <Dialog title="تعديل الزبون" onClose={() => setEditing(null)}>
+            <form onSubmit={rename}>
+              <input autoFocus value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} aria-label="الاسم" />
+              {taken(editing.name, editing.id) && <p className="error">الاسم موجود</p>}
+              <label>رقم الواتساب (اختياري)<input type="tel" dir="ltr" value={editing.phone ?? ''} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></label>
+              <button>احفظ</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {removing && (
+          <Confirm
+            title={`تمسح ${removing.name}؟`} yes="امسح" onClose={() => setRemoving(null)}
+            onYes={() => update((d) => ({ ...d, players: d.players.filter((p) => p.id !== removing.id) }))}
+          />
+        )}
+      </Sheets>
     </>
   );
 }

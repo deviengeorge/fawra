@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { validatePeriods, type PeriodError } from '../lib/session';
 import type { Period, Session } from '../lib/types';
 import { uid } from '../lib/uid';
-import { Dialog } from './Dialog';
+import { Dialog, Sheets } from './Dialog';
 
 const toInput = (ms: number) => new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 19);
 
@@ -39,39 +39,41 @@ export function PeriodEditor({ session, onSave }: { session: Session; onSave: (p
   return (
     <>
       <button className="ghost" onClick={() => { setDraft(session.periods); setError(null); }}>نسيت توقف أو تحوّل؟ عدّل الأوقات</button>
-      {draft && (
-        <Dialog title="الفترات" onClose={() => setDraft(null)}>
-          {draft.map((p) => (
-            <fieldset key={p.id}>
-              {(['start', 'end'] as const).map((key) => (
-                <label key={key}>
-                  {key === 'start' ? 'من' : 'لحد'} {nextDay(p[key]!) && <em>تاني يوم</em>}
-                  <input
-                    type="datetime-local" step="1" value={toInput(p[key]!)}
-                    onChange={(e) => e.target.value && set(p.id, { [key]: new Date(e.target.value).getTime() })}
-                  />
-                </label>
-              ))}
-              <div className="items">
-                {session.players.map((player) => {
-                  const on = p.playerIds.includes(player.id);
-                  return (
-                    <button
-                      key={player.id} className={on ? 'toggle on' : 'toggle'} aria-pressed={on}
-                      disabled={!on && p.playerIds.length >= 4}
-                      onClick={() => set(p.id, { playerIds: on ? p.playerIds.filter((x) => x !== player.id) : [...p.playerIds, player.id] })}
-                    ><Avatar id={player.id} />{player.name}</button>
-                  );
-                })}
-              </div>
-              <button className="ghost" onClick={() => setDraft(draft.filter((x) => x.id !== p.id))}>امسح الفترة</button>
-            </fieldset>
-          ))}
-          <button className="ghost" onClick={add}>+ فترة</button>
-          {error && <p className="error" role="alert">{ERRORS[error]}</p>}
-          <button onClick={save}>احفظ الأوقات</button>
-        </Dialog>
-      )}
+      <Sheets>
+        {draft && (
+          <Dialog title="الفترات" onClose={() => setDraft(null)}>
+            {draft.map((p) => (
+              <fieldset key={p.id}>
+                {(['start', 'end'] as const).map((key) => (
+                  <label key={key}>
+                    {key === 'start' ? 'من' : 'لحد'} {nextDay(p[key]!) && <em>تاني يوم</em>}
+                    <input
+                      type="datetime-local" step="1" value={toInput(p[key]!)}
+                      onChange={(e) => e.target.value && set(p.id, { [key]: new Date(e.target.value).getTime() })}
+                    />
+                  </label>
+                ))}
+                <div className="items">
+                  {session.players.map((player) => {
+                    const on = p.playerIds.includes(player.id);
+                    return (
+                      <button
+                        key={player.id} className={on ? 'toggle on' : 'toggle'} aria-pressed={on}
+                        disabled={!on && p.playerIds.length >= 4}
+                        onClick={() => set(p.id, { playerIds: on ? p.playerIds.filter((x) => x !== player.id) : [...p.playerIds, player.id] })}
+                      ><Avatar id={player.id} />{player.name}</button>
+                    );
+                  })}
+                </div>
+                <button className="ghost" onClick={() => setDraft(draft.filter((x) => x.id !== p.id))}>امسح الفترة</button>
+              </fieldset>
+            ))}
+            <button className="ghost" onClick={add}>+ فترة</button>
+            {error && <p className="error" role="alert">{ERRORS[error]}</p>}
+            <button onClick={save}>احفظ الأوقات</button>
+          </Dialog>
+        )}
+      </Sheets>
     </>
   );
 }
