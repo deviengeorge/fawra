@@ -6,11 +6,12 @@ import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog } from '../components/Dialog';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
-import { date } from '../lib/format';
-import { computeBill, type BillLine } from '../lib/money';
+import { date, MODE } from '../lib/format';
+import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, running } from '../lib/session';
 import { shareText } from '../lib/share';
 import { summaryText } from '../lib/summary';
+import type { Period } from '../lib/types';
 import { useStore } from '../store';
 
 export function Check() {
@@ -20,7 +21,8 @@ export function Check() {
   const [paying, setPaying] = useState(false);
   const [receipt, setReceipt] = useState<BillLine | null>(null);
   const [copied, setCopied] = useState(false);
-  const [stopped, setStopped] = useState(false);
+  const [staff, setStaff] = useState('');
+  const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const now = useNow();
   const [actual, setActual] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -39,8 +41,15 @@ export function Check() {
   const owed = bill.lines.filter((l) => !session.paidIds?.includes(l.id)).reduce((sum, l) => sum + l.total, 0);
   const stop = () => {
     const at = Math.floor(Date.now() / 1000) * 1000;
+    setBeforeStop(session.periods);
     updateSession(session.id, (s) => ({ ...s, periods: apply(s.periods, [], at) }));
-    setStopped(true);
+    setStaff('قول للستاف يوقف العداد');
+  };
+  // as if stop was never pressed
+  const undoStop = () => {
+    updateSession(session.id, (s) => ({ ...s, periods: beforeStop! }));
+    setStaff(`قول للستاف يشغّل ${MODE[modeOf(running(beforeStop!)!.playerIds.length)]}`);
+    setBeforeStop(null);
   };
 
   return (
@@ -91,8 +100,9 @@ export function Check() {
 
           {!paid && (
             <>
+              {beforeStop && <button onClick={undoStop}>رجّع العداد</button>}
               <button className="ghost" onClick={() => setActual(String(session.actual ?? ''))}>التشيك طلع رقم تاني؟</button>
-          <PeriodEditor session={session} onSave={(periods) => updateSession(session.id, (s) => ({ ...s, periods }))} />
+          <PeriodEditor session={session} onSave={(periods) => { setBeforeStop(null); updateSession(session.id, (s) => ({ ...s, periods })); }} />
               <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
               <button className="ghost" onClick={() => navigate('/session')}>رجوع للقعدة</button>
             </>
@@ -123,9 +133,9 @@ export function Check() {
         />
       )}
 
-      {stopped && (
-        <Dialog title="قول للستاف يوقف العداد">
-          <button onClick={() => setStopped(false)}>تمام، قولتله</button>
+      {staff && (
+        <Dialog title={staff}>
+          <button onClick={() => setStaff('')}>تمام، قولتله</button>
         </Dialog>
       )}
       {paying && (

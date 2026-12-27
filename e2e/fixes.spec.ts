@@ -204,3 +204,11 @@ test('idle players sit side by side with unbroken names', async ({ page }) => {
   expect(await top('علي')).toBe(await top('عمر'));
   expect((await chip(page, 'عبدالرحمن السيد').locator('strong').boundingBox())!.height).toBeLessThan(35);
 });
+
+test('a stop from the check page can be undone', async ({ page }) => {
+  await oneHour(page);
+  await button(page, 'رجّع العداد').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 90);
+  await expect(card(page, 'علي').locator('.money')).toHaveText('90 ج');
+});
