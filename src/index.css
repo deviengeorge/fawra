@@ -81,7 +81,7 @@ li > span { flex: 1; }
 .totals { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem 1rem; margin-block-start: 1rem; padding: .8rem 1rem; background: var(--field-deep); }
 .totals b { font: 800 1.75rem var(--display); color: #fff; font-variant-numeric: tabular-nums; }
 
-.actions { position: fixed; inset-inline: 0; bottom: calc(4.25rem + env(safe-area-inset-bottom)); display: flex; gap: 2px; justify-content: center; padding: .6rem 1rem; background: var(--field); z-index: 2; }
+.actions { position: fixed; inset-inline: 0; bottom: calc(3.5rem + env(safe-area-inset-bottom)); display: flex; gap: 2px; justify-content: center; padding: .6rem 1rem; background: var(--field); z-index: 2; }
 .actions button { flex: 1; max-width: 22rem; }
 .actions .danger:not(:only-child) { flex: none; }
 .actions .danger { min-height: 3.5rem; }
