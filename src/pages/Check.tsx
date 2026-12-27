@@ -1,0 +1,69 @@
+import { motion } from 'motion/react';
+import { useState } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router';
+import { Clock } from '../components/Clock';
+import { Confirm } from '../components/Dialog';
+import { PeriodEditor } from '../components/PeriodEditor';
+import { Receipt } from '../components/Receipt';
+import { date } from '../lib/format';
+import { computeBill, type BillLine } from '../lib/money';
+import { running } from '../lib/session';
+import { useStore } from '../store';
+
+export function Check() {
+  const { id } = useParams();
+  const { data, updateSession } = useStore();
+  const navigate = useNavigate();
+  const [paying, setPaying] = useState(false);
+  const [receipt, setReceipt] = useState<BillLine | null>(null);
+  const session = data.sessions.find((s) => s.id === id);
+
+  if (!session) return <Navigate to="/" replace />;
+  if (running(session.periods)) return <Navigate to="/session" replace />;
+
+  const paid = session.status === 'paid';
+  const bill = computeBill(session, 0); // nothing is running, "now" is unused
+
+  return (
+    <>
+      <h1>الحساب</h1>
+      <p className="muted">{session.room.name} · {date(session.createdAt)}</p>
+
+      {bill.lines.map((line, i) => {
+        const hasReceipt = line.singleMs + line.multiMs > 0 || line.items.length > 0;
+        return (
+          <motion.div
+            className="card" key={line.id}
+            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
+          >
+            <div className="row"><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
+            <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
+            <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
+            {paid && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
+          </motion.div>
+        );
+      })}
+
+      <div className="totals">
+        <span>تشيك المحل</span><b>{bill.roomCheck} ج</b>
+        <span>المتجمع</span><b>{bill.collected} ج</b>
+      </div>
+
+      {!paid && (
+        <>
+          <PeriodEditor session={session} onSave={(periods) => updateSession(session.id, (s) => ({ ...s, periods }))} />
+          <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
+          <button className="ghost" onClick={() => navigate('/session')}>رجوع للقعدة</button>
+        </>
+      )}
+
+      {paying && (
+        <Confirm
+          title="كله دفع؟ مش هتقدر تعدّل بعد كده" yes="أيوه، اتدفع" onClose={() => setPaying(false)}
+          onYes={() => updateSession(session.id, (s) => ({ ...s, status: 'paid' }))}
+        />
+      )}
+      {receipt && <Receipt session={session} line={receipt} onClose={() => setReceipt(null)} />}
+    </>
+  );
+}

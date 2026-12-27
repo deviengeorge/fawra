@@ -1,4 +1,5 @@
 import { modeOf } from './money';
+import { uid } from './uid';
 import type { Mode, Period } from './types';
 
 export const running = (periods: Period[]) => periods.find((p) => p.end === null);
@@ -12,7 +13,7 @@ export function apply(periods: Period[], playerIds: string[], now: number): Peri
     .map((p) => (p.end === null ? { ...p, end: now } : p))
     .filter((p) => p.end! > p.start);
   return playerIds.length
-    ? [...closed, { id: crypto.randomUUID(), start: now, end: null, playerIds: playerIds.slice(0, 4) }]
+    ? [...closed, { id: uid(), start: now, end: null, playerIds: playerIds.slice(0, 4) }]
     : closed;
 }
 

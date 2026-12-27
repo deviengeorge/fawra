@@ -1,0 +1,171 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { useState, type FormEvent } from 'react';
+import { Navigate, useNavigate } from 'react-router';
+import { useNow } from '../components/Clock';
+import { Confirm, Dialog } from '../components/Dialog';
+import { PlayerChip } from '../components/PlayerChip';
+import { MODE } from '../lib/format';
+import { computeBill, modeOf } from '../lib/money';
+import { apply, running, switchAlert } from '../lib/session';
+import type { Item, Player, Session } from '../lib/types';
+import { uid } from '../lib/uid';
+import { useStore } from '../store';
+
+const ALERTS = { single: 'قول للستاف يشغّل سنجل', multi: 'قول للستاف يحوّل مالتي', stop: 'قول للستاف يوقف العداد' };
+
+export function Live() {
+  const session = useStore().data.sessions.find((s) => s.status === 'open');
+  return session ? <Board session={session} /> : <Navigate to="/" replace />;
+}
+
+function Board({ session }: { session: Session }) {
+  const { data, update, updateSession } = useStore();
+  const navigate = useNavigate();
+  const now = useNow();
+  const current = running(session.periods)?.playerIds ?? [];
+  const [draft, setDraft] = useState<string[]>(current);
+  const [shake, setShake] = useState({ id: '', n: 0 });
+  const [alert, setAlert] = useState<{ text: string; then?: () => void } | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [name, setName] = useState('');
+  const [ordering, setOrdering] = useState<Item | null>(null);
+  const [discarding, setDiscarding] = useState(false);
+
+  const bill = computeBill(session, now);
+  const changed = draft.length !== current.length || draft.some((id) => !current.includes(id));
+  const patch = (fn: (s: Session) => Session) => updateSession(session.id, fn);
+
+  const tap = (id: string) => {
+    if (draft.includes(id)) setDraft(draft.filter((x) => x !== id));
+    else if (draft.length < 4) setDraft([...draft, id]);
+    else setShake({ id, n: shake.n + 1 });
+  };
+
+  const commit = (ids: string[], then?: () => void) => {
+    // whole seconds, so hand-edited times line up with recorded ones
+    const at = Math.floor(Date.now() / 1000) * 1000;
+    patch((s) => ({ ...s, periods: apply(s.periods, ids, at) }));
+    const kind = switchAlert(current.length, ids.length);
+    if (kind) setAlert({ text: ALERTS[kind], then });
+    else then?.();
+  };
+
+  const join = (player: Player) => patch((s) => ({ ...s, players: [...s.players, { ...player }] }));
+
+  const createAndJoin = (e: FormEvent) => {
+    e.preventDefault();
+    const value = name.trim();
+    if (!value) return;
+    const existing = data.players.find((p) => p.name === value);
+    const player = existing ?? { id: uid(), name: value };
+    if (!existing) update((d) => ({ ...d, players: [...d.players, player] }));
+    if (!session.players.some((p) => p.id === player.id)) join(player);
+    setName('');
+  };
+
+  const idle = (id: string) =>
+    !draft.includes(id) &&
+    !session.periods.some((p) => p.playerIds.includes(id)) &&
+    !session.orders.some((o) => o.playerId === id);
+
+  const outside = data.players.filter((p) => !session.players.some((x) => x.id === p.id));
+
+  return (
+    <>
+      <header className="row">
+        <h1>{session.room.name}</h1>
+        <span className={`badge ${current.length ? modeOf(current.length) : ''}`}>
+          {current.length ? `شغال ${MODE[modeOf(current.length)]}` : 'واقف'}
+        </span>
+      </header>
+
+      <div className="chips">
+        {bill.lines.map((line) => (
+          <div key={line.id}>
+            <PlayerChip
+              line={line} selected={draft.includes(line.id)} playing={current.includes(line.id)}
+              shake={shake.id === line.id ? shake.n : 0} onTap={() => tap(line.id)}
+            />
+            {idle(line.id) && (
+              <button className="ghost small" onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}>شيل</button>
+            )}
+          </div>
+        ))}
+        <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
+      </div>
+      {session.players.length > 0 && <p className="muted">دوس على اللي هيلعب (لحد 4)</p>}
+
+      {session.room.items.length > 0 && session.players.length > 0 && (
+        <>
+          <h2>الطلبات</h2>
+          <div className="items">
+            {session.room.items.map((item) => (
+              <button key={item.id} className="ghost" onClick={() => setOrdering(item)}>{item.name} · {item.price} ج</button>
+            ))}
+          </div>
+        </>
+      )}
+      <ul>
+        <AnimatePresence>
+          {session.orders.map((o) => (
+            <motion.li key={o.id} layout initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }}>
+              <span>{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
+              <button className="ghost" aria-label="امسح الطلب" onClick={() => patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }))}>✕</button>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+
+      <div className="row end">
+        <button onClick={() => commit([], () => navigate(`/check/${session.id}`))}>الحساب</button>
+        <button className="ghost" onClick={() => setDiscarding(true)}>إلغاء القعدة</button>
+      </div>
+
+      {(changed || current.length > 0) && (
+        <div className="actions">
+          {changed && draft.length > 0 && (
+            <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
+              {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
+            </motion.button>
+          )}
+          {current.length > 0 && <button className="danger" onClick={() => { setDraft([]); commit([]); }}>إيقاف</button>}
+        </div>
+      )}
+
+      {adding && (
+        <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
+          <div className="items">
+            {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}>+ {p.name}</button>)}
+          </div>
+          <form className="row" onSubmit={createAndJoin}>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
+            <button>ضيف</button>
+          </form>
+        </Dialog>
+      )}
+      {ordering && (
+        <Dialog title={`مين أخد ${ordering.name}؟`} onClose={() => setOrdering(null)}>
+          <div className="items">
+            {session.players.map((p) => (
+              <button key={p.id} className="ghost" onClick={() => {
+                patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }));
+                setOrdering(null);
+              }}>{p.name}</button>
+            ))}
+          </div>
+        </Dialog>
+      )}
+      {alert && (
+        <Dialog title={alert.text}>
+          <button onClick={() => { const then = alert.then; setAlert(null); then?.(); }}>تمام، قولتله</button>
+        </Dialog>
+      )}
+      {discarding && (
+        <Confirm
+          title="تلغي القعدة وتمسحها؟" yes="امسح القعدة" onClose={() => setDiscarding(false)}
+          onYes={() => update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }))}
+        />
+      )}
+    </>
+  );
+}

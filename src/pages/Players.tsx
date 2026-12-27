@@ -1,0 +1,67 @@
+import { AnimatePresence, motion } from 'motion/react';
+import { useState, type FormEvent } from 'react';
+import { Confirm, Dialog } from '../components/Dialog';
+import type { Player } from '../lib/types';
+import { uid } from '../lib/uid';
+import { useStore } from '../store';
+
+export function Players() {
+  const { data, update } = useStore();
+  const [name, setName] = useState('');
+  const [editing, setEditing] = useState<Player | null>(null);
+  const [removing, setRemoving] = useState<Player | null>(null);
+
+  const taken = (value: string, id?: string) => data.players.some((p) => p.id !== id && p.name === value.trim());
+
+  const add = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || taken(name)) return;
+    update((d) => ({ ...d, players: [...d.players, { id: uid(), name: name.trim() }] }));
+    setName('');
+  };
+
+  const rename = (e: FormEvent) => {
+    e.preventDefault();
+    const next = editing!.name.trim();
+    if (!next || taken(next, editing!.id)) return;
+    update((d) => ({ ...d, players: d.players.map((p) => (p.id === editing!.id ? { ...p, name: next } : p)) }));
+    setEditing(null);
+  };
+
+  return (
+    <>
+      <h1>اللعيبة</h1>
+      <form className="row" onSubmit={add}>
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
+        <button>ضيف</button>
+      </form>
+      {taken(name) && <p className="error">الاسم موجود</p>}
+      <ul>
+        <AnimatePresence>
+          {data.players.map((p) => (
+            <motion.li key={p.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, x: 60 }}>
+              <span>{p.name}</span>
+              <button className="ghost" onClick={() => setEditing(p)}>عدّل</button>
+              <button className="ghost" onClick={() => setRemoving(p)}>امسح</button>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+      {editing && (
+        <Dialog title="تعديل الاسم" onClose={() => setEditing(null)}>
+          <form onSubmit={rename}>
+            <input autoFocus value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} aria-label="الاسم" />
+            {taken(editing.name, editing.id) && <p className="error">الاسم موجود</p>}
+            <button>احفظ</button>
+          </form>
+        </Dialog>
+      )}
+      {removing && (
+        <Confirm
+          title={`تمسح ${removing.name}؟`} yes="امسح" onClose={() => setRemoving(null)}
+          onYes={() => update((d) => ({ ...d, players: d.players.filter((p) => p.id !== removing.id) }))}
+        />
+      )}
+    </>
+  );
+}

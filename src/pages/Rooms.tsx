@@ -1,0 +1,83 @@
+import { useState, type FormEvent } from 'react';
+import { Confirm, Dialog } from '../components/Dialog';
+import type { Item, Room } from '../lib/types';
+import { uid } from '../lib/uid';
+import { useStore } from '../store';
+
+// inputs keep strings while typing; native validation guarantees whole pounds on submit
+type Draft = { id: string; name: string; singlePrice: string; multiPrice: string; items: { id: string; name: string; price: string }[] };
+
+const toDraft = (r?: Room): Draft => ({
+  id: r?.id ?? uid(), name: r?.name ?? '',
+  singlePrice: String(r?.singlePrice ?? ''), multiPrice: String(r?.multiPrice ?? ''),
+  items: (r?.items ?? []).map((i: Item) => ({ ...i, price: String(i.price) })),
+});
+
+const price = { type: 'number', inputMode: 'numeric', min: 0, step: 1, required: true } as const;
+
+export function Rooms() {
+  const { data, update } = useStore();
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [removing, setRemoving] = useState<Room | null>(null);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const d = draft!;
+    const room: Room = {
+      id: d.id, name: d.name.trim(), singlePrice: Number(d.singlePrice), multiPrice: Number(d.multiPrice),
+      items: d.items.map((i) => ({ id: i.id, name: i.name.trim(), price: Number(i.price) })),
+    };
+    update((data) => ({
+      ...data,
+      rooms: data.rooms.some((r) => r.id === room.id)
+        ? data.rooms.map((r) => (r.id === room.id ? room : r))
+        : [...data.rooms, room],
+    }));
+    setDraft(null);
+  };
+
+  const setItem = (id: string, patch: { name?: string; price?: string }) =>
+    setDraft({ ...draft!, items: draft!.items.map((i) => (i.id === id ? { ...i, ...patch } : i)) });
+
+  return (
+    <>
+      <h1>الرومات</h1>
+      {data.rooms.map((r) => (
+        <div className="card" key={r.id}>
+          <strong>{r.name}</strong>
+          <span>سنجل {r.singlePrice} ج · مالتي {r.multiPrice} ج · {r.items.length} صنف</span>
+          <div className="row">
+            <button className="ghost" onClick={() => setDraft(toDraft(r))}>عدّل</button>
+            <button className="ghost" onClick={() => setRemoving(r)}>امسح</button>
+          </div>
+        </div>
+      ))}
+      <button onClick={() => setDraft(toDraft())}>+ روم جديدة</button>
+      {draft && (
+        <Dialog title="الروم" onClose={() => setDraft(null)}>
+          <form onSubmit={submit}>
+            <label>الاسم<input required pattern=".*\S.*" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
+            <label>سعر السنجل في الساعة<input {...price} value={draft.singlePrice} onChange={(e) => setDraft({ ...draft, singlePrice: e.target.value })} /></label>
+            <label>سعر المالتي في الساعة<input {...price} value={draft.multiPrice} onChange={(e) => setDraft({ ...draft, multiPrice: e.target.value })} /></label>
+            <h3>المنيو</h3>
+            {draft.items.map((i) => (
+              <div className="row" key={i.id}>
+                <input required pattern=".*\S.*" placeholder="الصنف" aria-label="الصنف" value={i.name} onChange={(e) => setItem(i.id, { name: e.target.value })} />
+                <input {...price} className="price" placeholder="السعر" aria-label="السعر" value={i.price} onChange={(e) => setItem(i.id, { price: e.target.value })} />
+                <button type="button" className="ghost" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}>✕</button>
+              </div>
+            ))}
+            <button type="button" className="ghost" onClick={() => setDraft({ ...draft, items: [...draft.items, { id: uid(), name: '', price: '' }] })}>+ صنف</button>
+            <button>احفظ</button>
+          </form>
+        </Dialog>
+      )}
+      {removing && (
+        <Confirm
+          title={`تمسح ${removing.name}؟`} yes="امسح" onClose={() => setRemoving(null)}
+          onYes={() => update((d) => ({ ...d, rooms: d.rooms.filter((r) => r.id !== removing.id) }))}
+        />
+      )}
+    </>
+  );
+}
