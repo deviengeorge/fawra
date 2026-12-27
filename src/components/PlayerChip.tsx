@@ -7,10 +7,12 @@ import { Icon } from './Icon';
 type Props = { line: BillLine; selected: boolean; playing: boolean; shake: number; change?: 'in' | 'out'; onTap: () => void };
 
 export function PlayerChip({ line, selected, playing, shake, change, onTap }: Props) {
+  // never played: just a name, so a full bench does not push orders off screen
+  const idle = !selected && !change && line.singleMs + line.multiMs === 0 && line.total === 0;
   return (
     <motion.button
       key={shake}
-      className={`chip${selected ? ' selected' : ''}${playing ? ' playing' : ''}`}
+      className={`chip${selected ? ' selected' : ''}${playing ? ' playing' : ''}${idle ? ' compact' : ''}`}
       aria-pressed={selected}
       animate={shake ? { x: [0, -8, 8, -5, 5, 0] } : undefined}
       onClick={onTap}
@@ -20,8 +22,8 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap }: Pr
       {change && (
         <span className={`sub ${change}`}><Icon name={change} />{change === 'in' ? 'داخل' : 'خارج'}</span>
       )}
-      <Clock ms={line.singleMs + line.multiMs} />
-      <small>{line.total} ج</small>
+      {!idle && <Clock ms={line.singleMs + line.multiMs} />}
+      {!idle && <small>{line.total} ج</small>}
     </motion.button>
   );
 }

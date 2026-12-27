@@ -151,7 +151,7 @@ function Board({ session }: { session: Session }) {
         {pitch.length === 0 && <div className="slot">دوس على لاعب من الدكة ينزل</div>}
       </div>
       <h2>على الدكة</h2>
-      <div className="squad">
+      <div className="squad bench">
         {bench.map(player)}
         <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
       </div>

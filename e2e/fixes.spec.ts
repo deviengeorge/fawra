@@ -196,3 +196,11 @@ test('the shop number cannot be below the orders', async ({ page }) => {
   await button(page, 'احفظ').click();
   await expect(dialog(page)).toBeVisible();
 });
+
+test('idle players sit side by side with unbroken names', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await startSession(page, ['علي', 'عمر', 'عبدالرحمن السيد']);
+  const top = async (name: string) => (await chip(page, name).boundingBox())!.y;
+  expect(await top('علي')).toBe(await top('عمر'));
+  expect((await chip(page, 'عبدالرحمن السيد').locator('strong').boundingBox())!.height).toBeLessThan(35);
+});

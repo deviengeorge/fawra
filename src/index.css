@@ -156,6 +156,10 @@ button svg { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
 .chip strong { overflow-wrap: break-word; line-height: 1.35; }
 .chip small { min-width: 2.75rem; }
 button.remove { width: 2.75rem; padding: 0; }
+.squad.bench { flex-direction: row; flex-wrap: wrap; gap: .4rem; }
+.bench .player { flex: 1 0 auto; max-width: 100%; }
+.bench .player:not(:has(.compact)) { flex-basis: 100%; }
+.bench > .add { flex: 1 0 100%; }
 button.icon { flex: none; display: grid; place-items: center; width: 3rem; padding: 0; border-radius: 50%; background: rgb(255 255 255 / .08); color: var(--text); }
 button.icon.trash { color: #ff8a7f; }
 .file { position: relative; align-items: center; justify-content: center; min-height: 3rem; font: 700 1.1rem var(--display); box-shadow: inset 0 0 0 1.5px var(--field-line); cursor: pointer; }
