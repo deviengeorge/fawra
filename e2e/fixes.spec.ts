@@ -113,3 +113,12 @@ test('mark who already paid', async ({ page }) => {
   await expect(paid).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.totals b').last()).toHaveText('0 ج');
 });
+
+test('a test session can be deleted from history', async ({ page }) => {
+  await oneHour(page);
+  await button(page, 'تم الدفع').click();
+  await button(page, 'أيوه، اتدفع').click();
+  await button(page, 'امسح القعدة من السجل').click();
+  await button(page, 'امسح القعدة').click();
+  await expect(page.getByText('لسه مفيش قعدات مدفوعة')).toBeVisible();
+});

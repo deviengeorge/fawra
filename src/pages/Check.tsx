@@ -15,7 +15,7 @@ import { useStore } from '../store';
 
 export function Check() {
   const { id } = useParams();
-  const { data, updateSession } = useStore();
+  const { data, update, updateSession } = useStore();
   const navigate = useNavigate();
   const [paying, setPaying] = useState(false);
   const [receipt, setReceipt] = useState<BillLine | null>(null);
@@ -23,9 +23,10 @@ export function Check() {
   const [stopped, setStopped] = useState(false);
   const now = useNow();
   const [actual, setActual] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const session = data.sessions.find((s) => s.id === id);
 
-  if (!session) return <Navigate to="/" replace />;
+  if (!session) return <Navigate to="/history" replace />; // unknown or just deleted
 
   const paid = session.status === 'paid';
   const live = !!running(session.periods);
@@ -110,6 +111,16 @@ export function Check() {
             <button>احفظ</button>
           </form>
         </Dialog>
+      )}
+
+      {paid && <button className="ghost" onClick={() => setDeleting(true)}>امسح القعدة من السجل</button>}
+      {deleting && (
+        <Confirm
+          title="تمسح القعدة دي خالص؟" yes="امسح القعدة" onClose={() => setDeleting(false)}
+          onYes={() => {
+            update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }));
+          }}
+        />
       )}
 
       {stopped && (
