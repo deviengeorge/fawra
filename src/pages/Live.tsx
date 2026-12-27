@@ -34,6 +34,8 @@ function Board({ session }: { session: Session }) {
 
   const bill = computeBill(session, now);
   const changed = draft.length !== current.length || draft.some((id) => !current.includes(id));
+  // while the match runs and nothing is pending, the check sits in the thumb bar
+  const checkInBar = current.length > 0 && !changed;
   const patch = (fn: (s: Session) => Session) => updateSession(session.id, fn);
 
   const tap = (id: string) => {
@@ -65,6 +67,8 @@ function Board({ session }: { session: Session }) {
     if (!session.players.some((p) => p.id === player.id)) join(player);
     setName('');
   };
+
+  const toCheck = () => commit([], () => navigate(`/check/${session.id}`));
 
   const idle = (id: string) =>
     !draft.includes(id) &&
@@ -136,7 +140,7 @@ function Board({ session }: { session: Session }) {
       </ul>
 
       <div className="row end">
-        <button onClick={() => commit([], () => navigate(`/check/${session.id}`))}>الحساب</button>
+        {!checkInBar && <button onClick={toCheck}>الحساب</button>}
         <button className="ghost" onClick={() => setDiscarding(true)}>إلغاء القعدة</button>
       </div>
 
@@ -147,6 +151,7 @@ function Board({ session }: { session: Session }) {
               {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
             </motion.button>
           )}
+          {checkInBar && <button className="go" onClick={toCheck}>الحساب</button>}
           {current.length > 0 && <button className="danger" onClick={() => { setDraft([]); commit([]); }}>إيقاف</button>}
         </div>
       )}
