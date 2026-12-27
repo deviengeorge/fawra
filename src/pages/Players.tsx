@@ -2,6 +2,7 @@ import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog } from '../components/Dialog';
+import { Icon } from '../components/Icon';
 import type { Player } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
@@ -44,8 +45,8 @@ export function Players() {
             <motion.li key={p.id} layout initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ opacity: 0, x: 60 }}>
               <Avatar id={p.id} />
               <span>{p.name}</span>
-              <button className="ghost" onClick={() => setEditing(p)}>عدّل</button>
-              <button className="ghost" onClick={() => setRemoving(p)}>امسح</button>
+              <button className="icon" aria-label="عدّل" onClick={() => setEditing(p)}><Icon name="edit" /></button>
+              <button className="icon trash" aria-label="امسح" onClick={() => setRemoving(p)}><Icon name="trash" /></button>
             </motion.li>
           ))}
         </AnimatePresence>

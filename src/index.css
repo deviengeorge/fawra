@@ -11,7 +11,7 @@ p { margin: 0; }
 button, input { font: inherit; }
 button {
   font-family: var(--display); font-weight: 700; font-size: 1.1rem;
-  background: var(--strap); color: var(--ink); border: 0; border-radius: 2px;
+  background: var(--strap); color: var(--ink); border: 0; border-radius: var(--radius-btn);
   min-height: 3rem; padding: .35rem 1.1rem; cursor: pointer;
   transition: filter .15s, transform .15s cubic-bezier(.2, .8, .2, 1);
 }
@@ -23,7 +23,7 @@ button.small { min-height: 2.25rem; font-size: .9rem; }
 button.go { background: var(--clock); font-size: 1.4rem; min-height: 3.5rem; }
 button.danger { background: var(--live); color: #fff; }
 
-input { color: var(--ink); background: var(--strap); border: 0; border-radius: 2px; padding: .65rem .8rem; min-width: 0; width: 100%; caret-color: var(--field); }
+input { color: var(--ink); background: var(--strap); border: 0; border-radius: var(--radius-btn); padding: .65rem .8rem; min-width: 0; width: 100%; caret-color: var(--field); }
 input.price { width: 6rem; flex: none; }
 label { display: flex; flex-direction: column; gap: .3rem; font-size: .875rem; }
 label em { color: var(--clock); font-style: normal; }
@@ -37,17 +37,19 @@ fieldset { border: 0; border-block-start: 2px solid var(--field-line); margin: 0
 .toggle.on { background: var(--clock); color: var(--ink); box-shadow: none; }
 
 /* name strap: the one list shape used everywhere */
-.card { display: flex; flex-direction: column; align-items: stretch; gap: .15rem; text-align: start; background: var(--strap); color: var(--ink); border-radius: var(--radius); padding: .8rem 1rem; min-height: 4rem; }
+.card { display: flex; flex-direction: column; align-items: stretch; gap: .25rem; text-align: start; background: var(--strap); color: var(--ink); border-radius: var(--radius); padding: 1rem 1.25rem; min-height: 4rem; }
 .card strong { font: 800 1.35rem var(--display); }
 .card > span { color: var(--ink-soft); font-size: .85rem; font-family: 'Alexandria Variable', sans-serif; font-weight: 400; }
-.card .ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.card .ghost { color: var(--ink); background: rgb(13 31 22 / .08); box-shadow: none; }
+.card .row { margin-block-start: .5rem; }
+.card .row > button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; }
 .card.big { background: var(--clock); padding-block: 1.5rem; }
 .card.big strong { font-size: 2rem; }
 .card.big > span { color: var(--ink); }
 .money { font: 800 1.75rem var(--display); background: var(--field); color: #fff; padding-inline: .7rem; font-variant-numeric: tabular-nums; }
 
-ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; border-radius: var(--radius); overflow: hidden; }
-li { display: flex; align-items: center; gap: .5rem; background: var(--field-deep); padding: .4rem .5rem .4rem .8rem; }
+ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+li { display: flex; align-items: center; gap: .5rem; background: var(--field-deep); border-radius: 18px; padding: .5rem .75rem; }
 li > span { flex: 1; }
 
 /* scorebug */
@@ -93,9 +95,13 @@ nav a.active { background: var(--clock); color: var(--ink); font-weight: 700; }
 
 /* bottom sheet */
 .backdrop { position: fixed; inset: 0; background: rgb(2 9 6 / .8); z-index: 10; }
-.sheet { position: fixed; inset-inline: 0; bottom: 0; margin-inline: auto; width: min(100%, 32rem); max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; z-index: 11; display: flex; flex-direction: column; gap: .7rem; background: var(--field); color: var(--text); border-block-start: 6px solid var(--clock); padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); animation: sheet .28s cubic-bezier(.16, 1, .3, 1); }
+.sheet { position: fixed; inset-inline: 0; bottom: 0; margin-inline: auto; width: min(100%, 32rem); max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; z-index: 11; display: flex; flex-direction: column; gap: .75rem; background: var(--field); color: var(--text); border-radius: var(--radius) var(--radius) 0 0; padding: .75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); animation: sheet .28s cubic-bezier(.16, 1, .3, 1); }
 .sheet > * { flex-shrink: 0; }
-.sheet h2 { margin: 0; font-size: 1.6rem; }
+.sheet::before { content: ''; align-self: center; width: 2.75rem; height: .3rem; border-radius: 1rem; background: var(--field-line); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.sheet h2 { margin: 0; font-size: 1.5rem; }
+.confirm { display: flex; gap: .75rem; margin-block-start: .5rem; }
+.confirm > button { flex: 1; min-height: 3.5rem; }
 @keyframes sheet { from { transform: translateY(100%); } }
 
 .receipt-scroll { overflow: auto; flex-shrink: 0; }
@@ -111,7 +117,6 @@ nav a.active { background: var(--clock); color: var(--ink); font-weight: 700; }
 .receipt .sum { display: flex; justify-content: space-between; align-items: center; background: var(--field); color: #fff; padding: .6rem 1.25rem; font-weight: 700; }
 .receipt .sum b { font: 800 2.75rem/1.2 var(--display); }
 
-button.go { clip-path: var(--cut); }
 .card:focus-visible, .chip:focus-visible, button.go:focus-visible { outline: 3px solid var(--field); outline-offset: -6px; }
 .chip:not(.selected):focus-visible { outline-color: var(--clock); }
 
@@ -147,6 +152,8 @@ button svg { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
 .chip strong { overflow-wrap: break-word; line-height: 1.35; }
 .chip small { min-width: 2.75rem; }
 button.remove { width: 2.75rem; padding: 0; }
+button.icon { flex: none; display: grid; place-items: center; width: 3rem; padding: 0; border-radius: 50%; background: rgb(255 255 255 / .08); color: var(--text); }
+button.icon.trash { color: #ff8a7f; }
 .file { position: relative; align-items: center; justify-content: center; min-height: 3rem; font: 700 1.1rem var(--display); box-shadow: inset 0 0 0 1.5px var(--field-line); cursor: pointer; }
 .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .file:focus-within { outline: 3px solid var(--clock); outline-offset: 2px; }

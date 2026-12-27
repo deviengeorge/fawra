@@ -1,16 +1,19 @@
 import * as Radix from '@radix-ui/react-dialog';
 import { useState, type ReactNode } from 'react';
+import { Icon } from './Icon';
 
 type Props = {
   title: string;
   /** Without it the dialog is blocking: only a button inside can dismiss it. */
   onClose?: () => void;
   alert?: boolean;
+  /** Set false when the content brings its own close button. */
+  x?: boolean;
   children: ReactNode;
 };
 
 /** Mounted means open. Radix handles focus trap, Escape, outside tap, scroll lock and ARIA. */
-export function Dialog({ title, onClose, alert = !onClose, children }: Props) {
+export function Dialog({ title, onClose, alert = !onClose, x = true, children }: Props) {
   // no Radix trigger here, so remember who opened us to give focus back
   const [opener] = useState(() => document.activeElement as HTMLElement | null);
   const block = (e: Event) => { if (!onClose) e.preventDefault(); };
@@ -27,9 +30,11 @@ export function Dialog({ title, onClose, alert = !onClose, children }: Props) {
           onInteractOutside={block}
           onCloseAutoFocus={(e) => { e.preventDefault(); opener?.focus(); }}
         >
-          <Radix.Title>{title}</Radix.Title>
+          <div className="sheet-head">
+            <Radix.Title>{title}</Radix.Title>
+            {onClose && x && <Radix.Close className="icon" aria-label="إقفل"><Icon name="close" /></Radix.Close>}
+          </div>
           {children}
-          {onClose && <Radix.Close className="ghost">إقفل</Radix.Close>}
         </Radix.Content>
       </Radix.Portal>
     </Radix.Root>
@@ -38,8 +43,11 @@ export function Dialog({ title, onClose, alert = !onClose, children }: Props) {
 
 export function Confirm({ title, yes, onYes, onClose }: { title: string; yes: string; onYes: () => void; onClose: () => void }) {
   return (
-    <Dialog title={title} onClose={onClose} alert>
-      <button className="danger" onClick={() => { onClose(); onYes(); }}>{yes}</button>
+    <Dialog title={title} onClose={onClose} alert x={false}>
+      <div className="confirm">
+        <button className="danger" onClick={() => { onClose(); onYes(); }}>{yes}</button>
+        <Radix.Close className="ghost">إقفل</Radix.Close>
+      </div>
     </Dialog>
   );
 }

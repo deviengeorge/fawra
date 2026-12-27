@@ -49,8 +49,8 @@ export function Rooms() {
           <strong>{r.name}</strong>
           <span>سنجل {r.singlePrice} ج · مالتي {r.multiPrice} ج · {r.items.length} صنف</span>
           <div className="row">
-            <button className="ghost" onClick={() => setDraft(toDraft(r))}>عدّل</button>
-            <button className="ghost" onClick={() => setRemoving(r)}>امسح</button>
+            <button className="ghost" onClick={() => setDraft(toDraft(r))}><Icon name="edit" />عدّل</button>
+            <button className="ghost" onClick={() => setRemoving(r)}><Icon name="trash" />امسح</button>
           </div>
         </div>
       ))}

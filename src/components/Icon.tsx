@@ -1,4 +1,6 @@
 const PATHS = {
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
   close: 'M6 6l12 12M18 6L6 18',
   next: 'M19 12H5m6-6-6 6 6 6',
   in: 'M12 20V4m-7 7 7-7 7 7',
