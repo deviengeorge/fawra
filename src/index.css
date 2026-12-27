@@ -101,7 +101,7 @@ nav a.active { background: var(--clock); color: var(--ink); font-weight: 700; }
 @keyframes sheet { from { transform: translateY(100%); } }
 
 .receipt-scroll { overflow: auto; flex-shrink: 0; }
-.receipt { width: 360px; margin-inline: auto; background: var(--strap); color: var(--ink); }
+.receipt { width: min(360px, 100%); margin-inline: auto; background: var(--strap); color: var(--ink); }
 .receipt header { background: var(--field); color: var(--text); padding: 1rem 1.25rem; }
 .receipt header h3 { font-size: 1.5rem; }
 .receipt header p { font-size: .8rem; color: var(--soft); }
