@@ -36,6 +36,7 @@ export function Players() {
         <button>ضيف</button>
       </form>
       {taken(name) && <p className="error">الاسم موجود</p>}
+      {data.players.length === 0 && <p className="muted">ضيف أسماء صحابك مرة واحدة، وهتلاقيهم في كل قعدة.</p>}
       <ul>
         <AnimatePresence>
           {data.players.map((p) => (

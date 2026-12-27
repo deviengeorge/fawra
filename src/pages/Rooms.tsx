@@ -43,6 +43,7 @@ export function Rooms() {
   return (
     <>
       <h1>الرومات</h1>
+      {data.rooms.length === 0 && <p className="muted">ضيف الروم اللي بتروحوها بأسعارها، وبعدين ابدأ من الرئيسية.</p>}
       {data.rooms.map((r) => (
         <div className="card" key={r.id}>
           <strong>{r.name}</strong>
