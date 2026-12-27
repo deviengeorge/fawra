@@ -133,3 +133,14 @@ test('a deleted order can be brought back', async ({ page }) => {
   await button(page, 'رجّع بيبسي اللي اتمسح').click();
   await expect(page.getByRole('listitem')).toContainText('علي: بيبسي');
 });
+
+test('renaming a player fixes the open session too', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await nav(page, 'اللعيبة');
+  await button(page, 'عدّل').click();
+  await dialog(page).getByLabel('الاسم').fill('علاء');
+  await button(page, 'احفظ').click();
+  await nav(page, 'الرئيسية');
+  await page.getByRole('link', { name: /كمّل الماتش/ }).click();
+  await expect(chip(page, 'علاء')).toBeVisible();
+});

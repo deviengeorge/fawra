@@ -26,7 +26,13 @@ export function Players() {
     e.preventDefault();
     const next = editing!.name.trim();
     if (!next || taken(next, editing!.id)) return;
-    update((d) => ({ ...d, players: d.players.map((p) => (p.id === editing!.id ? { ...p, name: next } : p)) }));
+    const renamed = (p: Player) => (p.id === editing!.id ? { ...p, name: next } : p);
+    // the open session follows the fix; paid ones stay as they were
+    update((d) => ({
+      ...d,
+      players: d.players.map(renamed),
+      sessions: d.sessions.map((s) => (s.status === 'open' ? { ...s, players: s.players.map(renamed) } : s)),
+    }));
     setEditing(null);
   };
 
