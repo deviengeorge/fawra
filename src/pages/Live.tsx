@@ -41,7 +41,11 @@ function Board({ session }: { session: Session }) {
   const changed = draft.length !== current.length || draft.some((id) => !current.includes(id));
   // while the match runs and nothing is pending, the check sits in the thumb bar
   const checkInBar = current.length > 0 && !changed;
-  const patch = (fn: (s: Session) => Session) => updateSession(session.id, fn);
+  // the shop's number covers only what was played and ordered when it was typed
+  const patch = (fn: (s: Session) => Session) => updateSession(session.id, (s) => {
+    const next = fn(s);
+    return next.periods === s.periods && next.orders === s.orders ? next : { ...next, actual: undefined };
+  });
 
   const tap = (id: string) => {
     if (draft.includes(id)) setDraft(draft.filter((x) => x !== id));

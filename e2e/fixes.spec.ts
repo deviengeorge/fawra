@@ -171,3 +171,16 @@ test('a quantity can be taken back down to zero', async ({ page }) => {
   await button(page, 'تمام').click();
   await expect(page.getByRole('listitem')).toHaveCount(0);
 });
+
+test('playing on after a typed check drops the typed number', async ({ page }) => {
+  await oneHour(page);
+  await button(page, 'التشيك طلع رقم تاني؟').click();
+  await dialog(page).getByRole('spinbutton').fill('50');
+  await button(page, 'احفظ').click();
+  await button(page, 'رجوع للقعدة').click();
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 120);
+  await expect(chip(page, 'علي')).toContainText('120 ج');
+});
