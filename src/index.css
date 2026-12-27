@@ -84,6 +84,8 @@ li > span { flex: 1; }
 .totals b { font: 800 1.75rem var(--display); color: #fff; font-variant-numeric: tabular-nums; }
 
 .actions { position: fixed; inset-inline: 0; bottom: calc(3.5rem + env(safe-area-inset-bottom)); display: flex; gap: 2px; justify-content: center; padding: .6rem 1rem; background: var(--field); z-index: 2; }
+.actions:has(.hint) { flex-wrap: wrap; }
+.actions .hint { flex-basis: 100%; text-align: center; color: var(--clock); font-weight: 700; font-size: .85rem; }
 .actions button { flex: 1; max-width: 22rem; }
 .actions .danger:not(:only-child) { flex: none; }
 .actions .danger { min-height: 3.5rem; }

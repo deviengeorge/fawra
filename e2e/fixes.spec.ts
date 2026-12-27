@@ -91,3 +91,9 @@ test('an accidental stop can be undone', async ({ page }) => {
   await at(page, 60);
   await expect(chip(page, 'علي')).toContainText('1:00:00');
 });
+
+test('picking players says the clock is not running yet', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await chip(page, 'علي').click();
+  await expect(page.getByText('العداد لسه واقف، دوس ابدأ')).toBeVisible();
+});

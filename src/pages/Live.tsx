@@ -178,6 +178,7 @@ function Board({ session }: { session: Session }) {
 
       {(changed || current.length > 0 || beforeStop) && (
         <div className="actions">
+          {!current.length && draft.length > 0 && <p className="hint" role="status">العداد لسه واقف، دوس ابدأ</p>}
           {changed && draft.length > 0 && (
             <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
               {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
