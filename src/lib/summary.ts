@@ -16,7 +16,7 @@ const detail = (l: BillLine) => {
 /** One WhatsApp message for the whole group. */
 export const summaryText = (session: Session, bill: Bill) =>
   [
-    `حساب الروم · ${session.room.name}`,
+    `فورة · ${session.room.name}`,
     ...bill.lines.filter((l) => l.total > 0).map((l) => `${l.name}: ${l.total} ج (${detail(l)})${session.paidIds?.includes(l.id) ? ' ✓ دفع' : ''}`),
     `الإجمالي: ${bill.collected} ج`,
   ].join('\n');
@@ -24,7 +24,7 @@ export const summaryText = (session: Session, bill: Bill) =>
 /** One player's own share, to send to them alone. */
 export const playerText = (session: Session, line: BillLine, live: boolean) =>
   [
-    `حساب الروم · ${session.room.name}`,
+    `فورة · ${session.room.name}`,
     `${line.name}، عليك ${line.total} ج${live ? ' لحد دلوقتي' : ''}`,
     detail(line),
   ].join('\n');

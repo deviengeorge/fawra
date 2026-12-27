@@ -137,7 +137,7 @@ test('a deleted order can be brought back', async ({ page }) => {
 
 test('renaming a player fixes the open session too', async ({ page }) => {
   await startSession(page, ['علي']);
-  await nav(page, 'اللعيبة');
+  await nav(page, 'الزباين');
   await button(page, 'عدّل').click();
   await dialog(page).getByLabel('الاسم').fill('علاء');
   await button(page, 'احفظ').click();
@@ -234,7 +234,7 @@ test('home says a stopped session is waiting to be settled', async ({ page }) =>
 
 test('each player gets their own cost on WhatsApp', async ({ page }) => {
   await oneHour(page);
-  await nav(page, 'اللعيبة');
+  await nav(page, 'الزباين');
   await button(page, 'عدّل').first().click();
   await dialog(page).getByLabel('رقم الواتساب (اختياري)').fill('01012345678');
   await button(page, 'احفظ').click();

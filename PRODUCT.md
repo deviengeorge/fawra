@@ -22,7 +22,7 @@ In the room, between matches, taps must take seconds. Staff are friends and swit
 Offline PWA, data only on the phone, Egyptian Arabic RTL, whole Egyptian pounds. Not affiliated with Sony or PlayStation.
 
 ## Brand Commitments
-Name: حساب الروم. Voice: Egyptian colloquial, short, how friends talk. World chosen by the user: football match broadcast.
+Name: فورة. Voice: Egyptian colloquial, short, how friends talk. World chosen by the user: football match broadcast.
 
 ## Evidence on Hand
 No testimonials, user numbers or ratings. Do not invent them. Example names and amounts must be labelled as examples.

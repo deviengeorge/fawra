@@ -38,7 +38,7 @@ export function Players() {
 
   return (
     <>
-      <h1>اللعيبة</h1>
+      <h1>الزباين</h1>
       <form className="row" onSubmit={add}>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
         <button>ضيف</button>
@@ -58,7 +58,7 @@ export function Players() {
         </AnimatePresence>
       </ul>
       {editing && (
-        <Dialog title="تعديل اللاعب" onClose={() => setEditing(null)}>
+        <Dialog title="تعديل الزبون" onClose={() => setEditing(null)}>
           <form onSubmit={rename}>
             <input autoFocus value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} aria-label="الاسم" />
             {taken(editing.name, editing.id) && <p className="error">الاسم موجود</p>}

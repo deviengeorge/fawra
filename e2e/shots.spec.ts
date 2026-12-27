@@ -26,7 +26,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await at(page, 0);
       await page.goto('/app/');
       await shot('home-empty');
-      await nav(page, 'اللعيبة'); await shot('players-empty');
+      await nav(page, 'الزباين'); await shot('players-empty');
       await nav(page, 'الرومات'); await shot('rooms-empty');
       await nav(page, 'السجل'); await shot('history-empty');
       await createRoom(page);
@@ -57,7 +57,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await button(page, 'أيوه، اتدفع').click();
       await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click(); await shot('receipt'); await close();
       await nav(page, 'السجل'); await shot('history');
-      await nav(page, 'اللعيبة'); await shot('players');
+      await nav(page, 'الزباين'); await shot('players');
       await nav(page, 'النسخة'); await shot('backup');
     });
   });

@@ -15,7 +15,7 @@ b{{flex:1;padding:0 32px;white-space:nowrap}} i{{font-style:normal;width:250px;t
 .bug,.p{{background:#e6ece4;color:#0d1f16;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%)}} .p i{{background:#f2c71b;margin-left:24px;height:64px;line-height:64px}} .bug i{{background:#f2c71b;align-self:stretch;line-height:92px;width:340px;font-size:64px}}
 small{{display:block;margin-top:34px;font-size:32px;color:#a9c2b2}}
 </style><h1>كل واحد يدفع <span>على قد ما لعب</span></h1>
-<div class="bug"><b>حساب الروم · شغال سنجل</b><i><bdi>30:00</bdi></i></div>
+<div class="bug"><b>فورة · شغال سنجل</b><i><bdi>30:00</bdi></i></div>
 <div class="p"><b>علي</b><i><bdi>30:00</bdi></i><em>20 ج</em></div>
 <div class="p"><b>عمر</b><i><bdi>15:00</bdi></i><em>10 ج</em></div>
 <small>مثال · سنجل · مالتي · طلبات · إيصال على واتساب</small></html>"""

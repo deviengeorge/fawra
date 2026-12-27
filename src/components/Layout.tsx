@@ -11,7 +11,7 @@ import { Rooms } from '../pages/Rooms';
 
 const NAV = [
   ['/', 'home', 'الرئيسية'],
-  ['/players', 'players', 'اللعيبة'],
+  ['/players', 'players', 'الزباين'],
   ['/rooms', 'rooms', 'الرومات'],
   ['/history', 'history', 'السجل'],
   ['/backup', 'backup', 'النسخة'],

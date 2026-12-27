@@ -1,4 +1,4 @@
-# حساب الروم (Hesab El Room)
+# فورة (Fawra)
 
 > Free Egyptian Arabic web app that splits a PlayStation room bill among friends by each person's actual playing time, plus their own orders. Works offline, no account, data stays on the phone. Not affiliated with Sony.
 

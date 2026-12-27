@@ -148,7 +148,7 @@ function Board({ session }: { session: Session }) {
       <h2>في الملعب</h2>
       <div className="squad pitch">
         {pitch.map(player)}
-        {pitch.length === 0 && <div className="slot">دوس على لاعب من الدكة ينزل</div>}
+        {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
       </div>
       <h2>على الدكة</h2>
       <div className="squad bench">

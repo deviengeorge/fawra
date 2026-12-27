@@ -16,7 +16,7 @@ test('landing is static, indexable and leads to the app', async ({ page, request
   // no sideways scroll on a phone
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('link', { name: /افتح التطبيق/ }).first().click();
-  await expect(page.getByRole('heading', { name: 'حساب الروم' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'فورة' })).toBeVisible();
 });
 
 test('app works offline, including a deep link', async ({ page, context }) => {

@@ -28,7 +28,7 @@ export function Home() {
   return (
     <>
       <header className="appbar">
-        <h1>حساب الروم</h1>
+        <h1>فورة</h1>
         <Link to="/backup" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
       </header>
       <p className="muted">كل واحد يدفع على قد ما لعب.</p>

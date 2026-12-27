@@ -26,7 +26,7 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
       <div className="receipt-scroll">
         <div className="receipt" ref={ref}>
           <header>
-            <p>حساب الروم · صفارة النهاية</p>
+            <p>فورة · صفارة النهاية</p>
             <h3>{session.room.name}</h3>
             <p>{date(session.createdAt)}</p>
           </header>

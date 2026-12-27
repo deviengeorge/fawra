@@ -1,4 +1,4 @@
-# حساب الروم (Hesab El Room)
+# فورة (Fawra)
 
 Offline PWA that splits a PlayStation room check among friends in Egypt: each pays
 for their own playing time plus their own orders.

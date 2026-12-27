@@ -11,7 +11,7 @@ const ERRORS: Record<PeriodError, string> = {
   order: 'النهاية لازم تبقى بعد البداية',
   future: 'الوقت ده لسه ما جاش',
   overlap: 'في فترتين داخلين في بعض',
-  players: 'كل فترة لازم فيها من 1 لـ 4 لعيبة',
+  players: 'كل فترة لازم فيها من 1 لـ 4 زباين',
 };
 
 export function PeriodEditor({ session, onSave }: { session: Session; onSave: (p: Period[]) => void }) {

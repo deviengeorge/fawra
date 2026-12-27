@@ -1,5 +1,5 @@
 ---
-name: حساب الروم
+name: فورة
 description: Football TV broadcast graphics for splitting a PlayStation room bill.
 colors:
   field: "#10261c"
@@ -101,10 +101,10 @@ components:
     textColor: "{colors.ink}"
 ---
 
-# Design System: حساب الروم
+# Design System: فورة
 
 <!-- impeccable:design-map -->
-Name: حساب الروم
+Name: فورة
 Colors: primary: field #10261c; secondary: clock #f2c71b; tertiary: live #d4281c; neutral: field-deep #0a1a13; neutral: field-line #3d6650; neutral: strap #e6ece4; neutral: ink #0d1f16 (+3 more in the sidecar)
 Fonts: Changa Variable (display, headline, title, clock, action); Alexandria Variable (body, label)
 Type sizes: display clamp(2.6rem, 12vw, 5.5rem), headline 2.25rem, title 1.35rem, clock 2.1rem, action 1.1rem, body 1rem, label 0.875rem

@@ -1,5 +1,5 @@
 ---
-name: حساب الروم
+name: فورة
 description: Football TV broadcast graphics for splitting a PlayStation room bill.
 colors:
   field: "#10261c"
@@ -101,7 +101,7 @@ components:
     textColor: "{colors.ink}"
 ---
 
-# Design System: حساب الروم
+# Design System: فورة
 
 ## Overview
 **Creative North Star: "The Match Broadcast"**
