@@ -81,15 +81,14 @@ another. One period starting exactly when the previous ends is valid.
 ## Money
 
 Times are computed from milliseconds with no intermediate rounding; the final
-round-up uses integer math. A mode with no time is skipped. For each mode
-(Single, Multi) separately:
+round-up uses integer math. Each period is split on its own:
 
-1. Room cost = total room time in that mode × that price per hour
-2. A player's share = their minutes in that mode ÷ all player minutes in that
-   mode × room cost
+1. Period cost = its time × the hourly price of its mode
+2. Each player on it pays that cost ÷ the number of players on it
 
-Then per player: play cost = sum of both shares, **rounded up once** to a whole
-pound. Total = play cost + their orders.
+So the same half hour costs each player less when 4 play than when 3 do.
+Per player: play cost = sum of their parts, **rounded up once** to a whole pound.
+Total = play cost + their orders.
 
 Everyone in the room is listed with a total, 0 EGP if they neither played nor
 ordered. Those with play time or orders get a receipt.
@@ -99,8 +98,8 @@ check screen shows it next to the sum of player totals, which can exceed it by a
 few pounds.
 
 Example, Single at 100 EGP per hour: Ali and Omar play 15 minutes, then Ali plays
-45 minutes with nobody else. Room time is 60 minutes, cost 100. Ali has 60 of 75
-player minutes and pays 80. Omar pays 20.
+45 minutes with nobody else. Room time is 60 minutes, cost 100. Omar pays half of
+the first 15 minutes, 12.5 rounded up to 13. Ali pays 87.5, rounded up to 88.
 
 If the shop charges a different amount (rounding, discount), it can be entered
 before marking paid. Orders keep their prices; play shares scale to the rest, each
@@ -110,11 +109,11 @@ still rounded up once.
 
 Marking a session paid locks it and saves it to history.
 
-Once the timer is stopped, before or after paying, each player gets a receipt: date, room, Single minutes, Multi minutes, play cost,
+Once the timer is stopped, before or after paying, each player gets a receipt: date, room, play cost,
 items with prices, total. Shared as a PNG drawn on a
 canvas on the phone (`receiptImage.ts`), or as a WhatsApp text message.
-A toggle in the receipt adds each stretch the player was on: from, to, duration,
-mode and who with.
+A toggle in the receipt adds each stretch the player was on: from, to, duration
+in words, mode, who with and that stretch's price.
 
 Each player card also has a WhatsApp button that sends only that player's share
 (`wa.me`, to the optional number saved on the player).

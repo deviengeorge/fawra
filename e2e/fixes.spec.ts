@@ -30,7 +30,7 @@ test('group summary is one message', async ({ page, context }) => {
   await oneHour(page);
   await button(page, 'ابعت الملخص للجروب').click();
   await expect(page.getByRole('status')).toHaveText('الملخص اتنسخ، الزقه في الجروب');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('علي: 60 ج (لعب 1:00:00)');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('علي: 60 ج (لعب ساعة)');
 });
 
 test('looking at the check does not stop the clock', async ({ page }) => {

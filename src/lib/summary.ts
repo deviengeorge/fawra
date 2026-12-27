@@ -1,38 +1,49 @@
-import { clock, MODE, time } from './format';
-import { modeOf, type Bill, type BillLine } from './money';
+import { duration, MODE, time } from './format';
+import { computeBill, modeOf, type Bill, type BillLine } from './money';
 import type { Mode, Session } from './types';
 
-export type Stretch = { start: number; end: number; mode: Mode; others: string[] };
+export type Stretch = { start: number; end: number; mode: Mode; others: string[]; price: number };
 
 /** A player's time in order: who was on with them, and when. */
 export function timeline(session: Session, playerId: string, now: number) {
   const out: Stretch[] = [];
+  const { scale } = computeBill(session, now);
+  const hourly = { single: session.room.singlePrice, multi: session.room.multiPrice };
   for (const p of [...session.periods].sort((a, b) => a.start - b.start)) {
     if (!p.playerIds.includes(playerId)) continue;
+    const end = p.end ?? now;
+    const mode = modeOf(p.playerIds.length);
     const next = {
       start: p.start,
-      end: p.end ?? now,
-      mode: modeOf(p.playerIds.length),
+      end,
+      mode,
+      // this player's part: the stretch's room cost divided by who was on it
+      price: (Math.max(0, end - p.start) * hourly[mode] * scale) / p.playerIds.length / 3_600_000,
       others: session.players.filter((x) => x.id !== playerId && p.playerIds.includes(x.id)).map((x) => x.name),
     };
     const last = out.at(-1);
     // someone on the other side of the room changing nothing for this player is one stretch
-    if (last && last.end === next.start && last.mode === next.mode && last.others.join() === next.others.join()) last.end = next.end;
+    if (last && last.end === next.start && last.mode === next.mode && last.others.join() === next.others.join()) {
+      last.end = next.end;
+      last.price += next.price;
+    }
     else out.push(next);
   }
   return out;
 }
 
 export const company = (s: Stretch) => (s.others.length ? `مع ${s.others.join('، ')}` : 'لوحدك');
+/** Unrounded, so the stretches add up to the play cost before its one round-up. */
+export const pounds = (n: number) => `${Math.round(n * 100) / 100} ج`;
 export const span = (s: Stretch) => `${time(s.start)} لـ ${time(s.end)}`;
 
-/** "لعب 1:00:00، بيبسي ×2" */
-const detail = (l: BillLine) => {
+/** "لعب ساعة، بيبسي ×2" */
+const detail = (l: BillLine, time = true) => {
   const counts = new Map<string, number>();
   for (const o of l.items) counts.set(o.name, (counts.get(o.name) ?? 0) + 1);
   const ms = l.singleMs + l.multiMs;
   return [
-    ...(ms ? [`لعب ${clock(ms)}`] : []),
+    ...(time && ms ? [`لعب ${duration(ms)}`] : []),
     ...[...counts].map(([name, n]) => (n > 1 ? `${name} ×${n}` : name)),
   ].join('، ');
 };
@@ -50,8 +61,8 @@ export const playerText = (session: Session, line: BillLine, live: boolean, deta
   [
     `فورة · ${session.room.name}`,
     `${line.name}، عليك ${line.total} ج${live ? ' لحد دلوقتي' : ''}`,
-    detail(line),
+    detail(line, !detailed), // the stretches carry the time
     ...(detailed
-      ? timeline(session, line.id, Date.now()).map((s) => `${span(s)}: ${MODE[s.mode]} ${clock(s.end - s.start)} ${company(s)}`)
+      ? timeline(session, line.id, Date.now()).map((s) => `${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`)
       : []),
   ].join('\n');

@@ -11,7 +11,7 @@ it('lists only players who owe, then the total', () => {
     periods: [{ id: 'p', start: 0, end: 3_600_000, playerIds: ['a'] }],
     orders: [],
   };
-  expect(summaryText(s, computeBill(s, 0))).toBe('فورة · أرينا\nعلي: 60 ج (لعب 1:00:00)\nالإجمالي: 60 ج');
+  expect(summaryText(s, computeBill(s, 0))).toBe('فورة · أرينا\nعلي: 60 ج (لعب ساعة)\nالإجمالي: 60 ج');
 });
 
 it('tells a player who they played with, when and for how long', () => {
@@ -29,11 +29,11 @@ it('tells a player who they played with, when and for how long', () => {
     orders: [],
   };
   expect(timeline(s, 'd', 0)).toEqual([
-    { start: 0, end: 20 * m, mode: 'single', others: ['بيشوي'] },
-    { start: 20 * m, end: 60 * m, mode: 'single', others: ['روماني'] },
+    { start: 0, end: 20 * m, mode: 'single', others: ['بيشوي'], price: 10 },
+    { start: 20 * m, end: 60 * m, mode: 'single', others: ['روماني'], price: 20 },
   ]);
   const [dLine, , rLine] = computeBill(s, 0).lines;
-  expect(playerText(s, dLine, false, true)).toContain('سنجل 0:20:00 مع بيشوي');
+  expect(playerText(s, dLine, false, true)).toContain('20 دقيقة سنجل مع بيشوي = 10 ج');
   expect(playerText(s, dLine, false)).not.toContain('بيشوي');
-  expect(playerText(s, rLine, false, true)).toContain('سنجل 0:10:00 لوحدك');
+  expect(playerText(s, rLine, false, true)).toContain('10 دقائق سنجل لوحدك = 10 ج');
 });

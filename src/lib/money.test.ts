@@ -15,7 +15,7 @@ const totals = (s: Session, now = 0) =>
   Object.fromEntries(computeBill(s, now).lines.map((l) => [l.name, l.total]));
 
 describe('computeBill', () => {
-  it('splits each mode by player minutes and rounds up once', () => {
+  it('splits each stretch between the players on it and rounds up once', () => {
     const s = session({
       periods: [p(0, 30, 'ali', 'omar'), p(30, 60, 'ali', 'omar', 'sara', 'mo'), p(60, 90, 'ali')],
       orders: [
@@ -23,9 +23,14 @@ describe('computeBill', () => {
         { id: '2', playerId: 'hany', name: 'Tea', price: 15 },
       ],
     });
-    expect(totals(s)).toEqual({ ali: 52, omar: 52, sara: 12, mo: 12, hany: 15 });
+    expect(totals(s)).toEqual({ ali: 57, omar: 47, sara: 12, mo: 12, hany: 15 });
     expect(computeBill(s, 0).roomCheck).toBe(140);
     expect(computeBill(s, 0).collected).toBe(143);
+  });
+
+  it('charges less per head when more play the same time', () => {
+    const s = session({ periods: [p(0, 30, 'ali', 'omar', 'sara'), p(30, 60, 'ali', 'omar', 'mo', 'hany')] });
+    expect(totals(s)).toEqual({ ali: 27, omar: 27, sara: 15, mo: 12, hany: 12 });
   });
 
   it('does not add a pound from float error', () => {
@@ -39,7 +44,7 @@ describe('computeBill', () => {
       orders: [{ id: '1', playerId: 'omar', name: 'Tea', price: 15 }],
       actual: 85,
     });
-    expect(totals(s)).toMatchObject({ ali: 40, omar: 45 });
+    expect(totals(s)).toMatchObject({ ali: 44, omar: 42 });
     expect(computeBill(s, 0).roomCheck).toBe(85);
   });
 

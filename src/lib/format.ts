@@ -10,4 +10,18 @@ export const date = (ms: number) => dateFormat.format(ms);
 const timeFormat = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeStyle: 'short' });
 export const time = (ms: number) => timeFormat.format(ms);
 
+const unit = (u: 'hour' | 'minute' | 'second') =>
+  new Intl.NumberFormat('ar-EG-u-nu-latn', { style: 'unit', unit: u, unitDisplay: 'long' });
+const units = { hour: unit('hour'), minute: unit('minute'), second: unit('second') };
+const list = new Intl.ListFormat('ar-EG', { type: 'conjunction' });
+
+/** "ساعة و10 دقائق", with Arabic plural forms; seconds only under a minute. */
+export function duration(ms: number) {
+  if (ms < 60_000) return units.second.format(Math.round(ms / 1000));
+  const minutes = Math.round(ms / 60_000);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return list.format([...(h ? [units.hour.format(h)] : []), ...(m ? [units.minute.format(m)] : [])]);
+}
+
 export const MODE = { single: 'سنجل', multi: 'مالتي' } as const;

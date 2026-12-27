@@ -42,7 +42,7 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await button(page, 'الحساب').click();
 
-  for (const [name, total] of [['علي', 52], ['عمر', 52], ['سارة', 12], ['محمد', 12], ['هاني', 15]] as const) {
+  for (const [name, total] of [['علي', 57], ['عمر', 47], ['سارة', 12], ['محمد', 12], ['هاني', 15]] as const) {
     await expect(card(page, name).locator('.money')).toHaveText(`${total} ج`);
   }
   await expect(page.locator('.totals b')).toHaveText(['140 ج', '143 ج']);

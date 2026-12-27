@@ -1,6 +1,6 @@
-import { clock, date, MODE } from './format';
+import { date, duration, MODE } from './format';
 import type { BillLine } from './money';
-import { company, span, timeline } from './summary';
+import { company, pounds, span, timeline } from './summary';
 import type { Session } from './types';
 
 const W = 360;
@@ -18,10 +18,8 @@ export async function receiptImage(session: Session, line: BillLine, avatar: str
   // label, value, and a smaller line under the label
   const rows: [string, string, string?][] = [
     ...(detailed
-      ? timeline(session, line.id, Date.now()).map((s): [string, string, string] => [company(s), clock(s.end - s.start), `${span(s)} · ${MODE[s.mode]}`])
+      ? timeline(session, line.id, Date.now()).map((s): [string, string, string] => [company(s), pounds(s.price), `${span(s)} · ${duration(s.end - s.start)} ${MODE[s.mode]}`])
       : []),
-    ['وقت السنجل', clock(line.singleMs)],
-    ['وقت المالتي', clock(line.multiMs)],
     ['حساب اللعب', `${line.play} ج`],
     ...line.items.map((o): [string, string] => [o.name, `${o.price} ج`]),
   ];
