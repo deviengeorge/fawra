@@ -1,14 +1,20 @@
-import { motion } from 'motion/react';
 import { Link, useNavigate } from 'react-router';
+import { Avatar } from '../components/Avatar';
+import { Clock, useNow } from '../components/Clock';
 import { Icon } from '../components/Icon';
+import { MODE } from '../lib/format';
+import { computeBill, modeOf } from '../lib/money';
+import { running } from '../lib/session';
+import { homeStats } from '../lib/stats';
 import { uid } from '../lib/uid';
-import type { Room } from '../lib/types';
+import type { Room, Session } from '../lib/types';
 import { useStore } from '../store';
 
 export function Home() {
   const { data, update } = useStore();
   const navigate = useNavigate();
   const open = data.sessions.find((s) => s.status === 'open');
+  const stats = homeStats(data.sessions, Date.now());
 
   const start = (room: Room) => {
     const session = {
@@ -21,33 +27,66 @@ export function Home() {
 
   return (
     <>
-      <h1 className="hero">حساب الروم</h1>
-      <p className="muted">كل واحد يدفع على قد ما لعب. اختار الروم وابدأ الماتش.</p>
+      <header className="appbar">
+        <h1>حساب الروم</h1>
+        <Link to="/backup" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
+      </header>
+      <p className="muted">كل واحد يدفع على قد ما لعب.</p>
       {open ? (
-        <Link className="card big" to="/session">
-          <strong>كمّل الماتش</strong>
-          <span>{open.room.name}</span>
-        </Link>
+        <LiveWidget session={open} />
       ) : (
         <>
           <h2>إنتو في أنهي روم؟</h2>
           {data.rooms.length === 0 && <Link className="card next" to="/rooms">ضيف أول روم <Icon name="next" /></Link>}
-          {data.rooms.map((room, i) => (
-            <motion.button
-              key={room.id} className="card fixture"
-              initial={{ x: 30 }} animate={{ x: 0 }} transition={{ delay: i * 0.06 }}
-              whileTap={{ scale: 0.97 }} onClick={() => start(room)}
-            >
-              <strong>{room.name}</strong>
-              <span className="prices">
-                <span>سنجل <b>{room.singlePrice} ج</b></span>
-                <span>مالتي <b>{room.multiPrice} ج</b></span>
-              </span>
-              <span className="kickoff"><Icon name="kickoff" />ابدأ</span>
-            </motion.button>
-          ))}
+          <div className="carousel">
+            {data.rooms.map((room) => (
+              <button key={room.id} className="card fixture" onClick={() => start(room)}>
+                <strong>{room.name}</strong>
+                <span className="prices">
+                  <span>سنجل <b>{room.singlePrice} ج</b></span>
+                  <span>مالتي <b>{room.multiPrice} ج</b></span>
+                </span>
+                <span className="kickoff"><Icon name="kickoff" />ابدأ</span>
+              </button>
+            ))}
+          </div>
         </>
       )}
+      {stats && (
+        <div className="tiles">
+          <Link className="card" to="/history">
+            <span>مصاريف الشهر ده</span>
+            <strong>{stats.spent} ج</strong>
+          </Link>
+          {stats.top && (
+            <Link className="card" to="/players">
+              <span>أكتر واحد لعب</span>
+              <strong><Avatar id={stats.top.id} /> {stats.top.name}</strong>
+            </Link>
+          )}
+        </div>
+      )}
     </>
+  );
+}
+
+function LiveWidget({ session }: { session: Session }) {
+  const bill = computeBill(session, useNow());
+  const ids = running(session.periods)?.playerIds ?? [];
+  return (
+    <Link className="card big widget" to="/session">
+      <span className={`badge ${ids.length ? modeOf(ids.length) : ''}`}>
+        {ids.length ? `شغال ${MODE[modeOf(ids.length)]}` : 'واقف'}
+      </span>
+      <div className="row">
+        <strong>{session.room.name}</strong>
+        <Clock ms={bill.roomSingleMs + bill.roomMultiMs} />
+      </div>
+      <div className="row">
+        <span className="faces">{ids.map((id) => <Avatar key={id} id={id} />)}</span>
+        <b className="money">{bill.roomCheck} ج</b>
+      </div>
+      <span>كمّل الماتش</span>
+    </Link>
   );
 }

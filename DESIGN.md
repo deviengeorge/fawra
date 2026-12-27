@@ -51,6 +51,7 @@ typography:
 rounded:
   none: "0px"
   xs: "2px"
+  card: "16px"
 spacing:
   hair: "2px"
   sm: "8px"
@@ -106,7 +107,7 @@ components:
 
 The night is a televised match. Players are on the pitch or on the bench, a change is a substitution, and the bill is the full-time card. The interface is the graphics package laid over that match: a solid night pitch green field, white name straps, yellow clock blocks and a red live dot.
 
-Everything is flat, solid and square so it reads at a glance on a phone passed around a room. It rejects the dark neon gaming dashboard: no gradients, no glows, no rounded card grids. The layout is Arabic right-to-left and both surfaces (landing and app) share one theme file.
+Everything is flat and solid, in rounded app cards, so it reads at a glance on a phone passed around a room. It rejects the dark neon gaming dashboard: no gradients, no glows, no shadows. The layout is Arabic right-to-left and both surfaces (landing and app) share one theme file.
 
 **Key Characteristics:**
 - Solid night pitch green field, never a gradient.
@@ -168,7 +169,7 @@ Flat. Depth is tonal: night pitch green field, Deep night pitch green wells, whi
 **The Flat Feed Rule.** No drop shadows. Outlines are drawn with inset 1.5px lines; surfaces separate by tone and 2px gaps.
 
 ## Shapes
-Square. Straps, scorebug, rows and nav have no radius; buttons and inputs have a barely softened 2px. The signature shape is the strap cut: the bottom-left corner sliced 14px (`--cut`). Separators are 2px Pitch Line rules or 2px gaps.
+Cards, scorebug, lists and wells have 16px corners (`--radius`); buttons and inputs 2px. The strap cut (bottom-left corner sliced 14px, `--cut`) stays on the primary button and selected player chips. Separators are 2px Pitch Line rules or 2px gaps.
 
 ## Components
 ### Buttons
@@ -178,7 +179,10 @@ Solid blocks in Changa. Default is white with ink, at least 3rem tall. `go` is y
 White, ink text, 2px radius, no border, labels stacked above in 0.875rem. Fieldsets open with a 2px Pitch Line rule. Errors are bold yellow text.
 
 ### Name Strap
-The list shape: white, cut corner, 800 Changa name with a Soft Ink line beneath. The big variant is solid yellow for the lead item. A money figure sits in a yellow block.
+The list shape: white rounded card, 800 Changa name with a Soft Ink line beneath. The big variant is solid yellow for the lead item. A money figure sits in a yellow block.
+
+### Home
+App bar, then the live match widget (yellow card) or a swipeable room carousel (CSS scroll snap), then two stat tiles once history exists.
 
 ### Scorebug (signature)
 A white bar with room name and mode, butted against a yellow clock block. While running, the mode turns red with a blinking round dot.
@@ -194,7 +198,7 @@ Dialogs rise from the bottom in 0.28s on the field colour with the yellow top ed
 
 ## Do's and Don'ts
 ### Do:
-- Do build lists of people and records as name straps with the slanted corner (14px cut).
+- Do build lists of people and records as rounded cards.
 - Do set running figures with tabular numerals and wrap clock strings in `bdi` for RTL.
 - Do keep touch targets at 48px or more for main actions.
 - Do use logical properties (inline, block) so RTL holds.
@@ -202,8 +206,8 @@ Dialogs rise from the bottom in 0.28s on the field colour with the yellow top ed
 - Do label example names and amounts as examples.
 
 ### Don't:
-- Don't use gradients, glows or rounded card grids.
+- Don't use gradients, glows or shadows.
 - Don't drift toward a dark neon gaming dashboard.
-- Don't round corners beyond 2px; the only circle is the live dot.
+- Don't round corners beyond 16px.
 - Don't put white or yellow text on Clock Yellow; use Strap Ink.
 - Don't imply affiliation with Sony or PlayStation.
