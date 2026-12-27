@@ -31,6 +31,7 @@ function Board({ session }: { session: Session }) {
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [ordering, setOrdering] = useState<Item | null>(null);
+  const [prices, setPrices] = useState<{ single: string; multi: string } | null>(null);
   const [discarding, setDiscarding] = useState(false);
 
   const bill = computeBill(session, now);
@@ -66,6 +67,12 @@ function Board({ session }: { session: Session }) {
     if (!existing) update((d) => ({ ...d, players: [...d.players, player] }));
     if (!session.players.some((p) => p.id === player.id)) join(player);
     setName('');
+  };
+
+  const savePrices = (e: FormEvent) => {
+    e.preventDefault();
+    patch((s) => ({ ...s, room: { ...s.room, singlePrice: Number(prices!.single), multiPrice: Number(prices!.multi) } }));
+    setPrices(null);
   };
 
   const toCheck = () => navigate(`/check/${session.id}`); // looking must not stop the clock
@@ -106,6 +113,10 @@ function Board({ session }: { session: Session }) {
         </div>
         <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
       </header>
+
+      <button className="ghost small" onClick={() => setPrices({ single: String(session.room.singlePrice), multi: String(session.room.multiPrice) })}>
+        سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
+      </button>
 
       <h2>في الملعب</h2>
       <div className="squad pitch">
@@ -156,6 +167,19 @@ function Board({ session }: { session: Session }) {
         </div>
       )}
 
+      {prices && (
+        <Dialog title="أسعار القعدة دي" onClose={() => setPrices(null)}>
+          <form onSubmit={savePrices}>
+            {(['single', 'multi'] as const).map((mode) => (
+              <label key={mode}>
+                سعر ال{MODE[mode]} في الساعة
+                <input type="number" inputMode="numeric" min={0} step={1} required value={prices[mode]} onChange={(e) => setPrices({ ...prices, [mode]: e.target.value })} />
+              </label>
+            ))}
+            <button>احفظ</button>
+          </form>
+        </Dialog>
+      )}
       {adding && (
         <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
           <div className="items">

@@ -32,7 +32,8 @@ All stored in `localStorage`, with a schema version number.
 
 Players, rooms, prices and items can be added, edited and deleted at any time.
 A session copies what it needs when it starts, so later changes never alter a
-running or finished session.
+running or finished session. The open session's own prices can be corrected from
+its screen; the saved room is not changed.
 
 ## Screens
 

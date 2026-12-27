@@ -45,3 +45,15 @@ test('looking at the check does not stop the clock', async ({ page }) => {
   await at(page, 60);
   await expect(chip(page, 'علي')).toContainText('1:00:00');
 });
+
+test('a wrong price can be fixed in the open session', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, /· عدّل$/).click();
+  await dialog(page).getByLabel('سعر السنجل في الساعة').fill('100');
+  await button(page, 'احفظ').click();
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 60);
+  await expect(chip(page, 'علي')).toContainText('100 ج');
+});
