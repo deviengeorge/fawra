@@ -108,7 +108,8 @@ test('the shop number can replace the clock', async ({ page }) => {
 
 test('mark who already paid', async ({ page }) => {
   await oneHour(page);
-  const paid = card(page, 'علي').getByRole('button', { name: 'دفع', exact: true });
+  const paid = card(page, 'علي').getByRole('button', { name: /دفع/ });
+  await expect(paid).toHaveText('علّم إنه دفع');
   await paid.click();
   await expect(paid).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.totals b').last()).toHaveText('0 ج');

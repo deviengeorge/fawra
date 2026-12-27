@@ -74,7 +74,7 @@ export function Check() {
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
             {!live && line.total > 0 && (
-              <button className={session.paidIds?.includes(line.id) ? 'toggle on' : 'ghost'} aria-pressed={!!session.paidIds?.includes(line.id)} onClick={() => togglePaid(line.id)}>دفع</button>
+              <button className={session.paidIds?.includes(line.id) ? 'toggle on' : 'ghost'} aria-pressed={!!session.paidIds?.includes(line.id)} onClick={() => togglePaid(line.id)}>{session.paidIds?.includes(line.id) ? 'دفع ✓' : 'علّم إنه دفع'}</button>
             )}
             {!live && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
           </motion.div>
