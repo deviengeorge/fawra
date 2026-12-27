@@ -1,48 +1,62 @@
-import { test } from '@playwright/test';
-import { acknowledge, at, button, card, chip, createRoom, nav, startSession } from './helpers';
+import { devices, test } from '@playwright/test';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession } from './helpers';
 
-// screenshots for design review: SHOTS=dir npx playwright test shots
+// every screen at phone size: SHOTS=dir npx playwright test shots
 test.skip(!process.env.SHOTS, 'set SHOTS=<dir> to capture screens');
 
-test('capture screens', async ({ page }) => {
-  const shot = (name: string) => page.screenshot({ path: `${process.env.SHOTS}/${name}.png` });
-  await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(900);
-  await page.screenshot({ path: `${process.env.SHOTS}/landing.png`, fullPage: true });
-  const size = page.viewportSize()!;
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.screenshot({ path: `${process.env.SHOTS}/desktop.png`, fullPage: true });
-  await page.setViewportSize(size);
-  await at(page, 0);
-  await createRoom(page);
-  await nav(page, 'الرئيسية');
-  await page.waitForTimeout(900);
-  await shot('home');
-  await startSession(page, ['علي', 'عمر', 'سارة']);
-  await chip(page, 'علي').click();
-  await chip(page, 'عمر').click();
-  await button(page, 'ابدأ سنجل').click();
-  await page.waitForTimeout(400);
-  await shot('alert');
-  await acknowledge(page, 'قول للستاف يشغّل سنجل');
-  await at(page, 47);
-  await page.waitForTimeout(1200);
-  await shot('live');
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await shot('desktop-live');
-  await page.setViewportSize(size);
-  await chip(page, 'عمر').click();
-  await chip(page, 'سارة').click();
-  await page.waitForTimeout(500);
-  await shot('subs');
-  await button(page, 'الحساب').click();
-  await acknowledge(page, 'قول للستاف يوقف العداد');
-  await page.waitForTimeout(900);
-  await shot('check');
-  await button(page, 'تم الدفع').click();
-  await button(page, 'أيوه، اتدفع').click();
-  await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click();
-  await button(page, 'ابعت PDF').and(page.locator(':enabled')).waitFor();
-  await shot('receipt');
-});
+const PHONES = {
+  pixel: devices['Pixel 7'].viewport,
+  small: { width: 360, height: 640 },
+};
+
+for (const [phone, viewport] of Object.entries(PHONES)) {
+  test.describe(phone, () => {
+    test.use({ viewport });
+    test('capture screens', async ({ page }) => {
+      test.setTimeout(90_000);
+      let n = 0;
+      const shot = async (name: string) => {
+        await page.waitForTimeout(700);
+        await page.screenshot({ path: `${process.env.SHOTS}/${phone}-${String(++n).padStart(2, '0')}-${name}.png` });
+      };
+      const close = async () => { await page.keyboard.press('Escape'); };
+
+      await page.goto('/');
+      await shot('landing');
+      await at(page, 0);
+      await page.goto('/app/');
+      await shot('home-empty');
+      await nav(page, 'اللعيبة'); await shot('players-empty');
+      await nav(page, 'الرومات'); await shot('rooms-empty');
+      await nav(page, 'السجل'); await shot('history-empty');
+      await createRoom(page);
+      await shot('rooms');
+      await button(page, 'عدّل').click(); await shot('room-form'); await close();
+      await nav(page, 'الرئيسية'); await shot('home');
+      await startSession(page, ['علي', 'عمر', 'سارة', 'محمد', 'عبدالرحمن السيد']);
+      await shot('live-idle');
+      await button(page, '+ ضيف للروم').click(); await shot('add-player'); await close();
+      await chip(page, 'علي').click();
+      await chip(page, 'عمر').click();
+      await button(page, 'ابدأ سنجل').click(); await shot('alert');
+      await acknowledge(page, 'قول للستاف يشغّل سنجل');
+      await at(page, 47);
+      await button(page, /^بيبسي/).click(); await shot('order');
+      await dialog(page).getByRole('button', { name: 'علي' }).click();
+      await shot('live');
+      await page.mouse.wheel(0, 2000); await shot('live-bottom');
+      await chip(page, 'سارة').click(); await shot('live-subs');
+      await button(page, 'الحساب').click();
+      await acknowledge(page, 'قول للستاف يوقف العداد');
+      await shot('check');
+      await page.mouse.wheel(0, 3000); await shot('check-bottom');
+      await button(page, /عدّل الأوقات/).click(); await shot('periods'); await close();
+      await button(page, 'تم الدفع').click(); await shot('confirm');
+      await button(page, 'أيوه، اتدفع').click();
+      await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click(); await shot('receipt'); await close();
+      await nav(page, 'السجل'); await shot('history');
+      await nav(page, 'اللعيبة'); await shot('players');
+      await nav(page, 'النسخة'); await shot('backup');
+    });
+  });
+}

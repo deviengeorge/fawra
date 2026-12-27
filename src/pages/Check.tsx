@@ -40,7 +40,7 @@ export function Check() {
         return (
           <motion.div
             className={`card stat${line.total ? '' : ' zero'}`} key={line.id}
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
+            initial={{ y: 24 }} animate={{ y: 0 }} transition={{ delay: i * 0.07 }}
           >
             <div className="row"><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>

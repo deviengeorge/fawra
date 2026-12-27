@@ -35,7 +35,7 @@ export function Home() {
           {data.rooms.map((room, i) => (
             <motion.button
               key={room.id} className="card fixture"
-              initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }}
+              initial={{ x: 30 }} animate={{ x: 0 }} transition={{ delay: i * 0.06 }}
               whileTap={{ scale: 0.97 }} onClick={() => start(room)}
             >
               <strong>{room.name}</strong>

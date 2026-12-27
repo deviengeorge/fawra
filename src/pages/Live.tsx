@@ -127,7 +127,7 @@ function Board({ session }: { session: Session }) {
       <ul>
         <AnimatePresence>
           {session.orders.map((o) => (
-            <motion.li key={o.id} layout initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }}>
+            <motion.li key={o.id} layout initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
               <span>{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
               <button className="ghost" aria-label="امسح الطلب" onClick={() => patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }))}><Icon name="close" /></button>
             </motion.li>

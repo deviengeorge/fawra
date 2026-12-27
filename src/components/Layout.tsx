@@ -22,7 +22,7 @@ export function Layout() {
   return (
     <MotionConfig reducedMotion="user">
       {/* enter animation only: AnimatePresence exit got stuck on the old page */}
-      <motion.main key={location.pathname} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+      <motion.main key={location.pathname} initial={{ y: 18 }} animate={{ y: 0 }} transition={{ duration: 0.2 }}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/players" element={<Players />} />
