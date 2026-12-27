@@ -2,13 +2,13 @@
 @import '@fontsource-variable/alexandria';
 
 :root {
-  --field: #1c2a8c; --field-deep: #121c63; --field-line: #4453bd;
-  --strap: #ffffff; --ink: #0c1140; --ink-soft: #454d85;
-  --text: #ffffff; --soft: #c3cafa;
-  --clock: #ffd60a; --live: #d4281c; --warn: #ffd60a;
+  --field: #10261c; --field-deep: #0a1a13; --field-line: #3d6650;
+  --strap: #e6ece4; --ink: #0d1f16; --ink-soft: #3f5a4a;
+  --text: #ffffff; --soft: #a9c2b2;
+  --clock: #f2c71b; --live: #d4281c; --warn: #f2c71b;
   --display: 'Changa Variable', sans-serif;
   --cut: polygon(0 0, 100% 0, 100% 100%, 14px 100%);
-  --rule: #dfe1f2;
+  --rule: #cbd6cc;
   color-scheme: dark; background: var(--field); color: var(--text);
   font-family: 'Alexandria Variable', sans-serif; font-size: 16px; line-height: 1.6;
 }

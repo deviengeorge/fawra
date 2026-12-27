@@ -2,16 +2,16 @@
 name: حساب الروم
 description: Football TV broadcast graphics for splitting a PlayStation room bill.
 colors:
-  field: "#1c2a8c"
-  field-deep: "#121c63"
-  field-line: "#4453bd"
-  strap: "#ffffff"
-  ink: "#0c1140"
-  ink-soft: "#454d85"
-  soft: "#c3cafa"
-  clock: "#ffd60a"
+  field: "#10261c"
+  field-deep: "#0a1a13"
+  field-line: "#3d6650"
+  strap: "#e6ece4"
+  ink: "#0d1f16"
+  ink-soft: "#3f5a4a"
+  soft: "#a9c2b2"
+  clock: "#f2c71b"
   live: "#d4281c"
-  hairline: "#dfe1f2"
+  hairline: "#cbd6cc"
 typography:
   display:
     fontFamily: "Changa Variable, sans-serif"
@@ -104,12 +104,12 @@ components:
 ## Overview
 **Creative North Star: "The Match Broadcast"**
 
-The night is a televised match. Players are on the pitch or on the bench, a change is a substitution, and the bill is the full-time card. The interface is the graphics package laid over that match: a solid ultramarine field, white name straps, yellow clock blocks and a red live dot.
+The night is a televised match. Players are on the pitch or on the bench, a change is a substitution, and the bill is the full-time card. The interface is the graphics package laid over that match: a solid night pitch green field, white name straps, yellow clock blocks and a red live dot.
 
 Everything is flat, solid and square so it reads at a glance on a phone passed around a room. It rejects the dark neon gaming dashboard: no gradients, no glows, no rounded card grids. The layout is Arabic right-to-left and both surfaces (landing and app) share one theme file.
 
 **Key Characteristics:**
-- Solid ultramarine field, never a gradient.
+- Solid night pitch green field, never a gradient.
 - White straps with one slanted bottom corner.
 - Yellow marks time, money and the current choice.
 - Changa for names and numbers, Alexandria for reading.
@@ -119,7 +119,7 @@ Everything is flat, solid and square so it reads at a glance on a phone passed a
 A saturated broadcast palette: one blue field, white straps, one yellow and one red with fixed jobs.
 
 ### Primary
-- **Broadcast Ultramarine** (`field`): page and sheet background, action bar, receipt header.
+- **Broadcast night pitch green** (`field`): page and sheet background, action bar, receipt header.
 
 ### Secondary
 - **Clock Yellow** (`clock`): clock blocks, money, primary action, active nav, selected toggle, focus ring, warnings.
@@ -128,7 +128,7 @@ A saturated broadcast palette: one blue field, white straps, one yellow and one 
 - **Live Red** (`live`): live dot and running-mode badge, stop and delete buttons.
 
 ### Neutral
-- **Deep Ultramarine** (`field-deep`): pitch, list rows, totals, nav bar, table head.
+- **Deep night pitch green** (`field-deep`): pitch, list rows, totals, nav bar, table head.
 - **Pitch Line** (`field-line`): ghost outlines and separators on the field.
 - **Strap White** (`strap`): straps, buttons, inputs, scorebug, table, receipt.
 - **Strap Ink** (`ink`) and **Soft Ink** (`ink-soft`): text and secondary text on white.
@@ -161,7 +161,7 @@ A saturated broadcast palette: one blue field, white straps, one yellow and one 
 A single centered column: 32rem in the app, 40rem on the landing page. App padding is 1.25rem 1rem with 13rem at the bottom to clear the fixed layers: the action bar at the thumb sits above a five-item bottom nav, and both respect the safe area. Stacks are tight (0.5rem; 2px between straps and rows), and landing sections are 4.5rem apart. Sizing is fluid through `clamp` and max-width; there are no width breakpoints.
 
 ## Elevation & Depth
-Flat. Depth is tonal: Ultramarine field, Deep Ultramarine wells, white straps on top. The bottom sheet is set off by a 6px Clock Yellow top edge and a dimmed backdrop (rgb(6 9 38 / .75)).
+Flat. Depth is tonal: night pitch green field, Deep night pitch green wells, white straps on top. The bottom sheet is set off by a 6px Clock Yellow top edge and a dimmed backdrop (rgb(2 9 6 / .8)).
 
 ### Named Rules
 
@@ -184,10 +184,10 @@ The list shape: white, cut corner, 800 Changa name with a Soft Ink line beneath.
 A white bar with room name and mode, butted against a yellow clock block. While running, the mode turns red with a blinking round dot.
 
 ### Pitch and Bench (signature)
-The pitch is a Deep Ultramarine well. A selected player is a white cut strap (Lavender if selected but not yet applied); an unselected one is an outlined chip. A playing player's cost gets a yellow block. Players slide between the two in 0.3s; a fifth selection shakes the chip.
+The pitch is a Deep night pitch green well. A selected player is a white cut strap (Lavender if selected but not yet applied); an unselected one is an outlined chip. A playing player's cost gets a yellow block. Players slide between the two in 0.3s; a fifth selection shakes the chip.
 
 ### Navigation
-Fixed bottom bar in Deep Ultramarine, line icons over 0.7rem labels; the active item is a solid yellow block with ink.
+Fixed bottom bar in Deep night pitch green, line icons over 0.7rem labels; the active item is a solid yellow block with ink.
 
 ### Bottom Sheet
 Dialogs rise from the bottom in 0.28s on the field colour with the yellow top edge.

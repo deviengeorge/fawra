@@ -92,7 +92,7 @@ nav a svg { width: 1.5rem; height: 1.5rem; }
 nav a.active { background: var(--clock); color: var(--ink); font-weight: 700; }
 
 /* bottom sheet */
-.backdrop { position: fixed; inset: 0; background: rgb(6 9 38 / .75); z-index: 10; }
+.backdrop { position: fixed; inset: 0; background: rgb(2 9 6 / .8); z-index: 10; }
 .sheet { position: fixed; inset-inline: 0; bottom: 0; margin-inline: auto; width: min(100%, 32rem); max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; z-index: 11; display: flex; flex-direction: column; gap: .7rem; background: var(--field); color: var(--text); border-block-start: 6px solid var(--clock); padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); animation: sheet .28s cubic-bezier(.16, 1, .3, 1); }
 .sheet > * { flex-shrink: 0; }
 .sheet h2 { margin: 0; font-size: 1.6rem; }
@@ -117,10 +117,10 @@ nav a.active { background: var(--clock); color: var(--ink); font-weight: 700; }
 
 .sub, .subline { display: inline-flex; align-items: center; gap: .25rem; font: 700 .9rem var(--display); }
 .sub svg, .subline svg { width: 1.1rem; height: 1.1rem; }
-.sub.in { color: #11703a; } .sub.out { color: var(--live); }
+.sub.in { color: #0b5a2d; } .sub.out { color: var(--live); }
 .chip:not(.selected) .sub.out { background: var(--live); color: #fff; padding-inline: .4rem; }
 .subline { align-self: stretch; font-size: 1.15rem; background: var(--strap); color: var(--ink); clip-path: var(--cut); padding: .5rem 1.25rem; animation: wipe .35s cubic-bezier(.16, 1, .3, 1) both; }
-.subline.in svg { color: #11703a; } .subline.out svg { color: var(--live); }
+.subline.in svg { color: #0b5a2d; } .subline.out svg { color: var(--live); }
 @keyframes wipe { from { transform: translateX(100%); } }
 button svg { width: 1.25rem; height: 1.25rem; vertical-align: middle; }
 
