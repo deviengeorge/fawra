@@ -1,0 +1,134 @@
+# PlayStation Room Calculator: Design
+
+Date: 2026-12-27
+
+## Purpose
+
+A group of friends plays in PlayStation rooms in Egypt. The app splits the check
+fairly: each person pays for the time they actually played plus what they ordered.
+
+## Stack
+
+- React, TypeScript, Vite, React Router, Motion (animations)
+- vite-plugin-pwa: installable, works offline
+- Hosted on Vercel as a static site. No server, no login, no database
+- One phone operates the app
+- UI in Egyptian Arabic, right-to-left, Western digits (0-9), self-hosted Arabic font
+
+## Data
+
+All stored in `localStorage`, with a schema version number.
+
+- **Player:** id, name
+- **Room:** id, name, single price per hour, multi price per hour, items
+- **Item:** id, name, price (whole EGP)
+- **Session:** room snapshot (name, prices, items), session players, periods,
+  orders, status (open or paid), date
+- **Session player:** id, name. Added to the room from the Players list at any
+  time, so late friends can join. Adding does not start a timer
+- **Period:** start timestamp, end timestamp (`null` while running), player ids
+  (1 to 4)
+- **Order:** player id, item name, price
+
+Players, rooms, prices and items can be added, edited and deleted at any time.
+A session copies what it needs when it starts, so later changes never alter a
+running or finished session.
+
+## Screens
+
+1. **Home:** start a session, open the running one, history
+2. **Players**
+3. **Rooms:** prices and item menu per room
+4. **Live session:** choose players, start, stop, timers, orders
+5. **Check:** edit periods, totals per player, mark as paid
+6. **History:** past sessions and their receipts
+7. **Backup:** export and import
+
+Only one session can be open at a time. An open session can be stopped and
+started again any number of times, or discarded after a confirmation. Going to
+the check or marking paid stops the timer first.
+
+## Live session rules
+
+- Start by picking a room
+- Two separate actions: **add to room** (present, 0:00, pays no play time) and
+  **tap to play** (timer counts). Only session players can be tapped or order.
+  Any number can be in the room
+- 1-2 selected players = Single, 3-4 = Multi. A fifth cannot be selected. The
+  limit is per period, not per session
+- Tapping players only edits a draft selection. A Start / Apply button commits it
+  with one timestamp: it closes the running period and opens a new one
+- Stop closes the period. Sitting in the room without playing costs nothing
+- Applying an empty selection stops the timer
+- Committing shows at most one blocking alert telling the group to inform the
+  staff, when the timer starts, stops, or switches between Single and Multi
+- Each player shows their own live timer
+- Orders: tap an item, then the one player who took it. Orders can be removed.
+  Items are never shared. Anyone in the room can order
+- Timers are computed from timestamps, so locking the phone or closing the app
+  loses nothing
+
+## Editing periods
+
+Before marking the session paid, each period's start, end and players can be
+changed, and periods can be added or deleted. The editor works on full date and
+time (a session can cross midnight) and marks next-day times. The app rejects a
+period that does not end after it starts, lies in the future, or overlaps
+another. One period starting exactly when the previous ends is valid.
+
+## Money
+
+Times are computed from milliseconds with no intermediate rounding; the final
+round-up uses integer math. A mode with no time is skipped. For each mode
+(Single, Multi) separately:
+
+1. Room cost = total room time in that mode × that price per hour
+2. A player's share = their minutes in that mode ÷ all player minutes in that
+   mode × room cost
+
+Then per player: play cost = sum of both shares, **rounded up once** to a whole
+pound. Total = play cost + their orders.
+
+Everyone in the room is listed with a total, 0 EGP if they neither played nor
+ordered. Those with play time or orders get a receipt.
+
+The room's check = (exact Single cost + Multi cost, rounded up) + all orders. The
+check screen shows it next to the sum of player totals, which can exceed it by a
+few pounds.
+
+Example, Single at 100 EGP per hour: Ali and Omar play 15 minutes, then Ali plays
+45 minutes with nobody else. Room time is 60 minutes, cost 100. Ali has 60 of 75
+player minutes and pays 80. Omar pays 20.
+
+## Ending and receipts
+
+Marking a session paid locks it and saves it to history.
+
+Each player gets a receipt: date, room, Single minutes, Multi minutes, play cost,
+items with prices, total. Exported as PNG (`html-to-image`) or PDF (`jsPDF`
+holding that image), made on the phone. The browser renders the Arabic text.
+
+Share opens the phone's share sheet, where the user picks WhatsApp and the
+contact. Where file sharing is unsupported, the file downloads instead.
+
+## Backup
+
+- Export: one JSON file with all data, shareable to Drive or WhatsApp
+- Import: validates the file and version, asks for confirmation, then replaces all
+  data. An invalid file changes nothing
+
+## Code layout
+
+- `src/pages/`: one component per screen
+- `src/components/`: shared UI
+- `src/lib/`: money, periods, storage. Pure functions, no React
+
+## Testing
+
+Vitest on `src/lib/`: mode splitting, rounding (no floating point error that adds
+a pound), period validation, backup import. UI is checked by hand on the phone.
+
+## Out of scope
+
+Online sync, live view on other phones, accounts, shared items, more than 4
+players on screen, more than one running session.
