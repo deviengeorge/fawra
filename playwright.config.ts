@@ -5,13 +5,14 @@ export default defineConfig({
   fullyParallel: true,
   use: {
     ...devices['Pixel 7'],
-    baseURL: 'http://localhost:4173',
+    baseURL: process.env.BASE_URL ?? 'http://localhost:4173',
     locale: 'ar-EG',
     timezoneId: 'Africa/Cairo',
     contextOptions: { reducedMotion: 'reduce' },
     trace: 'retain-on-failure',
   },
-  webServer: {
+  // BASE_URL=https://... runs the suite against a deployment
+  webServer: process.env.BASE_URL ? undefined : {
     command: 'npm run build && npx vite preview --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
