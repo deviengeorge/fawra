@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog } from '../components/Dialog';
+import { Icon } from '../components/Icon';
 import type { Item, Room } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
@@ -64,7 +65,7 @@ export function Rooms() {
               <div className="row" key={i.id}>
                 <input required pattern=".*\S.*" placeholder="الصنف" aria-label="الصنف" value={i.name} onChange={(e) => setItem(i.id, { name: e.target.value })} />
                 <input {...price} className="price" placeholder="السعر" aria-label="السعر" value={i.price} onChange={(e) => setItem(i.id, { price: e.target.value })} />
-                <button type="button" className="ghost" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}>✕</button>
+                <button type="button" className="ghost" aria-label="امسح الصنف" onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}><Icon name="close" /></button>
               </div>
             ))}
             <button type="button" className="ghost" onClick={() => setDraft({ ...draft, items: [...draft.items, { id: uid(), name: '', price: '' }] })}>+ صنف</button>

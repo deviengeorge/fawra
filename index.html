@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0d17" />
+    <meta name="theme-color" content="#1c2a8c" />
     <title>حساب الروم | احسب حساب روم البلايستيشن على كل واحد بالدقيقة</title>
     <meta name="description" content="تطبيق مجاني يقسم حساب روم البلايستيشن على صحابك حسب وقت لعب كل واحد، سنجل ومالتي وطلبات، ويطلع إيصال تبعته على واتساب. يشتغل من غير نت ومن غير تسجيل." />
     <link rel="canonical" href="https://hesab-elroom.vercel.app/" />
@@ -25,28 +25,31 @@
   </head>
   <body>
     <main>
-      <header>
-        <p class="kicker">لروم البلايستيشن مع الصحاب</p>
-        <h1>كل واحد يدفع<br /><span>على قد ما لعب</span></h1>
-        <p class="lead">لعبت ماتش واحد وصاحبك لعب ساعة؟ مش هتدفعوا زي بعض. التطبيق بيعد وقت كل واحد ويقسم الحساب بالعدل.</p>
+      <header class="hero">
+        <h1>كل واحد يدفع <span>على قد ما لعب</span></h1>
+        <p class="lead">لعبت ماتش وصاحبك قعد ساعة؟ كل لاعب ليه عداده، والحساب يتقسم بالدقيقة.</p>
         <a class="cta" href="/app/">افتح التطبيق ببلاش</a>
-        <p class="note">من غير تسجيل · يشتغل من غير نت</p>
+        <p class="note">من غير تسجيل، وبيشتغل من غير نت</p>
       </header>
 
+      <figure class="broadcast" style="margin-inline: 0">
+        <figcaption>مثال: روم السنجل فيها بـ 60 ج في الساعة</figcaption>
+        <div class="bug"><div>شغال سنجل</div><div class="time"><bdi>30:00</bdi></div></div>
+        <ul class="lineup">
+          <li><b>علي</b><bdi>30:00</bdi><em>20 ج</em></li>
+          <li><b>عمر</b><bdi>15:00</bdi><em>10 ج</em></li>
+        </ul>
+      </figure>
+
       <section aria-labelledby="example">
-        <h2 id="example">نص ساعة سنجل بـ 60 ج في الساعة</h2>
-        <table>
-          <thead><tr><th>مين</th><th>لعب</th><th>بالتقسيم العادي</th><th>بحساب الروم</th></tr></thead>
-          <tbody>
-            <tr><th>علي</th><td>30 دقيقة</td><td>15 ج</td><td><b>20 ج</b></td></tr>
-            <tr><th>عمر</th><td>15 دقيقة</td><td>15 ج</td><td><b>10 ج</b></td></tr>
-          </tbody>
-        </table>
+        <h2 id="example">ليه مش بالتساوي؟</h2>
+        <div class="split flat"><h3>بالتساوي: الاتنين زي بعض</h3><ul class="lineup"><li><b>علي</b><bdi>30:00</bdi><em>15 ج</em></li><li><b>عمر</b><bdi>15:00</bdi><em>15 ج</em></li></ul></div>
+        <div class="split"><h3>بحساب الروم: كل واحد ووقته</h3><ul class="lineup"><li><b>علي</b><bdi>30:00</bdi><em>20 ج</em></li><li><b>عمر</b><bdi>15:00</bdi><em>10 ج</em></li></ul></div>
       </section>
 
       <section aria-labelledby="how">
         <h2 id="how">إزاي تقسم حساب روم البلايستيشن؟</h2>
-        <ol><li><h3>ضيف الروم</h3><p>اكتب سعر السنجل والمالتي في الساعة، وأسعار المشاريب مرة واحدة.</p></li><li><h3>دوس على اللي هيلعب</h3><p>كل واحد ليه عداده. لما العدد يتغير التطبيق يقولك تحول العداد.</p></li><li><h3>ابعت الإيصال</h3><p>كل واحد يعرف لعب قد إيه وعليه كام، صورة أو PDF على واتساب.</p></li></ol>
+        <ul class="timeline"><li><h3>قبل الماتش: ضيف الروم</h3><p>اكتب سعر السنجل والمالتي في الساعة، وأسعار المشاريب مرة واحدة.</p></li><li><h3>وإنتو بتلعبوا: دوس على اللي هيلعب</h3><p>كل واحد ليه عداده. لما العدد يتغير التطبيق يقولك تحول العداد.</p></li><li><h3>صفارة النهاية: ابعت الإيصال</h3><p>كل واحد يعرف لعب قد إيه وعليه كام، صورة أو PDF على واتساب.</p></li></ul>
       </section>
 
       <section aria-labelledby="faq">
@@ -55,7 +58,7 @@
       </section>
 
       <section class="end">
-        <h2>القعدة الجاية من غير خناقة على الحساب</h2>
+        <h2>الماتش الجاي من غير خناقة على الحساب</h2>
         <a class="cta" href="/app/">افتح التطبيق</a>
         <p class="note">أندرويد: من قايمة المتصفح "إضافة إلى الشاشة الرئيسية". آيفون: زرار المشاركة ثم "إضافة إلى الشاشة الرئيسية".</p>
       </section>

@@ -26,14 +26,20 @@ export function Check() {
 
   return (
     <>
-      <h1>الحساب</h1>
-      <p className="muted">{session.room.name} · {date(session.createdAt)}</p>
+      <div className="fulltime">
+      <header className="bug">
+        <div>
+          <h1>صفارة النهاية</h1>
+          <span className="badge">{session.room.name} · {date(session.createdAt)}</span>
+        </div>
+        <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
+      </header>
 
       {bill.lines.map((line, i) => {
         const hasReceipt = line.singleMs + line.multiMs > 0 || line.items.length > 0;
         return (
           <motion.div
-            className="card" key={line.id}
+            className={`card stat${line.total ? '' : ' zero'}`} key={line.id}
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}
           >
             <div className="row"><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
@@ -47,6 +53,7 @@ export function Check() {
       <div className="totals">
         <span>تشيك المحل</span><b>{bill.roomCheck} ج</b>
         <span>المتجمع</span><b>{bill.collected} ج</b>
+      </div>
       </div>
 
       {!paid && (

@@ -96,7 +96,7 @@ test('price changes do not alter the running session', async ({ page }) => {
   await dialog(page).getByLabel('سعر السنجل في الساعة').fill('100');
   await button(page, 'احفظ').click();
   await nav(page, 'الرئيسية');
-  await page.getByRole('link', { name: /كمّل القعدة/ }).click();
+  await page.getByRole('link', { name: /كمّل الماتش/ }).click();
   await chip(page, 'علي').click();
   await button(page, 'ابدأ سنجل').click();
   await acknowledge(page, 'قول للستاف يشغّل سنجل');

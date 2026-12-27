@@ -1,5 +1,6 @@
 import { MotionConfig, motion } from 'motion/react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
+import { Icon } from './Icon';
 import { Backup } from '../pages/Backup';
 import { Check } from '../pages/Check';
 import { History } from '../pages/History';
@@ -9,11 +10,11 @@ import { Players } from '../pages/Players';
 import { Rooms } from '../pages/Rooms';
 
 const NAV = [
-  ['/', '▲', 'الرئيسية'],
-  ['/players', '●', 'اللعيبة'],
-  ['/rooms', '■', 'الرومات'],
-  ['/history', '✕', 'السجل'],
-  ['/backup', '◆', 'النسخة'],
+  ['/', 'home', 'الرئيسية'],
+  ['/players', 'players', 'اللعيبة'],
+  ['/rooms', 'rooms', 'الرومات'],
+  ['/history', 'history', 'السجل'],
+  ['/backup', 'backup', 'النسخة'],
 ] as const;
 
 export function Layout() {
@@ -36,7 +37,7 @@ export function Layout() {
       <nav>
         {NAV.map(([to, icon, label]) => (
           <NavLink key={to} to={to} end>
-            <span aria-hidden>{icon}</span>
+            <Icon name={icon} />
             {label}
           </NavLink>
         ))}

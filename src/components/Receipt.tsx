@@ -24,8 +24,11 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
     <Dialog title="الإيصال" onClose={onClose}>
       <div className="receipt-scroll">
         <div className="receipt" ref={ref}>
-          <h3>{session.room.name}</h3>
-          <p className="muted">{date(session.createdAt)}</p>
+          <header>
+            <p>حساب الروم · صفارة النهاية</p>
+            <h3>{session.room.name}</h3>
+            <p>{date(session.createdAt)}</p>
+          </header>
           <p className="who">{line.name}</p>
           <dl>
             <dt>وقت السنجل</dt><dd><bdi>{clock(line.singleMs)}</bdi></dd>

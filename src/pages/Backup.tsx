@@ -29,7 +29,7 @@ export function Backup() {
       <p className="muted">كل البيانات على الموبايل ده بس. احفظ نسخة كل فترة.</p>
       {/* .txt: phone share sheets refuse .json */}
       <button onClick={() => shareFile(new File([JSON.stringify(data)], 'ps-room-backup.txt', { type: 'text/plain' }))}>احفظ نسخة</button>
-      <label className="card">استرجع نسخة<input type="file" accept=".txt,.json" onChange={pick} /></label>
+      <label className="card file">استرجع نسخة<input type="file" accept=".txt,.json" onChange={pick} /></label>
       {message && <p role="status">{message}</p>}
       {incoming && (
         <Confirm

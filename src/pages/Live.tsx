@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import { useNow } from '../components/Clock';
+import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog } from '../components/Dialog';
+import { Icon } from '../components/Icon';
 import { PlayerChip } from '../components/PlayerChip';
 import { MODE } from '../lib/format';
-import { computeBill, modeOf } from '../lib/money';
+import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, running, switchAlert } from '../lib/session';
 import type { Item, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -25,7 +26,7 @@ function Board({ session }: { session: Session }) {
   const current = running(session.periods)?.playerIds ?? [];
   const [draft, setDraft] = useState<string[]>(current);
   const [shake, setShake] = useState({ id: '', n: 0 });
-  const [alert, setAlert] = useState<{ text: string; then?: () => void } | null>(null);
+  const [alert, setAlert] = useState<{ text: string; subs: { in: string[]; out: string[] }; then?: () => void } | null>(null);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [ordering, setOrdering] = useState<Item | null>(null);
@@ -46,7 +47,9 @@ function Board({ session }: { session: Session }) {
     const at = Math.floor(Date.now() / 1000) * 1000;
     patch((s) => ({ ...s, periods: apply(s.periods, ids, at) }));
     const kind = switchAlert(current.length, ids.length);
-    if (kind) setAlert({ text: ALERTS[kind], then });
+    const names = (list: string[], not: string[]) =>
+      session.players.filter((p) => list.includes(p.id) && !not.includes(p.id)).map((p) => p.name);
+    if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(ids, current), out: names(current, ids) }, then });
     else then?.();
   };
 
@@ -69,31 +72,47 @@ function Board({ session }: { session: Session }) {
     !session.orders.some((o) => o.playerId === id);
 
   const outside = data.players.filter((p) => !session.players.some((x) => x.id === p.id));
+  const pitch = bill.lines.filter((l) => draft.includes(l.id));
+  const bench = bill.lines.filter((l) => !draft.includes(l.id));
+
+  // shared layoutId makes a player slide between bench and pitch
+  const player = (line: BillLine) => (
+    <motion.div className="player" key={line.id} layoutId={line.id} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+      <div>
+        <PlayerChip
+          line={line} selected={draft.includes(line.id)} playing={current.includes(line.id)}
+          shake={shake.id === line.id ? shake.n : 0} onTap={() => tap(line.id)}
+          change={!current.length || draft.includes(line.id) === current.includes(line.id) ? undefined : draft.includes(line.id) ? 'in' : 'out'}
+        />
+      </div>
+      {idle(line.id) && (
+        <button className="ghost small" onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}>شيل</button>
+      )}
+    </motion.div>
+  );
 
   return (
     <>
-      <header className="row">
-        <h1>{session.room.name}</h1>
-        <span className={`badge ${current.length ? modeOf(current.length) : ''}`}>
-          {current.length ? `شغال ${MODE[modeOf(current.length)]}` : 'واقف'}
-        </span>
+      <header className="bug">
+        <div>
+          <h1>{session.room.name}</h1>
+          <span className={`badge ${current.length ? modeOf(current.length) : ''}`}>
+            {current.length ? `شغال ${MODE[modeOf(current.length)]}` : 'واقف'}
+          </span>
+        </div>
+        <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
       </header>
 
-      <div className="chips">
-        {bill.lines.map((line) => (
-          <div key={line.id}>
-            <PlayerChip
-              line={line} selected={draft.includes(line.id)} playing={current.includes(line.id)}
-              shake={shake.id === line.id ? shake.n : 0} onTap={() => tap(line.id)}
-            />
-            {idle(line.id) && (
-              <button className="ghost small" onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}>شيل</button>
-            )}
-          </div>
-        ))}
+      <h2>في الملعب</h2>
+      <div className="squad pitch">
+        {pitch.map(player)}
+        {pitch.length === 0 && <div className="slot">دوس على لاعب من الدكة ينزل</div>}
+      </div>
+      <h2>على الدكة</h2>
+      <div className="squad">
+        {bench.map(player)}
         <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
       </div>
-      {session.players.length > 0 && <p className="muted">دوس على اللي هيلعب (لحد 4)</p>}
 
       {session.room.items.length > 0 && session.players.length > 0 && (
         <>
@@ -110,7 +129,7 @@ function Board({ session }: { session: Session }) {
           {session.orders.map((o) => (
             <motion.li key={o.id} layout initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }}>
               <span>{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
-              <button className="ghost" aria-label="امسح الطلب" onClick={() => patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }))}>✕</button>
+              <button className="ghost" aria-label="امسح الطلب" onClick={() => patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }))}><Icon name="close" /></button>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -157,6 +176,11 @@ function Board({ session }: { session: Session }) {
       )}
       {alert && (
         <Dialog title={alert.text}>
+          {(['in', 'out'] as const).map((way) => alert.subs[way].length > 0 && (
+            <p className={`subline ${way}`} key={way}>
+              <Icon name={way} />{way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
+            </p>
+          ))}
           <button onClick={() => { const then = alert.then; setAlert(null); then?.(); }}>تمام، قولتله</button>
         </Dialog>
       )}
