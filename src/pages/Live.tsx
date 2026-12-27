@@ -5,6 +5,8 @@ import { Navigate, useNavigate } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
+import { Empty } from '../components/Empty';
+import { OrderLog } from '../components/OrderLog';
 import { PlayerChip } from '../components/PlayerChip';
 import { useHold } from '../components/useHold';
 import { duration, MODE } from '../lib/format';
@@ -120,6 +122,9 @@ function Board({ session }: { session: Session }) {
 
   const menuLine = bill.lines.find((l) => l.id === menu);
 
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const drinks = session.orders.reduce((sum, o) => sum + o.price, 0);
+
   const toCheck = () => navigate(`/check/${session.id}`); // looking must not stop the clock
 
   const idle = (id: string) =>
@@ -165,44 +170,61 @@ function Board({ session }: { session: Session }) {
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
       </button>
 
-      <h2>في الملعب <small><bdi>{pitch.length} من 4</bdi></small></h2>
-      <div className="pitch">
-        {pitch.map(player)}
-        {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
-      </div>
-      <h2>على الدكة</h2>
-      <div className="bench">
-        {bench.map(player)}
-        <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
-      </div>
-
-      {session.players.length > 0 && (
+      {session.players.length === 0 ? (
+        <Empty icon="players" title="الروم فاضية">
+          <p className="muted">ضيف اللي معاك، وبعدين نزّلهم الملعب.</p>
+          <button className="go w-full" onClick={() => setAdding(true)}>+ ضيف للروم</button>
+        </Empty>
+      ) : (
         <>
-          <h2>الطلبات</h2>
+          <div className="jump">
+            <button onClick={() => jump('pitch')}>الملعب <bdi>{pitch.length}</bdi></button>
+            <button onClick={() => jump('bench')}>الدكة <bdi>{bench.length}</bdi></button>
+            <button onClick={() => jump('orders')}>الطلبات <bdi>{session.orders.length}</bdi></button>
+          </div>
+
+          <h2 id="pitch">في الملعب <small><bdi>{pitch.length} من 4</bdi></small></h2>
+          {pitch.length === 0 && !session.periods.length ? (
+            <Empty icon="history" title="العداد لسه ما اشتغلش">
+              <p className="muted">دوس على زبون من الدكة ينزل، وبعدين دوس ابدأ.</p>
+            </Empty>
+          ) : (
+            <div className="pitch">
+              {pitch.map(player)}
+              {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
+            </div>
+          )}
+          <h2 id="bench">على الدكة</h2>
+          <div className="bench">
+            {bench.map(player)}
+            <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
+          </div>
+
+          <h2 id="orders">الطلبات {drinks > 0 && <small><bdi>{drinks} ج</bdi></small>}</h2>
           <div className="grid2">
             {session.room.items.map((item) => (
               <button key={item.id} className="ghost justify-between" onClick={() => setOrdering(item)} {...hold(() => buyRound(item))}>{item.name} <span className="text-soft">{item.price} ج</span></button>
             ))}
             <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>+ حاجة تانية</button>
           </div>
+          <p className="muted">دوس مطوّل على زبون أو صنف للاختصارات</p>
+          {round && round.ids.some((id) => session.orders.some((o) => o.id === id)) && (
+            <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: s.orders.filter((o) => !round.ids.includes(o.id)) })); setRound(null); }}>
+              الغي الدور: {round.name} للي في الملعب
+            </button>
+          )}
+          {session.orders.length === 0 && (
+            <Empty icon="cup" title="لسه مفيش طلبات">
+              <p className="muted">{session.room.items.length ? 'دوس على صنف فوق واختار مين أخده.' : 'دوس على «حاجة تانية» واكتب الصنف.'}</p>
+            </Empty>
+          )}
+          <OrderLog
+            players={session.players} orders={session.orders} hold={hold}
+            onAdd={(o) => addOrder(o.playerId, o)}
+            onRemove={(o) => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}
+          />
         </>
       )}
-      {session.players.length > 0 && <p className="muted">دوس مطوّل على زبون أو صنف للاختصارات</p>}
-      {round && round.ids.some((id) => session.orders.some((o) => o.id === id)) && (
-        <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: s.orders.filter((o) => !round.ids.includes(o.id)) })); setRound(null); }}>
-          الغي الدور: {round.name} للي في الملعب
-        </button>
-      )}
-      <ul>
-        <AnimatePresence>
-          {session.orders.map((o) => (
-            <motion.li className="flex items-center gap-2 rounded-row bg-deep py-1 ps-4 pe-1" key={o.id} layout {...hold(() => addOrder(o.playerId, o))} initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}>
-              <span className="flex-1">{session.players.find((p) => p.id === o.playerId)?.name}: {o.name} · {o.price} ج</span>
-              <button className="icon" aria-label="امسح الطلب" onClick={() => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}><Icon name="close" /></button>
-            </motion.li>
-          ))}
-        </AnimatePresence>
-      </ul>
       {removed && (
         <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: [...s.orders, removed] })); setRemoved(null); }}>
           رجّع {removed.name} اللي اتمسح

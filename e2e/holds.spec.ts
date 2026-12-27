@@ -23,7 +23,7 @@ test('holding a player opens his menu without moving him', async ({ page }) => {
   await expect(dialog(page).getByRole('link', { name: 'ابعتله واتساب' })).toBeVisible();
   await button(page, 'إقفل').click();
   await expect(chip(page, 'علي')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('li')).toHaveText(['علي: بيبسي · 20 ج']);
+  await expect(page.locator('li')).toHaveText([/بيبسي.*20 ج/]);
 });
 
 test('holding a drink orders one for everyone on the pitch; holding an order repeats it', async ({ page }) => {
@@ -34,7 +34,7 @@ test('holding a drink orders one for everyone on the pitch; holding an order rep
   await expect(page.locator('li')).toHaveCount(0);
   await hold(page, button(page, /^بيبسي/));
   await hold(page, page.locator('li').first());
-  await expect(page.locator('li')).toHaveCount(3);
+  await expect(page.locator('li').first()).toContainText('×2');
 });
 
 test('a tap does not stop the clock, a hold does', async ({ page }) => {
@@ -75,4 +75,13 @@ test('the receipt does not move while it loads or switches detail', async ({ pag
   }
   expect(await send.boundingBox()).toEqual(before);
   expect(new Set(await page.evaluate(() => (window as unknown as { tops: number[] }).tops)).size).toBe(1);
+});
+
+test('the match screen never scrolls sideways on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await onPitch(page);
+  await button(page, /^بيبسي/).click();
+  await dialog(page).getByRole('button', { name: 'علي' }).click();
+  await button(page, 'تمام').click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 });

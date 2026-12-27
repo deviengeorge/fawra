@@ -45,6 +45,13 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await dialog(page).getByRole('button', { name: 'علي' }).click();
       await button(page, 'تمام').click();
       await shot('live');
+      for (const [item, who] of [[/^شاي/, ['عمر', 'سارة']], [/^بيبسي/, ['علي', 'عمر']]] as const) {
+        await button(page, item).click();
+        for (const name of who) await dialog(page).getByRole('button', { name }).click();
+        await button(page, 'تمام').click();
+      }
+      await page.locator('#orders').scrollIntoViewIfNeeded();
+      await page.mouse.wheel(0, 500); await shot('orders');
       await page.mouse.wheel(0, 2000); await shot('live-bottom');
       await chip(page, 'سارة').click(); await shot('live-subs');
       await button(page, 'الحساب').click();

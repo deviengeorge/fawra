@@ -2,6 +2,7 @@ import { useLocation } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
+import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
 import type { Item, Room } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -50,7 +51,11 @@ export function Rooms() {
   return (
     <>
       <h1>الرومات</h1>
-      {data.rooms.length === 0 && <p className="muted">ضيف الروم اللي بتروحوها بأسعارها، وبعدين ابدأ من الرئيسية.</p>}
+      {data.rooms.length === 0 && (
+        <Empty icon="rooms" title="لسه مفيش رومات">
+          <p className="muted">ضيف الروم اللي بتروحوها بأسعارها، وبعدين ابدأ من الرئيسية.</p>
+        </Empty>
+      )}
       <AnimatePresence>
       {data.rooms.map((r, i) => (
         <motion.div className="card" key={r.id} layout initial={{ y: 24 }} animate={{ y: 0 }} exit={{ opacity: 0, x: 80 }} transition={{ delay: i * 0.05 }}>

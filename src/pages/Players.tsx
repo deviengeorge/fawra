@@ -2,6 +2,7 @@ import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
+import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
 import type { Player } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -44,7 +45,11 @@ export function Players() {
         <button>ضيف</button>
       </form>
       {taken(name) && <p className="error">الاسم موجود</p>}
-      {data.players.length === 0 && <p className="muted">ضيف أسماء صحابك مرة واحدة، وهتلاقيهم في كل قعدة.</p>}
+      {data.players.length === 0 && (
+        <Empty icon="players" title="لسه مفيش زباين">
+          <p className="muted">ضيف أسماء صحابك مرة واحدة، وهتلاقيهم في كل قعدة.</p>
+        </Empty>
+      )}
       <ul>
         <AnimatePresence>
           {data.players.map((p) => (

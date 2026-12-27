@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { Empty } from '../components/Empty';
 import { date } from '../lib/format';
 import { computeBill } from '../lib/money';
 import { useStore } from '../store';
@@ -11,7 +12,11 @@ export function History() {
   return (
     <>
       <h1>السجل</h1>
-      {paid.length === 0 && <p className="muted">لسه مفيش قعدات مدفوعة</p>}
+      {paid.length === 0 && (
+        <Empty icon="history" title="لسه مفيش قعدات مدفوعة">
+          <Link className="button go w-full" to="/">ابدأ قعدة</Link>
+        </Empty>
+      )}
       {paid.map((s, i) => {
         const bill = computeBill(s, 0);
         const owing = !!s.paidIds?.length && bill.lines.some((l) => l.total > 0 && !s.paidIds!.includes(l.id));

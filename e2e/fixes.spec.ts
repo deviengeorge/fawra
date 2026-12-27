@@ -66,7 +66,8 @@ test('order something that is not on the menu', async ({ page }) => {
   await button(page, 'اختار مين أخده').click();
   await dialog(page).getByRole('button', { name: 'علي' }).click();
   await button(page, 'تمام').click();
-  await expect(page.getByRole('listitem')).toContainText('علي: قهوة · 25 ج');
+  await expect(page.getByRole('listitem')).toContainText('قهوة');
+  await expect(page.getByRole('region', { name: 'طلبات علي' })).toContainText('25 ج');
 });
 
 test('several of the same drink in one go', async ({ page }) => {
@@ -75,7 +76,8 @@ test('several of the same drink in one go', async ({ page }) => {
   for (const name of [/علي/, /علي/, /عمر/]) await dialog(page).getByRole('button', { name }).click();
   await expect(dialog(page).getByRole('button', { name: /علي/ })).toContainText('×2');
   await button(page, 'تمام').click();
-  await expect(page.getByRole('listitem')).toHaveCount(3);
+  await expect(page.getByRole('listitem')).toHaveCount(2); // one line per person per item
+  await expect(page.getByRole('region', { name: 'طلبات علي' })).toContainText('×2');
 });
 
 test('an accidental stop can be undone', async ({ page }) => {
@@ -132,7 +134,7 @@ test('a deleted order can be brought back', async ({ page }) => {
   await button(page, 'امسح الطلب').click();
   await expect(page.getByRole('listitem')).toHaveCount(0);
   await button(page, 'رجّع بيبسي اللي اتمسح').click();
-  await expect(page.getByRole('listitem')).toContainText('علي: بيبسي');
+  await expect(page.getByRole('listitem')).toContainText('بيبسي');
 });
 
 test('renaming a player fixes the open session too', async ({ page }) => {

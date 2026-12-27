@@ -41,6 +41,8 @@
 }
 
 @layer base {
+  /* keep scrolled-to and focused things clear of the jump bar and the bottom bars */
+  html { scroll-padding-block: 4.5rem 11rem; }
   main { @apply mx-auto flex max-w-lg flex-col gap-3 px-4 pt-5 pb-52; }
   h1 { @apply text-headline; }
   h2 { @apply mt-4 flex items-baseline justify-between text-title; }
@@ -140,6 +142,12 @@
   .sub.out, .subline.out svg { @apply text-live; }
   .chip:not(.selected) .sub.out { @apply bg-live px-1.5 text-fg; }
   .subline { @apply animate-wipe self-stretch bg-strap px-5 py-2 text-lg text-ink; clip-path: var(--cut); }
+
+  /* jump between the parts of a long match screen */
+  .jump { @apply sticky top-0 z-2 -mx-4 flex gap-2 bg-field px-4 py-2; }
+  .jump button { @apply min-h-11 min-w-0 flex-1 gap-1.5 bg-deep px-1 text-base whitespace-nowrap text-fg; }
+  .jump bdi { @apply rounded-full bg-fg/10 px-2 text-label; }
+  h2[id] { @apply scroll-mt-0; }
 
   /* check: scoreboard, then one card per player */
   .totals { @apply grid grid-cols-2 gap-px overflow-hidden rounded-card bg-line text-center; }
