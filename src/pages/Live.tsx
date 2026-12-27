@@ -209,13 +209,16 @@ function Board({ session }: { session: Session }) {
       {ordering && (
         <Dialog title={`مين أخد ${ordering.name}؟`} onClose={() => setOrdering(null)}>
           <div className="items">
-            {session.players.map((p) => (
-              <button key={p.id} className="ghost" onClick={() => {
-                patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }));
-                setOrdering(null);
-              }}><Avatar id={p.id} />{p.name}</button>
-            ))}
+            {session.players.map((p) => {
+              const count = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name).length;
+              return (
+                <button key={p.id} className={count ? 'toggle on' : 'ghost'} onClick={() =>
+                  patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
+                }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
+              );
+            })}
           </div>
+          <button onClick={() => setOrdering(null)}>تمام</button>
         </Dialog>
       )}
       {alert && (

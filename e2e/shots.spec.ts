@@ -43,6 +43,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await at(page, 47);
       await button(page, /^بيبسي/).click(); await shot('order');
       await dialog(page).getByRole('button', { name: 'علي' }).click();
+      await button(page, 'تمام').click();
       await shot('live');
       await page.mouse.wheel(0, 2000); await shot('live-bottom');
       await chip(page, 'سارة').click(); await shot('live-subs');

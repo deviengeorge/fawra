@@ -31,8 +31,10 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
 
   await button(page, /^بيبسي/).click();
   await dialog(page).getByRole('button', { name: 'عمر' }).click();
+  await button(page, 'تمام').click();
   await button(page, /^شاي/).click();
   await dialog(page).getByRole('button', { name: 'هاني' }).click();
+  await button(page, 'تمام').click();
 
   await at(page, 90);
   await expect(chip(page, 'علي')).toContainText('1:30:00');

@@ -65,5 +65,15 @@ test('order something that is not on the menu', async ({ page }) => {
   await dialog(page).getByLabel('السعر').fill('25');
   await button(page, 'اختار مين أخده').click();
   await dialog(page).getByRole('button', { name: 'علي' }).click();
+  await button(page, 'تمام').click();
   await expect(page.getByRole('listitem')).toContainText('علي: قهوة · 25 ج');
+});
+
+test('several of the same drink in one go', async ({ page }) => {
+  await startSession(page, ['علي', 'عمر']);
+  await button(page, /^بيبسي/).click();
+  for (const name of [/علي/, /علي/, /عمر/]) await dialog(page).getByRole('button', { name }).click();
+  await expect(dialog(page).getByRole('button', { name: /علي/ })).toContainText('×2');
+  await button(page, 'تمام').click();
+  await expect(page.getByRole('listitem')).toHaveCount(3);
 });
