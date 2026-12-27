@@ -27,7 +27,7 @@ function Board({ session }: { session: Session }) {
   const current = running(session.periods)?.playerIds ?? [];
   const [draft, setDraft] = useState<string[]>(current);
   const [shake, setShake] = useState({ id: '', n: 0 });
-  const [alert, setAlert] = useState<{ text: string; subs: { in: string[]; out: string[] }; then?: () => void } | null>(null);
+  const [alert, setAlert] = useState<{ text: string; subs: { in: string[]; out: string[] } } | null>(null);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState('');
   const [ordering, setOrdering] = useState<Item | null>(null);
@@ -45,15 +45,14 @@ function Board({ session }: { session: Session }) {
     else setShake({ id, n: shake.n + 1 });
   };
 
-  const commit = (ids: string[], then?: () => void) => {
+  const commit = (ids: string[]) => {
     // whole seconds, so hand-edited times line up with recorded ones
     const at = Math.floor(Date.now() / 1000) * 1000;
     patch((s) => ({ ...s, periods: apply(s.periods, ids, at) }));
     const kind = switchAlert(current.length, ids.length);
     const names = (list: string[], not: string[]) =>
       session.players.filter((p) => list.includes(p.id) && !not.includes(p.id)).map((p) => p.name);
-    if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(ids, current), out: names(current, ids) }, then });
-    else then?.();
+    if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(ids, current), out: names(current, ids) } });
   };
 
   const join = (player: Player) => patch((s) => ({ ...s, players: [...s.players, { ...player }] }));
@@ -69,7 +68,7 @@ function Board({ session }: { session: Session }) {
     setName('');
   };
 
-  const toCheck = () => commit([], () => navigate(`/check/${session.id}`));
+  const toCheck = () => navigate(`/check/${session.id}`); // looking must not stop the clock
 
   const idle = (id: string) =>
     !draft.includes(id) &&
@@ -187,7 +186,7 @@ function Board({ session }: { session: Session }) {
               <Icon name={way} />{way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
             </p>
           ))}
-          <button onClick={() => { const then = alert.then; setAlert(null); then?.(); }}>تمام، قولتله</button>
+          <button onClick={() => setAlert(null)}>تمام، قولتله</button>
         </Dialog>
       )}
       {discarding && (

@@ -47,6 +47,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await page.mouse.wheel(0, 2000); await shot('live-bottom');
       await chip(page, 'سارة').click(); await shot('live-subs');
       await button(page, 'الحساب').click();
+  await button(page, 'وقّف العداد وحاسب').click();
       await acknowledge(page, 'قول للستاف يوقف العداد');
       await shot('check');
       await page.mouse.wheel(0, 3000); await shot('check-bottom');

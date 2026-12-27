@@ -75,6 +75,7 @@ test('a running timer survives reload; forgotten stop can be fixed', async ({ pa
   await expect(chip(page, 'علي')).toContainText('2:00:00');
 
   await button(page, 'الحساب').click();
+  await button(page, 'وقّف العداد وحاسب').click();
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await expect(page).toHaveURL(/\/check\//);
   await expect(card(page, 'علي').locator('.money')).toHaveText('120 ج');

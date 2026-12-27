@@ -14,6 +14,7 @@ const oneHour = async (page: import('@playwright/test').Page) => {
   await acknowledge(page, 'قول للستاف يشغّل سنجل');
   await at(page, 60);
   await button(page, 'الحساب').click();
+  await button(page, 'وقّف العداد وحاسب').click();
   await acknowledge(page, 'قول للستاف يوقف العداد');
 };
 
@@ -30,4 +31,17 @@ test('group summary is one message', async ({ page, context }) => {
   await button(page, 'ابعت الملخص للجروب').click();
   await expect(page.getByRole('status')).toHaveText('الملخص اتنسخ، الزقه في الجروب');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('علي: 60 ج');
+});
+
+test('looking at the check does not stop the clock', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 30);
+  await button(page, 'الحساب').click();
+  await expect(card(page, 'علي').locator('.money')).toHaveText('30 ج');
+  await button(page, 'رجوع للقعدة').click();
+  await at(page, 60);
+  await expect(chip(page, 'علي')).toContainText('1:00:00');
 });

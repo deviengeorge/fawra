@@ -2,13 +2,13 @@ import { Avatar } from '../components/Avatar';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router';
-import { Clock } from '../components/Clock';
-import { Confirm } from '../components/Dialog';
+import { Clock, useNow } from '../components/Clock';
+import { Confirm, Dialog } from '../components/Dialog';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
 import { date } from '../lib/format';
 import { computeBill, type BillLine } from '../lib/money';
-import { running } from '../lib/session';
+import { apply, running } from '../lib/session';
 import { shareText } from '../lib/share';
 import { summaryText } from '../lib/summary';
 import { useStore } from '../store';
@@ -20,20 +20,27 @@ export function Check() {
   const [paying, setPaying] = useState(false);
   const [receipt, setReceipt] = useState<BillLine | null>(null);
   const [copied, setCopied] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const now = useNow();
   const session = data.sessions.find((s) => s.id === id);
 
   if (!session) return <Navigate to="/" replace />;
-  if (running(session.periods)) return <Navigate to="/session" replace />;
 
   const paid = session.status === 'paid';
-  const bill = computeBill(session, 0); // nothing is running, "now" is unused
+  const live = !!running(session.periods);
+  const bill = computeBill(session, now);
+  const stop = () => {
+    const at = Math.floor(Date.now() / 1000) * 1000;
+    updateSession(session.id, (s) => ({ ...s, periods: apply(s.periods, [], at) }));
+    setStopped(true);
+  };
 
   return (
     <>
       <div className="fulltime">
       <header className="bug">
         <div>
-          <h1>صفارة النهاية</h1>
+          <h1>{live ? 'الحساب لحد دلوقتي' : 'صفارة النهاية'}</h1>
           <span className="badge">{session.room.name} · {date(session.createdAt)}</span>
         </div>
         <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
@@ -49,7 +56,7 @@ export function Check() {
             <div className="row"><Avatar id={line.id} /><strong>{line.name}</strong><b className="money">{line.total} ج</b></div>
             <span>سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <span>لعب {line.play} ج · طلبات {line.orders} ج</span>
-            {hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
+            {!live && hasReceipt && <button className="ghost" onClick={() => setReceipt(line)}>الإيصال</button>}
           </motion.div>
         );
       })}
@@ -60,17 +67,31 @@ export function Check() {
       </div>
       </div>
 
-      <button onClick={async () => setCopied(await shareText(summaryText(session, bill)))}>ابعت الملخص للجروب</button>
-      {copied && <p role="status">الملخص اتنسخ، الزقه في الجروب</p>}
-
-      {!paid && (
+      {live ? (
         <>
-          <PeriodEditor session={session} onSave={(periods) => updateSession(session.id, (s) => ({ ...s, periods }))} />
-          <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
+          <button className="go" onClick={stop}>وقّف العداد وحاسب</button>
           <button className="ghost" onClick={() => navigate('/session')}>رجوع للقعدة</button>
+        </>
+      ) : (
+        <>
+          <button onClick={async () => setCopied(await shareText(summaryText(session, bill)))}>ابعت الملخص للجروب</button>
+          {copied && <p role="status">الملخص اتنسخ، الزقه في الجروب</p>}
+
+          {!paid && (
+            <>
+              <PeriodEditor session={session} onSave={(periods) => updateSession(session.id, (s) => ({ ...s, periods }))} />
+              <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
+              <button className="ghost" onClick={() => navigate('/session')}>رجوع للقعدة</button>
+            </>
+          )}
         </>
       )}
 
+      {stopped && (
+        <Dialog title="قول للستاف يوقف العداد">
+          <button onClick={() => setStopped(false)}>تمام، قولتله</button>
+        </Dialog>
+      )}
       {paying && (
         <Confirm
           title="كله دفع؟ مش هتقدر تعدّل بعد كده" yes="أيوه، اتدفع" onClose={() => setPaying(false)}
