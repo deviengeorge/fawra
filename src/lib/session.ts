@@ -1,6 +1,6 @@
 import { modeOf } from './money';
 import { uid } from './uid';
-import type { Mode, Period } from './types';
+import type { Mode, Period, Session } from './types';
 
 export const running = (periods: Period[]) => periods.find((p) => p.end === null);
 
@@ -34,6 +34,13 @@ export function shuffle<T>(list: T[], random = Math.random): T[] {
 export function switchAlert(before: number, after: number): Mode | 'stop' | null {
   if (!after) return before ? 'stop' : null;
   return before && modeOf(before) === modeOf(after) ? null : modeOf(after);
+}
+
+/** Every session change goes through here: the shop's number covers only what was played and ordered when it was typed. */
+export function revise(s: Session, fn: (s: Session) => Session): Session {
+  const next = fn(s);
+  const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
+  return same(next.periods, s.periods) && same(next.orders, s.orders) ? next : { ...next, actual: undefined };
 }
 
 export type PeriodError = 'order' | 'future' | 'overlap' | 'players';

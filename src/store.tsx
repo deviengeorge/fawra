@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { revise } from './lib/session';
 import { load, save } from './lib/storage';
 import type { Data, Session } from './lib/types';
 
@@ -16,7 +17,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // ask the browser not to evict our data under storage pressure
   useEffect(() => void navigator.storage?.persist?.(), []);
   const updateSession: Store['updateSession'] = (id, fn) =>
-    setData((d) => ({ ...d, sessions: d.sessions.map((s) => (s.id === id ? fn(s) : s)) }));
+    setData((d) => ({ ...d, sessions: d.sessions.map((s) => (s.id === id ? revise(s, fn) : s)) }));
   return <Ctx value={{ data, update: setData, updateSession }}>{children}</Ctx>;
 }
 
