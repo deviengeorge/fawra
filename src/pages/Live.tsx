@@ -27,6 +27,11 @@ import type { Item, Order, Period, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
 
+type Sheet =
+  | { kind: 'prices' | 'join' | 'custom' | 'shuffle' | 'score' | 'discard' }
+  | { kind: 'order'; item: Item }
+  | { kind: 'player'; id: string };
+
 const ALERTS = { single: 'قول للستاف يشغّل سنجل', multi: 'قول للستاف يحوّل مالتي', stop: 'قول للستاف يوقف العداد' };
 
 export function Live() {
@@ -42,19 +47,14 @@ function Board({ session }: { session: Session }) {
   const [draft, setDraft] = useState<string[]>(current);
   const [shake, setShake] = useState({ id: '', n: 0 });
   const [alert, setAlert] = useState<StaffAlertInfo | null>(null);
-  const [adding, setAdding] = useState(false);
-  const [ordering, setOrdering] = useState<Item | null>(null);
-  const [custom, setCustom] = useState(false);
-  const [prices, setPrices] = useState(false);
   const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const [removed, setRemoved] = useState<Order | null>(null);
-  const [scoring, setScoring] = useState(false);
-  const [discarding, setDiscarding] = useState(false);
-  const [shuffling, setShuffling] = useState(false);
   const [tab, setTab] = useState<'match' | 'orders'>('match');
 
+  // one sheet at a time; the staff alert is apart because it can rise over one
+  const [sheet, setSheet] = useState<Sheet | null>(null);
+  const close = () => setSheet(null);
   const hold = useHold();
-  const [menu, setMenu] = useState('');
   const [round, setRound] = useState<{ name: string; ids: string[] } | null>(null);
   const [holdHint, setHoldHint] = useState(false);
   const bill = computeBill(session, now);
@@ -132,7 +132,7 @@ function Board({ session }: { session: Session }) {
     setRound({ name: item.name, ids: orders.map((o) => o.id) });
   };
 
-  const menuLine = bill.lines.find((l) => l.id === menu);
+  const menuLine = bill.lines.find((l) => sheet?.kind === 'player' && l.id === sheet.id);
 
   const drinks = session.orders.reduce((sum, o) => sum + o.price, 0);
 
@@ -170,7 +170,7 @@ function Board({ session }: { session: Session }) {
           playing={current.includes(line.id)}
           shake={shake.id === line.id ? shake.n : 0}
           onTap={() => tap(line.id)}
-          holding={hold(() => setMenu(line.id))}
+          holding={hold(() => setSheet({ kind: 'player', id: line.id }))}
           change={
             !current.length || draft.includes(line.id) === current.includes(line.id)
               ? undefined
@@ -212,7 +212,7 @@ function Board({ session }: { session: Session }) {
         </p>
       )}
 
-      <button className="ghost small" onClick={() => setPrices(true)}>
+      <button className="ghost small" onClick={() => setSheet({ kind: 'prices' })}>
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
       </button>
 
@@ -224,7 +224,7 @@ function Board({ session }: { session: Session }) {
               نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}
             </button>
           )}
-          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setAdding(true)}>
+          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setSheet({ kind: 'join' })}>
             + ضيف للروم
           </button>
         </Empty>
@@ -263,7 +263,7 @@ function Board({ session }: { session: Session }) {
               <h2>على الدكة</h2>
               <div className="bench">
                 {bench.map(player)}
-                <button className="chip add" onClick={() => setAdding(true)}>
+                <button className="chip add" onClick={() => setSheet({ kind: 'join' })}>
                   + ضيف للروم
                 </button>
               </div>
@@ -272,13 +272,13 @@ function Board({ session }: { session: Session }) {
               )}
               <p className="muted">دوس مطوّل على زبون للاختصارات</p>
               {session.players.length > 1 && (
-                <button className="ghost" onClick={() => setShuffling(true)}>
+                <button className="ghost" onClick={() => setSheet({ kind: 'shuffle' })}>
                   قرعة: مين يلعب؟
                 </button>
               )}
               {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
               {current.length > 1 && (
-                <button className="ghost" onClick={() => setScoring(true)}>
+                <button className="ghost" onClick={() => setSheet({ kind: 'score' })}>
                   + سجّل نتيجة
                 </button>
               )}
@@ -303,13 +303,13 @@ function Board({ session }: { session: Session }) {
                   <button
                     key={item.id}
                     className="ghost justify-between"
-                    onClick={() => setOrdering(item)}
+                    onClick={() => setSheet({ kind: 'order', item })}
                     {...hold(() => buyRound(item))}
                   >
                     {item.name} <span className="text-soft">{item.price} ج</span>
                   </button>
                 ))}
-                <button className="ghost" onClick={() => setCustom(true)}>
+                <button className="ghost" onClick={() => setSheet({ kind: 'custom' })}>
                   + حاجة تانية
                 </button>
               </div>
@@ -361,7 +361,7 @@ function Board({ session }: { session: Session }) {
       )}
       <div className="stack mt-6">
         {!checkInBar && <button onClick={toCheck}>الحساب</button>}
-        <button className="ghost" onClick={() => setDiscarding(true)}>
+        <button className="ghost" onClick={() => setSheet({ kind: 'discard' })}>
           إلغاء القعدة
         </button>
       </div>
@@ -412,41 +412,40 @@ function Board({ session }: { session: Session }) {
       </AnimatePresence>
 
       <Sheets>
-        {prices && (
+        {sheet?.kind === 'prices' && (
           <PricesDialog
             session={session}
             onSave={(singlePrice, multiPrice) => {
               patch((s) => ({ ...s, room: { ...s.room, singlePrice, multiPrice } }));
-              setPrices(false);
+              close();
             }}
-            onClose={() => setPrices(false)}
+            onClose={close}
           />
         )}
       </Sheets>
       <Sheets>
-        {adding && (
-          <JoinDialog outside={outside} onJoin={join} onCreate={createAndJoin} onClose={() => setAdding(false)} />
+        {sheet?.kind === 'join' && (
+          <JoinDialog outside={outside} onJoin={join} onCreate={createAndJoin} onClose={close} />
         )}
       </Sheets>
       <Sheets>
-        {custom && (
+        {sheet?.kind === 'custom' && (
           <CustomItemDialog
             onPick={(item) => {
-              setOrdering(item);
-              setCustom(false);
+              setSheet({ kind: 'order', item });
             }}
-            onClose={() => setCustom(false)}
+            onClose={close}
           />
         )}
       </Sheets>
       <Sheets>
-        {ordering && (
+        {sheet?.kind === 'order' && (
           <OrderDialog
             session={session}
-            item={ordering}
-            onAdd={(playerId) => addOrder(playerId, ordering)}
+            item={sheet.item}
+            onAdd={(playerId) => addOrder(playerId, sheet.item)}
             onRemove={(id) => patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== id) }))}
-            onClose={() => setOrdering(null)}
+            onClose={close}
           />
         )}
       </Sheets>
@@ -458,46 +457,46 @@ function Board({ session }: { session: Session }) {
             line={menuLine}
             live={current.length > 0}
             onAdd={(item) => addOrder(menuLine.id, item)}
-            onClose={() => setMenu('')}
+            onClose={close}
           />
         )}
       </Sheets>
       <Sheets>
-        {shuffling && (
-          <Dialog title="القرعة" onClose={() => setShuffling(false)}>
+        {sheet?.kind === 'shuffle' && (
+          <Dialog title="القرعة" onClose={close}>
             <Shuffle
               players={session.players}
-              onClose={() => setShuffling(false)}
+              onClose={close}
               onApply={(playing, waiting) => {
                 // only lines them up: the clock still starts from the button
                 setDraft(playing);
                 patch((s) => ({ ...s, queue: waiting }));
-                setShuffling(false);
+                close();
               }}
             />
           </Dialog>
         )}
       </Sheets>
       <Sheets>
-        {scoring && (
-          <Dialog title="مين كسب؟" onClose={() => setScoring(false)}>
+        {sheet?.kind === 'score' && (
+          <Dialog title="مين كسب؟" onClose={close}>
             <MatchForm
               players={session.players.filter((p) => current.includes(p.id))}
               onSave={(winnerIds, loserIds, goals) => {
                 cue('cheer');
                 patch((s) => ({ ...s, matches: [...(s.matches ?? []), { id: uid(), winnerIds, loserIds, goals }] }));
-                setScoring(false);
+                close();
               }}
             />
           </Dialog>
         )}
       </Sheets>
       <Sheets>
-        {discarding && (
+        {sheet?.kind === 'discard' && (
           <Confirm
             title="تلغي القعدة وتمسحها؟"
             yes="امسح القعدة"
-            onClose={() => setDiscarding(false)}
+            onClose={close}
             onYes={() => update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }))}
           />
         )}
