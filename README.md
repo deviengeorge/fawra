@@ -1,27 +1,46 @@
-# فورة (Fawra)
+<p align="center"><img src="docs/media/banner.png" alt="فورة: everyone pays for the time they played" width="100%"></p>
 
-**English** · [العربية](README.ar.md)
+<h1 align="center"><img src="public/icon.svg" alt="" width="40" height="40" align="center">&nbsp;فورة (Fawra)</h1>
 
-Split a PlayStation room check among friends: each one pays for the time they
-actually played, plus their own orders. Built for rooms in Egypt, so the app
-itself is in Egyptian Arabic.
+<p align="center"><b>Split the PlayStation room check by who actually played.</b><br>Each friend pays for their own playing time and their own orders.</p>
 
-### [Open the app](https://hesab-elroom.vercel.app/app/) · [Landing page](https://hesab-elroom.vercel.app)
+<p align="center">
+<a href="https://hesab-elroom.vercel.app/app/"><img src="https://img.shields.io/badge/Open_the_app-f2c71b?style=for-the-badge" alt="Open the app"></a>
+<a href="https://hesab-elroom.vercel.app"><img src="https://img.shields.io/badge/Landing_page-3d6650?style=for-the-badge" alt="Landing page"></a>
+</p>
 
-No account, no server, works offline.
+<p align="center">
+<img src="https://img.shields.io/badge/offline-PWA-3d6650" alt="Offline PWA">
+<img src="https://img.shields.io/badge/no-account-3d6650" alt="No account">
+<img src="https://img.shields.io/badge/UI-Egyptian_Arabic-3d6650" alt="Egyptian Arabic UI">
+<img src="https://img.shields.io/badge/React-TypeScript-3d6650" alt="React and TypeScript">
+</p>
+
+<p align="center"><a href="#how-to-use-it">How to use</a> · <a href="#how-the-money-is-split">The money</a> · <a href="#more-screens">Screens</a> · <a href="#install-on-your-phone">Install</a> · <a href="#development">Development</a></p>
+
+<p align="center"><b>English</b> · <a href="README.ar.md">العربية</a></p>
 
 ![Match screen, check and receipt](docs/media/hero.png)
 
 ## What it does
 
-- A separate clock for every player
-- Single price for 1-2 players, Multi for 3-4, switched automatically
-- A reminder to tell the staff whenever the room meter has to change
-- A draw (قرعة) for who plays and who waits
-- Orders go on whoever took them
-- Receipt over WhatsApp, as an image or a message
-- Match results, and who is الكوز (let in the most goals)
-- History with who still owes, plus backup and restore
+<table>
+<tr>
+<td width="33%" valign="top"><b>A clock per player</b><br>Sit out, pay nothing for that time.</td>
+<td width="33%" valign="top"><b>Single or Multi</b><br>1-2 players or 3-4, switched automatically.</td>
+<td width="33%" valign="top"><b>Staff reminder</b><br>Says when the room meter has to change.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b>Orders by name</b><br>Whoever took it pays for it.</td>
+<td width="33%" valign="top"><b>WhatsApp receipts</b><br>As an image or a message.</td>
+<td width="33%" valign="top"><b>Who still owes</b><br>History of sessions, with backup and restore.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b>Draw (قرعة)</b><br>Picks who plays and who waits.</td>
+<td width="33%" valign="top"><b>Match results</b><br>And who is الكوز: let in the most goals.</td>
+<td width="33%" valign="top"><b>Works offline</b><br>Install it like any app.</td>
+</tr>
+</table>
 
 ## How to use it
 
@@ -53,8 +72,13 @@ so a stray tap never stops the clock.
 3. Each player's stretches are added, rounded **up once** to a whole pound.
 4. Their own orders are added.
 
-Example at 100 EGP per hour: Ali and Omar play 15 minutes, then Ali plays 45 more
-alone. Omar pays 13, Ali pays 88.
+**Example** at 100 EGP per hour. Ali and Omar play 15 minutes, then Ali plays 45 more alone:
+
+| Stretch | On the pitch | Price | Ali | Omar |
+|---|---|--:|--:|--:|
+| 0 to 15 min | Ali, Omar | 25 | 12.5 | 12.5 |
+| 15 to 60 min | Ali | 75 | 75 | |
+| **Pays** (rounded up) | | | **88** | **13** |
 
 ## More screens
 
