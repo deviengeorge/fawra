@@ -7,12 +7,19 @@ const session = (over: Partial<Session>): Session => ({
   id: 's',
   room: { id: 'r', name: 'R', singlePrice: 60, multiPrice: 90, items: [] },
   players: ['ali', 'omar', 'sara', 'mo', 'hany'].map((id) => ({ id, name: id })),
-  periods: [], orders: [], status: 'open', createdAt: 0, ...over,
+  periods: [],
+  orders: [],
+  status: 'open',
+  createdAt: 0,
+  ...over,
 });
-const p = (start: number, end: number | null, ...playerIds: string[]) =>
-  ({ id: `${start}`, start: start * min, end: end === null ? null : end * min, playerIds });
-const totals = (s: Session, now = 0) =>
-  Object.fromEntries(computeBill(s, now).lines.map((l) => [l.name, l.total]));
+const p = (start: number, end: number | null, ...playerIds: string[]) => ({
+  id: `${start}`,
+  start: start * min,
+  end: end === null ? null : end * min,
+  playerIds,
+});
+const totals = (s: Session, now = 0) => Object.fromEntries(computeBill(s, now).lines.map((l) => [l.name, l.total]));
 
 describe('computeBill', () => {
   it('splits each stretch between the players on it and rounds up once', () => {

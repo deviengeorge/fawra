@@ -15,7 +15,10 @@ test('landing is static, indexable and leads to the app', async ({ page, request
   }
   // no sideways scroll on a phone
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole('link', { name: /ابدأ القعدة/ }).first().click();
+  await page
+    .getByRole('link', { name: /ابدأ القعدة/ })
+    .first()
+    .click();
   await expect(page.getByRole('heading', { name: 'فورة' })).toBeVisible();
 });
 
@@ -31,7 +34,9 @@ test('app works offline, including a deep link', async ({ page, context }) => {
 test('every tab stays inside the installed app, so Chrome shows no address bar', async ({ page }) => {
   await page.goto('/app/');
   const { scope } = await (await page.request.get('/manifest.webmanifest')).json();
-  const paths = await page.locator('nav a').evaluateAll((links) => links.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+  const paths = await page
+    .locator('nav a')
+    .evaluateAll((links) => links.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
   expect(paths.length).toBeGreaterThan(0);
   for (const path of paths) expect(path.startsWith(scope), path).toBe(true);
 });

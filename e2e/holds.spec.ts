@@ -69,7 +69,10 @@ test('the receipt does not move while it loads or switches detail', async ({ pag
   // watch every frame across the switch, not just the end state
   await page.evaluate(() => {
     const seen: number[] = ((window as unknown as { tops: number[] }).tops = []);
-    const look = () => { seen.push(Math.round(document.querySelector('.receipt-frame')!.getBoundingClientRect().height)); requestAnimationFrame(look); };
+    const look = () => {
+      seen.push(Math.round(document.querySelector('.receipt-frame')!.getBoundingClientRect().height));
+      requestAnimationFrame(look);
+    };
     look();
   });
   for (let i = 0; i < 2; i++) {
@@ -87,5 +90,7 @@ test('the match screen never scrolls sideways on a small phone', async ({ page }
   await button(page, /^بيبسي/).click();
   await dialog(page).getByRole('button', { name: 'علي' }).click();
   await button(page, 'تمام').click();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(
+    0,
+  );
 });

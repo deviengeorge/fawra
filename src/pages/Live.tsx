@@ -57,10 +57,11 @@ function Board({ session }: { session: Session }) {
   // while the match runs and nothing is pending, the check sits in the thumb bar
   const checkInBar = current.length > 0 && !changed;
   // the shop's number covers only what was played and ordered when it was typed
-  const patch = (fn: (s: Session) => Session) => updateSession(session.id, (s) => {
-    const next = fn(s);
-    return next.periods === s.periods && next.orders === s.orders ? next : { ...next, actual: undefined };
-  });
+  const patch = (fn: (s: Session) => Session) =>
+    updateSession(session.id, (s) => {
+      const next = fn(s);
+      return next.periods === s.periods && next.orders === s.orders ? next : { ...next, actual: undefined };
+    });
 
   const tap = (id: string) => {
     if (draft.includes(id)) setDraft(draft.filter((x) => x !== id));
@@ -99,7 +100,10 @@ function Board({ session }: { session: Session }) {
 
   const savePrices = (e: FormEvent) => {
     e.preventDefault();
-    patch((s) => ({ ...s, room: { ...s.room, singlePrice: Number(prices!.single), multiPrice: Number(prices!.multi) } }));
+    patch((s) => ({
+      ...s,
+      room: { ...s.room, singlePrice: Number(prices!.single), multiPrice: Number(prices!.multi) },
+    }));
     setPrices(null);
   };
 
@@ -125,7 +129,12 @@ function Board({ session }: { session: Session }) {
     cue('click');
     patch((s) => ({ ...s, orders: [...s.orders, ...orders] }));
   };
-  const newOrder = (playerId: string, item: { name: string; price: number }) => ({ id: uid(), playerId, name: item.name, price: item.price });
+  const newOrder = (playerId: string, item: { name: string; price: number }) => ({
+    id: uid(),
+    playerId,
+    name: item.name,
+    price: item.price,
+  });
   const addOrder = (playerId: string, item: { name: string; price: number }) => addOrders(newOrder(playerId, item));
 
   // one of this for everyone playing
@@ -147,10 +156,11 @@ function Board({ session }: { session: Session }) {
     !session.periods.some((p) => p.playerIds.includes(id)) &&
     !session.orders.some((o) => o.playerId === id);
 
-  const crew = data.sessions
-    .filter((s) => s.id !== session.id && s.players.length > 0)
-    .sort((a, b) => b.createdAt - a.createdAt)[0]
-    ?.players.flatMap((p) => data.players.filter((x) => x.id === p.id)) ?? []; // current names, deleted ones left out
+  const crew =
+    data.sessions
+      .filter((s) => s.id !== session.id && s.players.length > 0)
+      .sort((a, b) => b.createdAt - a.createdAt)[0]
+      ?.players.flatMap((p) => data.players.filter((x) => x.id === p.id)) ?? []; // current names, deleted ones left out
 
   const outside = data.players.filter((p) => !session.players.some((x) => x.id === p.id));
   const pitch = bill.lines.filter((l) => draft.includes(l.id));
@@ -160,16 +170,37 @@ function Board({ session }: { session: Session }) {
 
   // shared layoutId makes a player slide between bench and pitch
   const player = (line: BillLine) => (
-    <motion.div className="player" key={line.id} layoutId={line.id} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+    <motion.div
+      className="player"
+      key={line.id}
+      layoutId={line.id}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+    >
       <div>
         <PlayerChip
-          line={line} selected={draft.includes(line.id)} playing={current.includes(line.id)}
-          shake={shake.id === line.id ? shake.n : 0} onTap={() => tap(line.id)} holding={hold(() => setMenu(line.id))}
-          change={!current.length || draft.includes(line.id) === current.includes(line.id) ? undefined : draft.includes(line.id) ? 'in' : 'out'}
+          line={line}
+          selected={draft.includes(line.id)}
+          playing={current.includes(line.id)}
+          shake={shake.id === line.id ? shake.n : 0}
+          onTap={() => tap(line.id)}
+          holding={hold(() => setMenu(line.id))}
+          change={
+            !current.length || draft.includes(line.id) === current.includes(line.id)
+              ? undefined
+              : draft.includes(line.id)
+                ? 'in'
+                : 'out'
+          }
         />
       </div>
       {idle(line.id) && (
-        <button className="ghost w-11 px-0" aria-label={`شيل ${line.name}`} onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}><Icon name="close" /></button>
+        <button
+          className="ghost w-11 px-0"
+          aria-label={`شيل ${line.name}`}
+          onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}
+        >
+          <Icon name="close" />
+        </button>
       )}
     </motion.div>
   );
@@ -183,12 +214,21 @@ function Board({ session }: { session: Session }) {
             {current.length ? `شغال ${MODE[modeOf(current.length)]}` : 'واقف'}
           </span>
         </div>
-        <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
+        <div className="time">
+          <Clock ms={bill.roomSingleMs + bill.roomMultiMs} />
+        </div>
       </header>
 
-      {forgotten(session.periods, now) && <p className="error" role="alert">العداد شغال بقاله أكتر من 3 ساعات، نسيتوه؟</p>}
+      {forgotten(session.periods, now) && (
+        <p className="error" role="alert">
+          العداد شغال بقاله أكتر من 3 ساعات، نسيتوه؟
+        </p>
+      )}
 
-      <button className="ghost small" onClick={() => setPrices({ single: String(session.room.singlePrice), multi: String(session.room.multiPrice) })}>
+      <button
+        className="ghost small"
+        onClick={() => setPrices({ single: String(session.room.singlePrice), multi: String(session.room.multiPrice) })}
+      >
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
       </button>
 
@@ -196,103 +236,195 @@ function Board({ session }: { session: Session }) {
         <Empty icon="players" title="الروم فاضية">
           <p className="muted">ضيف اللي معاك، وبعدين نزّلهم الملعب.</p>
           {crew.length > 0 && (
-            <button className="go w-full" onClick={() => join(...crew)}>نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}</button>
+            <button className="go w-full" onClick={() => join(...crew)}>
+              نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}
+            </button>
           )}
-          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setAdding(true)}>+ ضيف للروم</button>
+          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setAdding(true)}>
+            + ضيف للروم
+          </button>
         </Empty>
       ) : (
         <>
           <div className="tabs">
-            <button aria-pressed={tab === 'match'} onClick={() => setTab('match')}>الماتش <bdi>{pitch.length}</bdi></button>
-            <button aria-pressed={tab === 'orders'} onClick={() => setTab('orders')}>الطلبات <bdi key={session.orders.length} className="bump">{session.orders.length}</bdi></button>
+            <button aria-pressed={tab === 'match'} onClick={() => setTab('match')}>
+              الماتش <bdi>{pitch.length}</bdi>
+            </button>
+            <button aria-pressed={tab === 'orders'} onClick={() => setTab('orders')}>
+              الطلبات{' '}
+              <bdi key={session.orders.length} className="bump">
+                {session.orders.length}
+              </bdi>
+            </button>
           </div>
 
           {tab === 'match' ? (
-          <>
-          <h2>في الملعب <small><bdi>{pitch.length} من 4</bdi></small></h2>
-          {pitch.length === 0 && !session.periods.length ? (
-            <Empty icon="history" title="العداد لسه ما اشتغلش">
-              <p className="muted">دوس على زبون من الدكة ينزل، وبعدين دوس ابدأ.</p>
-            </Empty>
+            <>
+              <h2>
+                في الملعب{' '}
+                <small>
+                  <bdi>{pitch.length} من 4</bdi>
+                </small>
+              </h2>
+              {pitch.length === 0 && !session.periods.length ? (
+                <Empty icon="history" title="العداد لسه ما اشتغلش">
+                  <p className="muted">دوس على زبون من الدكة ينزل، وبعدين دوس ابدأ.</p>
+                </Empty>
+              ) : (
+                <div className="pitch">
+                  {pitch.map(player)}
+                  {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
+                </div>
+              )}
+              <h2>على الدكة</h2>
+              <div className="bench">
+                {bench.map(player)}
+                <button className="chip add" onClick={() => setAdding(true)}>
+                  + ضيف للروم
+                </button>
+              </div>
+              {queue.length > 0 && (
+                <p className="muted">الدور: {queue.map((l, i) => `${i + 1}. ${l.name}`).join('، ')}</p>
+              )}
+              <p className="muted">دوس مطوّل على زبون للاختصارات</p>
+              {session.players.length > 1 && (
+                <button className="ghost" onClick={() => setShuffling(true)}>
+                  قرعة: مين يلعب؟
+                </button>
+              )}
+              {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
+              {current.length > 1 && (
+                <button className="ghost" onClick={() => setScoring(true)}>
+                  + سجّل نتيجة
+                </button>
+              )}
+              <MatchList
+                players={session.players}
+                matches={[...(session.matches ?? [])].reverse()}
+                onRemove={(id) => patch((s) => ({ ...s, matches: s.matches?.filter((m) => m.id !== id) }))}
+              />
+            </>
           ) : (
-            <div className="pitch">
-              {pitch.map(player)}
-              {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
-            </div>
-          )}
-          <h2>على الدكة</h2>
-          <div className="bench">
-            {bench.map(player)}
-            <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
-          </div>
-          {queue.length > 0 && <p className="muted">الدور: {queue.map((l, i) => `${i + 1}. ${l.name}`).join('، ')}</p>}
-          <p className="muted">دوس مطوّل على زبون للاختصارات</p>
-          {session.players.length > 1 && <button className="ghost" onClick={() => setShuffling(true)}>قرعة: مين يلعب؟</button>}
-          {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
-          {current.length > 1 && <button className="ghost" onClick={() => setScoring(true)}>+ سجّل نتيجة</button>}
-          <MatchList
-            players={session.players} matches={[...(session.matches ?? [])].reverse()}
-            onRemove={(id) => patch((s) => ({ ...s, matches: s.matches?.filter((m) => m.id !== id) }))}
-          />
-          </>
-          ) : (
-          <>
-          <h2>الطلبات {drinks > 0 && <small><bdi>{drinks} ج</bdi></small>}</h2>
-          <div className="grid2">
-            {session.room.items.map((item) => (
-              <button key={item.id} className="ghost justify-between" onClick={() => setOrdering(item)} {...hold(() => buyRound(item))}>{item.name} <span className="text-soft">{item.price} ج</span></button>
-            ))}
-            <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>+ حاجة تانية</button>
-          </div>
-          <p className="muted">دوس مطوّل على صنف علشان دور للي في الملعب</p>
-          {round && round.ids.some((id) => session.orders.some((o) => o.id === id)) && (
-            <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: s.orders.filter((o) => !round.ids.includes(o.id)) })); setRound(null); }}>
-              الغي الدور: {round.name} للي في الملعب
-            </button>
-          )}
-          {session.orders.length === 0 && (
-            <Empty icon="cup" title="لسه مفيش طلبات">
-              <p className="muted">{session.room.items.length ? 'دوس على صنف فوق واختار مين أخده.' : 'دوس على «حاجة تانية» واكتب الصنف.'}</p>
-            </Empty>
-          )}
-          <OrderLog
-            players={session.players} orders={session.orders} hold={hold}
-            onAdd={(o) => addOrder(o.playerId, o)}
-            onRemove={(o) => { setRemoved(o); patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) })); }}
-          />
-        {removed && (
-          <button className="ghost small" onClick={() => { patch((s) => ({ ...s, orders: [...s.orders, removed] })); setRemoved(null); }}>
-            رجّع {removed.name} اللي اتمسح
-          </button>
-        )}
-          </>
+            <>
+              <h2>
+                الطلبات{' '}
+                {drinks > 0 && (
+                  <small>
+                    <bdi>{drinks} ج</bdi>
+                  </small>
+                )}
+              </h2>
+              <div className="grid2">
+                {session.room.items.map((item) => (
+                  <button
+                    key={item.id}
+                    className="ghost justify-between"
+                    onClick={() => setOrdering(item)}
+                    {...hold(() => buyRound(item))}
+                  >
+                    {item.name} <span className="text-soft">{item.price} ج</span>
+                  </button>
+                ))}
+                <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>
+                  + حاجة تانية
+                </button>
+              </div>
+              <p className="muted">دوس مطوّل على صنف علشان دور للي في الملعب</p>
+              {round && round.ids.some((id) => session.orders.some((o) => o.id === id)) && (
+                <button
+                  className="ghost small"
+                  onClick={() => {
+                    patch((s) => ({ ...s, orders: s.orders.filter((o) => !round.ids.includes(o.id)) }));
+                    setRound(null);
+                  }}
+                >
+                  الغي الدور: {round.name} للي في الملعب
+                </button>
+              )}
+              {session.orders.length === 0 && (
+                <Empty icon="cup" title="لسه مفيش طلبات">
+                  <p className="muted">
+                    {session.room.items.length
+                      ? 'دوس على صنف فوق واختار مين أخده.'
+                      : 'دوس على «حاجة تانية» واكتب الصنف.'}
+                  </p>
+                </Empty>
+              )}
+              <OrderLog
+                players={session.players}
+                orders={session.orders}
+                hold={hold}
+                onAdd={(o) => addOrder(o.playerId, o)}
+                onRemove={(o) => {
+                  setRemoved(o);
+                  patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }));
+                }}
+              />
+              {removed && (
+                <button
+                  className="ghost small"
+                  onClick={() => {
+                    patch((s) => ({ ...s, orders: [...s.orders, removed] }));
+                    setRemoved(null);
+                  }}
+                >
+                  رجّع {removed.name} اللي اتمسح
+                </button>
+              )}
+            </>
           )}
         </>
       )}
       <div className="stack mt-6">
         {!checkInBar && <button onClick={toCheck}>الحساب</button>}
-        <button className="ghost" onClick={() => setDiscarding(true)}>إلغاء القعدة</button>
+        <button className="ghost" onClick={() => setDiscarding(true)}>
+          إلغاء القعدة
+        </button>
       </div>
 
       <AnimatePresence>
-      {(changed || current.length > 0 || beforeStop) && (
-        <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
-          {holdHint && current.length > 0 && <p className="hint" role="status">دوس مطوّل علشان توقف</p>}
-          {!current.length && draft.length > 0 && <p className="hint" role="status">العداد لسه واقف، دوس ابدأ</p>}
-          {changed && draft.length > 0 && (
-            <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
-              {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
-            </motion.button>
-          )}
-          {beforeStop && !changed && <button className="go" onClick={undoStop}>رجّع العداد</button>}
-          {checkInBar && <button className="go" onClick={toCheck}>الحساب</button>}
-          {current.length > 0 && <button
-            className="danger hold" {...hold(() => { setHoldHint(false); stop(); })}
-            // a keyboard press has no finger to hold down, so it stops at once
-            onClick={(e) => (e.detail ? setHoldHint(true) : stop())}
-          >إيقاف</button>}
-        </motion.div>
-      )}
+        {(changed || current.length > 0 || beforeStop) && (
+          <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
+            {holdHint && current.length > 0 && (
+              <p className="hint" role="status">
+                دوس مطوّل علشان توقف
+              </p>
+            )}
+            {!current.length && draft.length > 0 && (
+              <p className="hint" role="status">
+                العداد لسه واقف، دوس ابدأ
+              </p>
+            )}
+            {changed && draft.length > 0 && (
+              <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={() => commit(draft)}>
+                {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
+              </motion.button>
+            )}
+            {beforeStop && !changed && (
+              <button className="go" onClick={undoStop}>
+                رجّع العداد
+              </button>
+            )}
+            {checkInBar && (
+              <button className="go" onClick={toCheck}>
+                الحساب
+              </button>
+            )}
+            {current.length > 0 && (
+              <button
+                className="danger hold"
+                {...hold(() => {
+                  setHoldHint(false);
+                  stop();
+                })}
+                // a keyboard press has no finger to hold down, so it stops at once
+                onClick={(e) => (e.detail ? setHoldHint(true) : stop())}
+              >
+                إيقاف
+              </button>
+            )}
+          </motion.div>
+        )}
       </AnimatePresence>
 
       <Sheets>
@@ -302,7 +434,15 @@ function Board({ session }: { session: Session }) {
               {(['single', 'multi'] as const).map((mode) => (
                 <label key={mode}>
                   سعر ال{MODE[mode]} في الساعة
-                  <input type="number" inputMode="numeric" min={0} step={1} required value={prices[mode]} onChange={(e) => setPrices({ ...prices, [mode]: e.target.value })} />
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={1}
+                    required
+                    value={prices[mode]}
+                    onChange={(e) => setPrices({ ...prices, [mode]: e.target.value })}
+                  />
                 </label>
               ))}
               <button>احفظ</button>
@@ -314,10 +454,20 @@ function Board({ session }: { session: Session }) {
         {adding && (
           <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
             <div className="items">
-              {outside.map((p) => <button key={p.id} className="ghost" onClick={() => join(p)}><Avatar id={p.id} />+ {p.name}</button>)}
+              {outside.map((p) => (
+                <button key={p.id} className="ghost" onClick={() => join(p)}>
+                  <Avatar id={p.id} />+ {p.name}
+                </button>
+              ))}
             </div>
             <form className="row" onSubmit={createAndJoin}>
-              <input className="flex-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم جديد" aria-label="اسم جديد" />
+              <input
+                className="flex-1"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="اسم جديد"
+                aria-label="اسم جديد"
+              />
               <button>ضيف</button>
             </form>
           </Dialog>
@@ -326,13 +476,34 @@ function Board({ session }: { session: Session }) {
       <Sheets>
         {custom && (
           <Dialog title="طلب مش في المنيو" onClose={() => setCustom(null)}>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              setOrdering({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
-              setCustom(null);
-            }}>
-              <label>الصنف<input required pattern=".*\S.*" value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} /></label>
-              <label>السعر<input type="number" inputMode="numeric" min={0} step={1} required value={custom.price} onChange={(e) => setCustom({ ...custom, price: e.target.value })} /></label>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setOrdering({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
+                setCustom(null);
+              }}
+            >
+              <label>
+                الصنف
+                <input
+                  required
+                  pattern=".*\S.*"
+                  value={custom.name}
+                  onChange={(e) => setCustom({ ...custom, name: e.target.value })}
+                />
+              </label>
+              <label>
+                السعر
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  step={1}
+                  required
+                  value={custom.price}
+                  onChange={(e) => setCustom({ ...custom, price: e.target.value })}
+                />
+              </label>
               <button>اختار مين أخده</button>
             </form>
           </Dialog>
@@ -348,12 +519,24 @@ function Board({ session }: { session: Session }) {
                 return (
                   <span className="flex gap-1" role="group" aria-label={p.name} key={p.id}>
                     <button className={count ? 'toggle on' : 'ghost'} onClick={() => addOrder(p.id, ordering)}>
-                      <Avatar id={p.id} />{p.name}{count > 0 && <bdi key={count} className="bump">×{count}</bdi>}
+                      <Avatar id={p.id} />
+                      {p.name}
+                      {count > 0 && (
+                        <bdi key={count} className="bump">
+                          ×{count}
+                        </bdi>
+                      )}
                     </button>
                     {count > 0 && (
-                      <button className="ghost w-tap px-0" aria-label="شيل واحد" onClick={() =>
-                        patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
-                      }>−</button>
+                      <button
+                        className="ghost w-tap px-0"
+                        aria-label="شيل واحد"
+                        onClick={() =>
+                          patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
+                        }
+                      >
+                        −
+                      </button>
                     )}
                   </span>
                 );
@@ -366,11 +549,15 @@ function Board({ session }: { session: Session }) {
       <Sheets>
         {alert && (
           <Dialog title={alert.text}>
-            {(['in', 'out'] as const).map((way) => alert.subs[way].length > 0 && (
-              <p className={`subline ${way}`} key={way}>
-                <Icon name={way} />{way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
-              </p>
-            ))}
+            {(['in', 'out'] as const).map(
+              (way) =>
+                alert.subs[way].length > 0 && (
+                  <p className={`subline ${way}`} key={way}>
+                    <Icon name={way} />
+                    {way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
+                  </p>
+                ),
+            )}
             <button onClick={() => setAlert(null)}>تمام، قولتله</button>
           </Dialog>
         )}
@@ -378,18 +565,39 @@ function Board({ session }: { session: Session }) {
       <Sheets>
         {menuLine && (
           <Dialog title={menuLine.name} onClose={() => setMenu('')}>
-            <p>{duration(menuLine.singleMs + menuLine.multiMs)} لعب · عليه <b>{menuLine.total} ج</b> لحد دلوقتي</p>
+            <p>
+              {duration(menuLine.singleMs + menuLine.multiMs)} لعب · عليه <b>{menuLine.total} ج</b> لحد دلوقتي
+            </p>
             <div className="grid2">
               {session.room.items.map((item) => {
                 const n = menuLine.items.filter((o) => o.name === item.name).length;
                 return (
-                  <button key={item.id} className={n ? 'toggle on' : 'ghost'} onClick={() => addOrder(menuLine.id, item)}>
-                    {item.name}{n > 0 && <bdi key={n} className="bump">×{n}</bdi>}
+                  <button
+                    key={item.id}
+                    className={n ? 'toggle on' : 'ghost'}
+                    onClick={() => addOrder(menuLine.id, item)}
+                  >
+                    {item.name}
+                    {n > 0 && (
+                      <bdi key={n} className="bump">
+                        ×{n}
+                      </bdi>
+                    )}
                   </button>
                 );
               })}
             </div>
-            <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === menuLine.id)?.phone, playerText(session, menuLine, current.length > 0, false, data.payTo))}>ابعتله واتساب</a>
+            <a
+              className="button"
+              target="_blank"
+              rel="noopener"
+              href={waLink(
+                data.players.find((p) => p.id === menuLine.id)?.phone,
+                playerText(session, menuLine, current.length > 0, false, data.payTo),
+              )}
+            >
+              ابعتله واتساب
+            </a>
           </Dialog>
         )}
       </Sheets>
@@ -397,7 +605,8 @@ function Board({ session }: { session: Session }) {
         {shuffling && (
           <Dialog title="القرعة" onClose={() => setShuffling(false)}>
             <Shuffle
-              players={session.players} onClose={() => setShuffling(false)}
+              players={session.players}
+              onClose={() => setShuffling(false)}
               onApply={(playing, waiting) => {
                 // only lines them up: the clock still starts from the button
                 setDraft(playing);
@@ -425,7 +634,9 @@ function Board({ session }: { session: Session }) {
       <Sheets>
         {discarding && (
           <Confirm
-            title="تلغي القعدة وتمسحها؟" yes="امسح القعدة" onClose={() => setDiscarding(false)}
+            title="تلغي القعدة وتمسحها؟"
+            yes="امسح القعدة"
+            onClose={() => setDiscarding(false)}
             onYes={() => update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }))}
           />
         )}

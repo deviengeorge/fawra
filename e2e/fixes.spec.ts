@@ -267,10 +267,15 @@ test('transfer number goes into messages, and an unpaid share shows as a debt', 
   await button(page, 'وقّف العداد وحاسب').click();
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await button(page, 'ضيف رقم إنستاباي أو محفظة').click();
-  await dialog(page).getByLabel(/إنستاباي/).fill('ali@instapay');
+  await dialog(page)
+    .getByLabel(/إنستاباي/)
+    .fill('ali@instapay');
   await button(page, 'احفظ').click();
   await open(page, 'علي');
-  await expect(card(page, 'علي').getByRole('link', { name: 'ابعتله واتساب' })).toHaveAttribute('href', /ali%40instapay/);
+  await expect(card(page, 'علي').getByRole('link', { name: 'ابعتله واتساب' })).toHaveAttribute(
+    'href',
+    /ali%40instapay/,
+  );
   await open(page, 'عمر');
   await card(page, 'عمر').getByRole('button', { name: 'علّم إنه دفع' }).click();
   await button(page, 'تم الدفع').click();

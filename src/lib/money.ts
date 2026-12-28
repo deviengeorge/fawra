@@ -34,9 +34,14 @@ export function computeBill(s: Session, now: number) {
     const items = s.orders.filter((o) => o.playerId === player.id);
     const orders = items.reduce((sum, o) => sum + o.price, 0);
     return {
-      id: player.id, name: player.name,
-      singleMs: Number(m.single), multiMs: Number(m.multi),
-      play, items, orders, total: play + orders,
+      id: player.id,
+      name: player.name,
+      singleMs: Number(m.single),
+      multiMs: Number(m.multi),
+      play,
+      items,
+      orders,
+      total: play + orders,
     };
   });
 

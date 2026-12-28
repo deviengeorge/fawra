@@ -2,13 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { apply, running, switchAlert, validatePeriods, shuffle } from './session';
 import type { Period } from './types';
 
-const p = (start: number, end: number | null, ...playerIds: string[]): Period =>
-  ({ id: `${start}`, start, end, playerIds });
+const p = (start: number, end: number | null, ...playerIds: string[]): Period => ({
+  id: `${start}`,
+  start,
+  end,
+  playerIds,
+});
 
 describe('apply', () => {
   it('closes the running period and opens a new one', () => {
     const next = apply([p(0, null, 'a')], ['a', 'b', 'c'], 10);
-    expect(next.map((x) => [x.start, x.end])).toEqual([[0, 10], [10, null]]);
+    expect(next.map((x) => [x.start, x.end])).toEqual([
+      [0, 10],
+      [10, null],
+    ]);
     expect(running(next)?.playerIds).toEqual(['a', 'b', 'c']);
   });
   it('stops on empty selection', () => {

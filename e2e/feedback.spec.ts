@@ -6,10 +6,19 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     const log: string[] = [];
     Object.assign(window, { fx: log });
-    navigator.vibrate = (pattern) => { log.push(`buzz ${[pattern].flat().join(',')}`); return true; };
-    for (const [name, node] of [['tone', OscillatorNode], ['noise', AudioBufferSourceNode]] as const) {
+    navigator.vibrate = (pattern) => {
+      log.push(`buzz ${[pattern].flat().join(',')}`);
+      return true;
+    };
+    for (const [name, node] of [
+      ['tone', OscillatorNode],
+      ['noise', AudioBufferSourceNode],
+    ] as const) {
       const start = node.prototype.start;
-      node.prototype.start = function (this: OscillatorNode, when?: number) { log.push(name); start.call(this, when); };
+      node.prototype.start = function (this: OscillatorNode, when?: number) {
+        log.push(name);
+        start.call(this, when);
+      };
     }
   });
   await at(page, 0);

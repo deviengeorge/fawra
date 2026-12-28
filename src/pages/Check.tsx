@@ -68,44 +68,108 @@ export function Check() {
       <header className="bug">
         <div>
           <h1>{live ? 'الحساب لحد دلوقتي' : 'صفارة النهاية'}</h1>
-          <span className="badge">{session.room.name} · {date(session.createdAt)}</span>
+          <span className="badge">
+            {session.room.name} · {date(session.createdAt)}
+          </span>
         </div>
-        <div className="time"><Clock ms={bill.roomSingleMs + bill.roomMultiMs} /></div>
+        <div className="time">
+          <Clock ms={bill.roomSingleMs + bill.roomMultiMs} />
+        </div>
       </header>
 
       <div className="totals">
-        <div><span>تشيك المحل</span><b><Count value={bill.roomCheck} /> ج</b></div>
-        <div><span>المتجمع</span><b><Count value={bill.collected} /> ج</b></div>
-        {!!session.paidIds?.length && <div className="wide"><span>لسه ما اتدفعش</span><b><Count value={owed} /> ج</b></div>}
+        <div>
+          <span>تشيك المحل</span>
+          <b>
+            <Count value={bill.roomCheck} /> ج
+          </b>
+        </div>
+        <div>
+          <span>المتجمع</span>
+          <b>
+            <Count value={bill.collected} /> ج
+          </b>
+        </div>
+        {!!session.paidIds?.length && (
+          <div className="wide">
+            <span>لسه ما اتدفعش</span>
+            <b>
+              <Count value={owed} /> ج
+            </b>
+          </div>
+        )}
       </div>
 
       {bill.lines.filter(took).map((line, i) => {
         const done = !!session.paidIds?.includes(line.id);
         return (
           <motion.div
-            className={`card stat${line.total ? '' : ' zero'}${done ? ' paid' : ''}`} key={line.id}
-            initial={{ y: 24 }} animate={{ y: 0, scale: done ? [1, 1.04, 1] : 1 }} transition={{ delay: done ? 0 : i * 0.07 }}
+            className={`card stat${line.total ? '' : ' zero'}${done ? ' paid' : ''}`}
+            key={line.id}
+            initial={{ y: 24 }}
+            animate={{ y: 0, scale: done ? [1, 1.04, 1] : 1 }}
+            transition={{ delay: done ? 0 : i * 0.07 }}
           >
             <details>
               <summary className="row">
-                <span className="flex min-w-0 items-center gap-3"><Avatar id={line.id} /><strong>{line.name}</strong></span>
-                <span className="flex items-center gap-2">{done && <span className="stamp" aria-hidden>✓</span>}<b className="money">{line.total} ج</b><Icon name="next" /></span>
+                <span className="flex min-w-0 items-center gap-3">
+                  <Avatar id={line.id} />
+                  <strong>{line.name}</strong>
+                </span>
+                <span className="flex items-center gap-2">
+                  {done && (
+                    <span className="stamp" aria-hidden>
+                      ✓
+                    </span>
+                  )}
+                  <b className="money">{line.total} ج</b>
+                  <Icon name="next" />
+                </span>
               </summary>
               <div className="flex flex-col gap-2 pt-2">
-              <div className="chips">
-                <span>لعب <b>{line.play} ج</b></span>
-                <span>طلبات <b>{line.orders} ج</b></span>
-              </div>
-              <span className="meta">سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
-              <div className="acts mt-1">
-                {line.total > 0 && (
-                  <a className="button fill" target="_blank" rel="noopener" aria-label="ابعتله واتساب" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, live, false, data.payTo))}><Icon name="send" />واتساب</a>
+                <div className="chips">
+                  <span>
+                    لعب <b>{line.play} ج</b>
+                  </span>
+                  <span>
+                    طلبات <b>{line.orders} ج</b>
+                  </span>
+                </div>
+                <span className="meta">
+                  سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} />
+                </span>
+                <div className="acts mt-1">
+                  {line.total > 0 && (
+                    <a
+                      className="button fill"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="ابعتله واتساب"
+                      href={waLink(
+                        data.players.find((p) => p.id === line.id)?.phone,
+                        playerText(session, line, live, false, data.payTo),
+                      )}
+                    >
+                      <Icon name="send" />
+                      واتساب
+                    </a>
+                  )}
+                  {!live && (
+                    <button className="ghost" onClick={() => setReceipt(line)}>
+                      <Icon name="receipt" />
+                      الإيصال
+                    </button>
+                  )}
+                </div>
+                {!live && line.total > 0 && (
+                  <button
+                    className={done ? 'toggle on' : 'ghost'}
+                    aria-pressed={done}
+                    onClick={() => togglePaid(line.id)}
+                  >
+                    {done ? 'دفع ✓' : 'علّم إنه دفع'}
+                  </button>
                 )}
-                {!live && <button className="ghost" onClick={() => setReceipt(line)}><Icon name="receipt" />الإيصال</button>}
-              </div>
-              {!live && line.total > 0 && (
-                <button className={done ? 'toggle on' : 'ghost'} aria-pressed={done} onClick={() => togglePaid(line.id)}>{done ? 'دفع ✓' : 'علّم إنه دفع'}</button>
-              )}
               </div>
             </details>
           </motion.div>
@@ -120,47 +184,92 @@ export function Check() {
       <div className="stack mt-4">
         {!live && (
           <>
-            <button onClick={async () => setCopied(await shareText(summaryText(session, bill, data.payTo)))}><Icon name="send" />ابعت الملخص للجروب</button>
-            {copied && <p role="status" className="muted text-center">الملخص اتنسخ، الزقه في الجروب</p>}
+            <button onClick={async () => setCopied(await shareText(summaryText(session, bill, data.payTo)))}>
+              <Icon name="send" />
+              ابعت الملخص للجروب
+            </button>
+            {copied && (
+              <p role="status" className="muted text-center">
+                الملخص اتنسخ، الزقه في الجروب
+              </p>
+            )}
             <button className="ghost" onClick={() => setPayTo(data.payTo ?? '')}>
-              {data.payTo ? <span>التحويل على <bdi>{data.payTo}</bdi> · عدّل</span> : 'ضيف رقم إنستاباي أو محفظة'}
+              {data.payTo ? (
+                <span>
+                  التحويل على <bdi>{data.payTo}</bdi> · عدّل
+                </span>
+              ) : (
+                'ضيف رقم إنستاباي أو محفظة'
+              )}
             </button>
           </>
         )}
         {!live && !paid && (
           <>
-            <button className="ghost" onClick={() => setActual(String(session.actual ?? ''))}>التشيك طلع رقم تاني؟</button>
-            <PeriodEditor session={session} onSave={(periods) => { setBeforeStop(null); updateSession(session.id, (s) => ({ ...s, periods })); }} />
+            <button className="ghost" onClick={() => setActual(String(session.actual ?? ''))}>
+              التشيك طلع رقم تاني؟
+            </button>
+            <PeriodEditor
+              session={session}
+              onSave={(periods) => {
+                setBeforeStop(null);
+                updateSession(session.id, (s) => ({ ...s, periods }));
+              }}
+            />
           </>
         )}
-        {!paid && <button className="ghost" onClick={() => navigate('/session')}>رجوع للقعدة</button>}
-        {paid && <button className="ghost" onClick={() => setDeleting(true)}>امسح القعدة من السجل</button>}
+        {!paid && (
+          <button className="ghost" onClick={() => navigate('/session')}>
+            رجوع للقعدة
+          </button>
+        )}
+        {paid && (
+          <button className="ghost" onClick={() => setDeleting(true)}>
+            امسح القعدة من السجل
+          </button>
+        )}
       </div>
 
       <AnimatePresence>
-      {!paid && (
-        <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
-          {live ? (
-            <button className="go" onClick={stop}>وقّف العداد وحاسب</button>
-          ) : (
-            <>
-              {beforeStop && <button onClick={undoStop}>رجّع العداد</button>}
-              <button className="go" onClick={() => setPaying(true)}>تم الدفع</button>
-            </>
-          )}
-        </motion.div>
-      )}
+        {!paid && (
+          <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
+            {live ? (
+              <button className="go" onClick={stop}>
+                وقّف العداد وحاسب
+              </button>
+            ) : (
+              <>
+                {beforeStop && <button onClick={undoStop}>رجّع العداد</button>}
+                <button className="go" onClick={() => setPaying(true)}>
+                  تم الدفع
+                </button>
+              </>
+            )}
+          </motion.div>
+        )}
       </AnimatePresence>
 
       <Sheets>
         {actual !== null && (
           <Dialog title="المحل حسب كام؟" onClose={() => setActual(null)}>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
-              setActual(null);
-            }}>
-              <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={session.orders.reduce((sum, o) => sum + o.price, 0)} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
+                setActual(null);
+              }}
+            >
+              <label>
+                التشيك كله بالطلبات (سيبه فاضي لحساب العداد)
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={session.orders.reduce((sum, o) => sum + o.price, 0)}
+                  step={1}
+                  value={actual}
+                  onChange={(e) => setActual(e.target.value)}
+                />
+              </label>
               <button>احفظ</button>
             </form>
           </Dialog>
@@ -170,12 +279,23 @@ export function Check() {
       <Sheets>
         {payTo !== null && (
           <Dialog title="التحويل على إيه؟" onClose={() => setPayTo(null)}>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
-              setPayTo(null);
-            }}>
-              <label>إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)<input dir="ltr" autoCapitalize="none" autoCorrect="off" value={payTo} onChange={(e) => setPayTo(e.target.value)} /></label>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
+                setPayTo(null);
+              }}
+            >
+              <label>
+                إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)
+                <input
+                  dir="ltr"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  value={payTo}
+                  onChange={(e) => setPayTo(e.target.value)}
+                />
+              </label>
               <button>احفظ</button>
             </form>
           </Dialog>
@@ -185,7 +305,9 @@ export function Check() {
       <Sheets>
         {deleting && (
           <Confirm
-            title="تمسح القعدة دي خالص؟" yes="امسح القعدة" onClose={() => setDeleting(false)}
+            title="تمسح القعدة دي خالص؟"
+            yes="امسح القعدة"
+            onClose={() => setDeleting(false)}
             onYes={() => {
               update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }));
             }}
@@ -203,14 +325,18 @@ export function Check() {
       <Sheets>
         {paying && (
           <Confirm
-            title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" tone="go" onClose={() => setPaying(false)}
-            onYes={() => { cue('paid'); updateSession(session.id, (s) => ({ ...s, status: 'paid' })); }}
+            title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده"
+            yes="أيوه، اتدفع"
+            tone="go"
+            onClose={() => setPaying(false)}
+            onYes={() => {
+              cue('paid');
+              updateSession(session.id, (s) => ({ ...s, status: 'paid' }));
+            }}
           />
         )}
       </Sheets>
-      <Sheets>
-        {receipt && <Receipt session={session} line={receipt} onClose={() => setReceipt(null)} />}
-      </Sheets>
+      <Sheets>{receipt && <Receipt session={session} line={receipt} onClose={() => setReceipt(null)} />}</Sheets>
     </>
   );
 }

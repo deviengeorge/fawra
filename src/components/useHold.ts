@@ -32,7 +32,9 @@ export function useHold() {
         timer.current = setTimeout(fire, HOLD_MS);
       },
       // a scrolling finger is not a hold
-      onPointerMove: (e: PointerEvent) => { if (Math.hypot(e.clientX - from.current.x, e.clientY - from.current.y) > 10) cancel(); },
+      onPointerMove: (e: PointerEvent) => {
+        if (Math.hypot(e.clientX - from.current.x, e.clientY - from.current.y) > 10) cancel();
+      },
       onPointerUp: cancel,
       onPointerLeave: cancel,
       onPointerCancel: cancel,

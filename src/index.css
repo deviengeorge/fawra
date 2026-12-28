@@ -36,217 +36,654 @@
 
   --animate-blink: blink 1.6s steps(2, start) infinite;
   --animate-wipe: wipe 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-  @keyframes blink { to { visibility: hidden; } }
-  @keyframes wipe { from { transform: translateX(100%); } }
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes wipe {
+    from {
+      transform: translateX(100%);
+    }
+  }
 }
 
 @layer base {
   /* keep scrolled-to and focused things clear of the match tabs and the bottom bars */
   /* app feel: a long press never selects text. Pull-to-refresh stays: it is how the app reloads */
-  html { scroll-padding-block: 4.5rem 11rem; }
-  body { @apply select-none; -webkit-touch-callout: none; }
-  input, textarea { @apply select-text; }
-  button, .button, nav a, summary { touch-action: manipulation; }
-  main { @apply mx-auto flex max-w-lg flex-col gap-3 px-4 pt-5 pb-52; }
-  h1 { @apply text-headline; }
-  h2 { @apply mt-4 flex items-baseline justify-between text-title; }
-  h2 small { @apply font-sans text-label font-normal text-soft; }
-  h3 { @apply text-lg; }
-
-  button, .button {
-    @apply inline-flex min-h-tap cursor-pointer items-center justify-center gap-2 rounded-btn bg-strap px-4 py-1.5 font-display text-lg font-bold text-ink;
-    transition: filter 0.15s, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  html {
+    scroll-padding-block: 4.5rem 11rem;
   }
-  button:hover:not(:disabled), .button:hover { filter: brightness(0.94); }
-  button:active:not(:disabled), .button:active { transform: scale(0.97); }
-  button:disabled { @apply cursor-default opacity-45; }
-  svg { @apply size-5 shrink-0; }
+  body {
+    @apply select-none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea {
+    @apply select-text;
+  }
+  button,
+  .button,
+  nav a,
+  summary {
+    touch-action: manipulation;
+  }
+  main {
+    @apply mx-auto flex max-w-lg flex-col gap-3 px-4 pt-5 pb-52;
+  }
+  h1 {
+    @apply text-headline;
+  }
+  h2 {
+    @apply mt-4 flex items-baseline justify-between text-title;
+  }
+  h2 small {
+    @apply font-sans text-label font-normal text-soft;
+  }
+  h3 {
+    @apply text-lg;
+  }
 
-  input { @apply w-full min-w-0 rounded-btn bg-strap px-3 py-2.5 text-ink caret-field; }
-  input::placeholder { @apply text-ink-soft; }
-  label { @apply flex flex-col gap-1.5 text-label; }
-  label em { @apply text-clock not-italic; }
-  form, fieldset { @apply flex flex-col gap-3; }
-  fieldset { @apply min-w-0 border-t-2 border-line pt-3; }
-  ul { @apply flex flex-col gap-2; }
+  button,
+  .button {
+    @apply inline-flex min-h-tap cursor-pointer items-center justify-center gap-2 rounded-btn bg-strap px-4 py-1.5 font-display text-lg font-bold text-ink;
+    transition:
+      filter 0.15s,
+      transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  button:hover:not(:disabled),
+  .button:hover {
+    filter: brightness(0.94);
+  }
+  button:active:not(:disabled),
+  .button:active {
+    transform: scale(0.97);
+  }
+  button:disabled {
+    @apply cursor-default opacity-45;
+  }
+  svg {
+    @apply size-5 shrink-0;
+  }
+
+  input {
+    @apply w-full min-w-0 rounded-btn bg-strap px-3 py-2.5 text-ink caret-field;
+  }
+  input::placeholder {
+    @apply text-ink-soft;
+  }
+  label {
+    @apply flex flex-col gap-1.5 text-label;
+  }
+  label em {
+    @apply text-clock not-italic;
+  }
+  form,
+  fieldset {
+    @apply flex flex-col gap-3;
+  }
+  fieldset {
+    @apply min-w-0 border-t-2 border-line pt-3;
+  }
+  ul {
+    @apply flex flex-col gap-2;
+  }
 }
 
 @layer components {
-  .ghost, .toggle { @apply bg-transparent text-fg ring-[1.5px] ring-line ring-inset; }
-  .toggle.on { @apply bg-clock text-ink ring-0; }
-  button.go { @apply min-h-tap-lg bg-clock text-xl; }
-  button.danger { @apply bg-live text-fg; }
-  button.small { @apply min-h-10 text-sm; }
-  button.icon { @apply size-tap flex-none rounded-full bg-fg/8 p-0 text-fg; }
-  button.icon.trash { @apply text-[#ff8a7f]; }
+  .ghost,
+  .toggle {
+    @apply bg-transparent text-fg ring-[1.5px] ring-line ring-inset;
+  }
+  .toggle.on {
+    @apply bg-clock text-ink ring-0;
+  }
+  button.go {
+    @apply min-h-tap-lg bg-clock text-xl;
+  }
+  button.danger {
+    @apply bg-live text-fg;
+  }
+  button.small {
+    @apply min-h-10 text-sm;
+  }
+  button.icon {
+    @apply size-tap flex-none rounded-full bg-fg/8 p-0 text-fg;
+  }
+  button.icon.trash {
+    @apply text-[#ff8a7f];
+  }
 
-  button.hold { @apply relative overflow-hidden; }
-  button.hold::after { content: ''; @apply absolute inset-x-0 bottom-0 h-1.5 origin-right scale-x-0 bg-fg; }
-  button.hold:active::after { @apply scale-x-100; transition: scale 0.5s linear; }
+  button.hold {
+    @apply relative overflow-hidden;
+  }
+  button.hold::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-1.5 origin-right scale-x-0 bg-fg;
+  }
+  button.hold:active::after {
+    @apply scale-x-100;
+    transition: scale 0.5s linear;
+  }
 
-  .muted { @apply text-label text-soft; }
-  .error { @apply font-bold text-clock; }
-  .stack { @apply flex flex-col gap-2; }
-  .row { @apply flex flex-row items-center justify-between gap-2; }
-  .confirm { @apply mt-2 flex gap-3; }
-  .confirm > button { @apply min-h-tap-lg flex-1; }
-  .items { @apply flex flex-wrap gap-2; }
-  .grid2 { @apply grid grid-cols-2 gap-2; }
-  .avatar { @apply inline-block size-9 flex-none; }
+  .muted {
+    @apply text-label text-soft;
+  }
+  .error {
+    @apply font-bold text-clock;
+  }
+  .stack {
+    @apply flex flex-col gap-2;
+  }
+  .row {
+    @apply flex flex-row items-center justify-between gap-2;
+  }
+  .confirm {
+    @apply mt-2 flex gap-3;
+  }
+  .confirm > button {
+    @apply min-h-tap-lg flex-1;
+  }
+  .items {
+    @apply flex flex-wrap gap-2;
+  }
+  .grid2 {
+    @apply grid grid-cols-2 gap-2;
+  }
+  .avatar {
+    @apply inline-block size-9 flex-none;
+  }
 
   /* name strap: the one list shape used everywhere */
-  .card { @apply flex min-h-16 flex-col items-stretch justify-start gap-2 rounded-card bg-strap p-4 text-start font-sans text-base font-normal text-ink; }
-  .card strong { @apply font-display text-title leading-snug font-extrabold wrap-anywhere; }
-  .card .meta { @apply text-label text-ink-soft; }
-  .card .ghost { @apply bg-ink/8 text-ink ring-0; }
+  .card {
+    @apply flex min-h-16 flex-col items-stretch justify-start gap-2 rounded-card bg-strap p-4 text-start font-sans text-base font-normal text-ink;
+  }
+  .card strong {
+    @apply font-display text-title leading-snug font-extrabold wrap-anywhere;
+  }
+  .card .meta {
+    @apply text-label text-ink-soft;
+  }
+  .card .ghost {
+    @apply bg-ink/8 text-ink ring-0;
+  }
 
-  .money { @apply flex-none rounded-btn bg-field px-3 font-display text-2xl font-extrabold text-fg tabular-nums; }
-  .clock { @apply font-display font-bold tabular-nums; }
-  .chips { @apply flex flex-wrap gap-2; }
-  .chips > span { @apply rounded-full bg-ink/8 px-3 py-0.5 text-label; }
-  .chips b { @apply font-display font-bold; }
+  .money {
+    @apply flex-none rounded-btn bg-field px-3 font-display text-2xl font-extrabold text-fg tabular-nums;
+  }
+  .clock {
+    @apply font-display font-bold tabular-nums;
+  }
+  .chips {
+    @apply flex flex-wrap gap-2;
+  }
+  .chips > span {
+    @apply rounded-full bg-ink/8 px-3 py-0.5 text-label;
+  }
+  .chips b {
+    @apply font-display font-bold;
+  }
 
   /* scorebug */
-  .bug { @apply flex min-h-18 items-stretch overflow-hidden rounded-card bg-strap text-ink; }
-  .bug > div { @apply flex min-w-0 flex-1 flex-col justify-center px-4 py-2; }
-  .bug h1 { @apply text-2xl wrap-anywhere; }
-  .bug > .time { @apply min-w-36 flex-none items-center bg-clock; }
-  .bug .clock, .widget .clock { @apply text-timer leading-none; }
-  .badge { @apply flex items-center gap-1.5 text-label text-ink-soft; }
-  .badge.single, .badge.multi { @apply font-bold text-live; }
-  .badge.single::before, .badge.multi::before { content: ''; @apply size-2.5 animate-blink rounded-full bg-live; }
-  .widget .badge { @apply text-ink; }
+  .bug {
+    @apply flex min-h-18 items-stretch overflow-hidden rounded-card bg-strap text-ink;
+  }
+  .bug > div {
+    @apply flex min-w-0 flex-1 flex-col justify-center px-4 py-2;
+  }
+  .bug h1 {
+    @apply text-2xl wrap-anywhere;
+  }
+  .bug > .time {
+    @apply min-w-36 flex-none items-center bg-clock;
+  }
+  .bug .clock,
+  .widget .clock {
+    @apply text-timer leading-none;
+  }
+  .badge {
+    @apply flex items-center gap-1.5 text-label text-ink-soft;
+  }
+  .badge.single,
+  .badge.multi {
+    @apply font-bold text-live;
+  }
+  .badge.single::before,
+  .badge.multi::before {
+    content: '';
+    @apply size-2.5 animate-blink rounded-full bg-live;
+  }
+  .widget .badge {
+    @apply text-ink;
+  }
 
   /* pitch and bench */
-  .pitch { @apply flex min-h-16 flex-col gap-0.5 rounded-card bg-deep p-1; }
-  .slot { @apply grid min-h-tap-lg place-items-center text-label text-soft; }
-  .bench { @apply flex flex-wrap gap-2; }
-  .player { @apply flex gap-1; }
-  .player > div { @apply min-w-0 flex-1; }
-  .bench .player { @apply max-w-full flex-[1_0_auto]; }
-  .bench .player:not(:has(.compact)) { @apply basis-full; }
-  .bench > .add { @apply flex-[1_0_100%]; }
-  .chip { @apply flex min-h-tap-lg w-full justify-start gap-2 px-3 text-start; }
-  .chip strong { @apply min-w-0 flex-1 text-xl leading-snug font-extrabold wrap-break-word; }
-  .chip small { @apply min-w-11 text-end text-lg font-extrabold tabular-nums; }
-  .chip.selected { clip-path: var(--cut); }
-  .chip:not(.selected) { @apply bg-transparent text-fg ring-[1.5px] ring-line ring-inset; }
-  .chip.selected small { @apply bg-field text-center text-fg; }
-  .chip.playing .clock { @apply bg-clock px-2 text-ink; }
-  .chip:not(.playing).selected { @apply bg-soft; }
-  .chip.add { @apply justify-center border-[1.5px] border-dashed border-line text-soft ring-0; }
-  .chip.compact { @apply gap-1.5 px-2; }
-  .chip.compact strong { @apply text-base; }
-  .chip.compact .avatar { @apply size-7; }
+  .pitch {
+    @apply flex min-h-16 flex-col gap-0.5 rounded-card bg-deep p-1;
+  }
+  .slot {
+    @apply grid min-h-tap-lg place-items-center text-label text-soft;
+  }
+  .bench {
+    @apply flex flex-wrap gap-2;
+  }
+  .player {
+    @apply flex gap-1;
+  }
+  .player > div {
+    @apply min-w-0 flex-1;
+  }
+  .bench .player {
+    @apply max-w-full flex-[1_0_auto];
+  }
+  .bench .player:not(:has(.compact)) {
+    @apply basis-full;
+  }
+  .bench > .add {
+    @apply flex-[1_0_100%];
+  }
+  .chip {
+    @apply flex min-h-tap-lg w-full justify-start gap-2 px-3 text-start;
+  }
+  .chip strong {
+    @apply min-w-0 flex-1 text-xl leading-snug font-extrabold wrap-break-word;
+  }
+  .chip small {
+    @apply min-w-11 text-end text-lg font-extrabold tabular-nums;
+  }
+  .chip.selected {
+    clip-path: var(--cut);
+  }
+  .chip:not(.selected) {
+    @apply bg-transparent text-fg ring-[1.5px] ring-line ring-inset;
+  }
+  .chip.selected small {
+    @apply bg-field text-center text-fg;
+  }
+  .chip.playing .clock {
+    @apply bg-clock px-2 text-ink;
+  }
+  .chip:not(.playing).selected {
+    @apply bg-soft;
+  }
+  .chip.add {
+    @apply justify-center border-[1.5px] border-dashed border-line text-soft ring-0;
+  }
+  .chip.compact {
+    @apply gap-1.5 px-2;
+  }
+  .chip.compact strong {
+    @apply text-base;
+  }
+  .chip.compact .avatar {
+    @apply size-7;
+  }
 
-  .sub, .subline { @apply inline-flex items-center gap-1 font-display text-sm font-bold; }
-  .sub.in, .subline.in svg { @apply text-[#0b5a2d]; }
-  .sub.out, .subline.out svg { @apply text-live; }
-  .chip:not(.selected) .sub.out { @apply bg-live px-1.5 text-fg; }
-  .subline { @apply animate-wipe self-stretch bg-strap px-5 py-2 text-lg text-ink; clip-path: var(--cut); }
+  .sub,
+  .subline {
+    @apply inline-flex items-center gap-1 font-display text-sm font-bold;
+  }
+  .sub.in,
+  .subline.in svg {
+    @apply text-[#0b5a2d];
+  }
+  .sub.out,
+  .subline.out svg {
+    @apply text-live;
+  }
+  .chip:not(.selected) .sub.out {
+    @apply bg-live px-1.5 text-fg;
+  }
+  .subline {
+    @apply animate-wipe self-stretch bg-strap px-5 py-2 text-lg text-ink;
+    clip-path: var(--cut);
+  }
 
   /* match screen: players or orders */
-  .kooz { @apply flex w-full justify-start text-start items-center gap-3 rounded-card bg-clock px-4 py-3 font-display text-title font-extrabold text-ink; animation: kooz-in 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-  .kooz small { @apply block text-label font-bold; }
-  .kooz .mug { @apply [&_svg]:size-10; transform-origin: 50% 100%; animation: kooz-wobble 1.2s ease-in-out 0.5s 2; }
-  @keyframes kooz-in { from { transform: translateY(-1.5rem) scale(0.8); } }
-  @keyframes kooz-wobble { 20% { transform: rotate(-22deg); } 40% { transform: rotate(18deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(5deg); } }
-  .kooz-stage { @apply flex flex-col items-center gap-2 overflow-hidden py-6 text-center font-display font-extrabold; }
-  .kooz-stage .mug { @apply text-clock [&_svg]:size-40; transform-origin: 50% 100%; animation: kooz-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), kooz-wobble 1.2s ease-in-out 0.8s 3; }
-  .kooz-stage b { @apply text-timer text-clock; animation: kooz-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s backwards; }
-  @keyframes kooz-drop { from { transform: translateY(-60vh) rotate(-200deg); } }
-  @keyframes kooz-pop { from { transform: scale(0); } }
-  @media (prefers-reduced-motion: reduce) { .kooz, .kooz .mug, .kooz-stage .mug, .kooz-stage b { animation: none; } }
-  .tabs { @apply sticky top-0 z-2 -mx-4 flex gap-2 bg-field px-4 py-2; }
-  .tabs button { @apply min-h-11 min-w-0 flex-1 gap-1.5 bg-deep px-1 text-base whitespace-nowrap text-fg; }
-  .tabs bdi { @apply rounded-full bg-fg/10 px-2 text-label; }
-  .tabs button[aria-pressed='true'] { @apply bg-fg text-field; }
+  .kooz {
+    @apply flex w-full justify-start text-start items-center gap-3 rounded-card bg-clock px-4 py-3 font-display text-title font-extrabold text-ink;
+    animation: kooz-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .kooz small {
+    @apply block text-label font-bold;
+  }
+  .kooz .mug {
+    @apply [&_svg]:size-10;
+    transform-origin: 50% 100%;
+    animation: kooz-wobble 1.2s ease-in-out 0.5s 2;
+  }
+  @keyframes kooz-in {
+    from {
+      transform: translateY(-1.5rem) scale(0.8);
+    }
+  }
+  @keyframes kooz-wobble {
+    20% {
+      transform: rotate(-22deg);
+    }
+    40% {
+      transform: rotate(18deg);
+    }
+    60% {
+      transform: rotate(-10deg);
+    }
+    80% {
+      transform: rotate(5deg);
+    }
+  }
+  .kooz-stage {
+    @apply flex flex-col items-center gap-2 overflow-hidden py-6 text-center font-display font-extrabold;
+  }
+  .kooz-stage .mug {
+    @apply text-clock [&_svg]:size-40;
+    transform-origin: 50% 100%;
+    animation:
+      kooz-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+      kooz-wobble 1.2s ease-in-out 0.8s 3;
+  }
+  .kooz-stage b {
+    @apply text-timer text-clock;
+    animation: kooz-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s backwards;
+  }
+  @keyframes kooz-drop {
+    from {
+      transform: translateY(-60vh) rotate(-200deg);
+    }
+  }
+  @keyframes kooz-pop {
+    from {
+      transform: scale(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kooz,
+    .kooz .mug,
+    .kooz-stage .mug,
+    .kooz-stage b {
+      animation: none;
+    }
+  }
+  .tabs {
+    @apply sticky top-0 z-2 -mx-4 flex gap-2 bg-field px-4 py-2;
+  }
+  .tabs button {
+    @apply min-h-11 min-w-0 flex-1 gap-1.5 bg-deep px-1 text-base whitespace-nowrap text-fg;
+  }
+  .tabs bdi {
+    @apply rounded-full bg-fg/10 px-2 text-label;
+  }
+  .tabs button[aria-pressed='true'] {
+    @apply bg-fg text-field;
+  }
 
   /* check: scoreboard, then one card per player */
-  .totals { @apply grid grid-cols-2 gap-px overflow-hidden rounded-card bg-line text-center; }
-  .totals > div { @apply flex flex-col items-center bg-deep p-3; }
-  .totals > .wide { @apply col-span-2 flex-row justify-between px-4; }
-  .totals span { @apply text-label text-soft; }
-  .totals b { @apply font-display text-3xl font-extrabold text-fg tabular-nums; }
-  .card.stat.paid { @apply bg-soft; }
-  .card.stat.paid .meta { @apply text-ink; }
-  .card.stat.zero { @apply bg-deep text-soft; }
-  .card.stat.zero .meta, .card.stat.zero .chips > span { @apply text-soft; }
-  .card.stat.zero .money { @apply bg-transparent text-soft; }
-  .stat summary { @apply min-h-tap cursor-pointer list-none items-center; }
-  .stat summary::-webkit-details-marker { display: none; }
-  .stat summary svg { @apply size-5 shrink-0 -rotate-90; }
-  .stat details[open] summary svg { @apply rotate-90; }
-  .acts { @apply flex gap-2; }
-  .acts > * { @apply min-h-tap flex-1 gap-1.5 px-2 text-base whitespace-nowrap; }
-  .card > .toggle.on { @apply bg-field text-fg; }
-  a.button.fill { @apply bg-field text-fg; }
+  .totals {
+    @apply grid grid-cols-2 gap-px overflow-hidden rounded-card bg-line text-center;
+  }
+  .totals > div {
+    @apply flex flex-col items-center bg-deep p-3;
+  }
+  .totals > .wide {
+    @apply col-span-2 flex-row justify-between px-4;
+  }
+  .totals span {
+    @apply text-label text-soft;
+  }
+  .totals b {
+    @apply font-display text-3xl font-extrabold text-fg tabular-nums;
+  }
+  .card.stat.paid {
+    @apply bg-soft;
+  }
+  .card.stat.paid .meta {
+    @apply text-ink;
+  }
+  .card.stat.zero {
+    @apply bg-deep text-soft;
+  }
+  .card.stat.zero .meta,
+  .card.stat.zero .chips > span {
+    @apply text-soft;
+  }
+  .card.stat.zero .money {
+    @apply bg-transparent text-soft;
+  }
+  .stat summary {
+    @apply min-h-tap cursor-pointer list-none items-center;
+  }
+  .stat summary::-webkit-details-marker {
+    display: none;
+  }
+  .stat summary svg {
+    @apply size-5 shrink-0 -rotate-90;
+  }
+  .stat details[open] summary svg {
+    @apply rotate-90;
+  }
+  .acts {
+    @apply flex gap-2;
+  }
+  .acts > * {
+    @apply min-h-tap flex-1 gap-1.5 px-2 text-base whitespace-nowrap;
+  }
+  .card > .toggle.on {
+    @apply bg-field text-fg;
+  }
+  a.button.fill {
+    @apply bg-field text-fg;
+  }
 
   /* thumb bar above the nav */
-  .actions { @apply fixed inset-x-0 z-2 flex justify-center gap-2 bg-field px-4 py-2.5; bottom: calc(4rem + env(safe-area-inset-bottom)); }
-  .actions:has(.hint) { @apply flex-wrap; }
-  .actions .hint { @apply basis-full text-center text-label font-bold text-clock; }
-  .actions button { @apply max-w-88 flex-1; }
-  .actions .danger { @apply min-h-tap-lg; }
-  .actions .danger:not(:only-child) { @apply flex-none; }
+  .actions {
+    @apply fixed inset-x-0 z-2 flex justify-center gap-2 bg-field px-4 py-2.5;
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+  .actions:has(.hint) {
+    @apply flex-wrap;
+  }
+  .actions .hint {
+    @apply basis-full text-center text-label font-bold text-clock;
+  }
+  .actions button {
+    @apply max-w-88 flex-1;
+  }
+  .actions .danger {
+    @apply min-h-tap-lg;
+  }
+  .actions .danger:not(:only-child) {
+    @apply flex-none;
+  }
 
-  nav { @apply fixed inset-x-0 bottom-0 z-3 flex bg-deep; padding-inline: max(0.5rem, (100% - 32rem) / 2); padding-block-end: env(safe-area-inset-bottom); }
-  nav a { @apply relative my-1.5 flex min-h-13 flex-1 flex-col items-center justify-center gap-0.5 rounded-btn text-xs text-soft; }
-  nav a svg { @apply size-6; }
-  nav a.active { @apply font-bold text-ink; }
-  nav .pill { @apply absolute inset-0 -z-1 rounded-btn bg-clock; }
+  nav {
+    @apply fixed inset-x-0 bottom-0 z-3 flex bg-deep;
+    padding-inline: max(0.5rem, (100% - 32rem) / 2);
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  nav a {
+    @apply relative my-1.5 flex min-h-13 flex-1 flex-col items-center justify-center gap-0.5 rounded-btn text-xs text-soft;
+  }
+  nav a svg {
+    @apply size-6;
+  }
+  nav a.active {
+    @apply font-bold text-ink;
+  }
+  nav .pill {
+    @apply absolute inset-0 -z-1 rounded-btn bg-clock;
+  }
 
   /* bottom sheet */
-  .backdrop { @apply fixed inset-0 z-10; background: rgb(2 9 6 / 0.8); }
-  .sheet { @apply fixed inset-x-0 bottom-0 z-11 mx-auto flex max-h-[88dvh] w-full max-w-lg flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-card bg-field px-5 pt-3 text-fg; padding-block-end: calc(1.25rem + env(safe-area-inset-bottom)); }
-  .sheet > * { @apply shrink-0; }
-  .sheet::before { content: ''; @apply h-1 w-11 self-center rounded-full bg-line; }
-  .sheet-head { @apply flex items-center justify-between gap-3; }
-  .sheet h2 { @apply m-0 text-2xl; }
+  .backdrop {
+    @apply fixed inset-0 z-10;
+    background: rgb(2 9 6 / 0.8);
+  }
+  .sheet {
+    @apply fixed inset-x-0 bottom-0 z-11 mx-auto flex max-h-[88dvh] w-full max-w-lg flex-col gap-3 overflow-y-auto overscroll-contain rounded-t-card bg-field px-5 pt-3 text-fg;
+    padding-block-end: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+  .sheet > * {
+    @apply shrink-0;
+  }
+  .sheet::before {
+    content: '';
+    @apply h-1 w-11 self-center rounded-full bg-line;
+  }
+  .sheet-head {
+    @apply flex items-center justify-between gap-3;
+  }
+  .sheet h2 {
+    @apply m-0 text-2xl;
+  }
   /* a fixed frame; the whole receipt always fits inside it, total included */
-  .receipt-frame { @apply mx-auto max-h-[45dvh] w-full max-w-90 shrink-0; container-type: size; }
+  .receipt-frame {
+    @apply mx-auto max-h-[45dvh] w-full max-w-90 shrink-0;
+    container-type: size;
+  }
   /* the pale block is the placeholder, at the picture's exact shape */
-  .receipt { @apply mx-auto overflow-hidden rounded-btn bg-strap ring-1 ring-line; }
-  .receipt:not(:has(img)) { @apply animate-pulse; }
-  .receipt img { @apply block size-full; }
+  .receipt {
+    @apply mx-auto overflow-hidden rounded-btn bg-strap ring-1 ring-line;
+  }
+  .receipt:not(:has(img)) {
+    @apply animate-pulse;
+  }
+  .receipt img {
+    @apply block size-full;
+  }
 
   /* home */
-  .appbar { @apply flex items-center justify-between; }
-  .appbar a, .appbar button { @apply grid size-tap place-items-center rounded-card bg-deep p-0 text-fg; }
-  .appbar button[aria-pressed='false'] { @apply text-soft; }
-  .appbar svg { @apply size-6; }
-  .carousel { @apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4; scrollbar-width: none; }
-  .carousel > .card { @apply flex-[0_0_85%] snap-start; }
-  .carousel > .card:only-child { @apply basis-full; }
-  .card.fixture { @apply grid grid-cols-[1fr_auto] gap-x-3; }
-  .card.fixture strong { @apply text-3xl; }
-  .card.fixture .kickoff { @apply col-start-2 row-span-2 row-start-1 flex flex-col items-center justify-center font-display font-extrabold; }
-  .kickoff svg { @apply size-9; }
-  .card.big { @apply bg-clock py-5; }
-  .card.big strong { @apply text-3xl; }
-  .card.next { @apply flex-row items-center justify-between; }
-  .tiles { @apply grid auto-cols-fr grid-flow-col gap-3; }
-  .tiles strong { @apply flex items-center gap-2 text-2xl; }
+  .appbar {
+    @apply flex items-center justify-between;
+  }
+  .appbar a,
+  .appbar button {
+    @apply grid size-tap place-items-center rounded-card bg-deep p-0 text-fg;
+  }
+  .appbar button[aria-pressed='false'] {
+    @apply text-soft;
+  }
+  .appbar svg {
+    @apply size-6;
+  }
+  .carousel {
+    @apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4;
+    scrollbar-width: none;
+  }
+  .carousel > .card {
+    @apply flex-[0_0_85%] snap-start;
+  }
+  .carousel > .card:only-child {
+    @apply basis-full;
+  }
+  .card.fixture {
+    @apply grid grid-cols-[1fr_auto] gap-x-3;
+  }
+  .card.fixture strong {
+    @apply text-3xl;
+  }
+  .card.fixture .kickoff {
+    @apply col-start-2 row-span-2 row-start-1 flex flex-col items-center justify-center font-display font-extrabold;
+  }
+  .kickoff svg {
+    @apply size-9;
+  }
+  .card.big {
+    @apply bg-clock py-5;
+  }
+  .card.big strong {
+    @apply text-3xl;
+  }
+  .card.next {
+    @apply flex-row items-center justify-between;
+  }
+  .tiles {
+    @apply grid auto-cols-fr grid-flow-col gap-3;
+  }
+  .tiles strong {
+    @apply flex items-center gap-2 text-2xl;
+  }
 
   /* match-day effects: each runs once, when its thing appears or its key changes */
-  .player > div { animation: fx-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
-  .bump { display: inline-block; animation: fx-bump 0.3s ease-out; }
-  .match strong { animation: fx-bounce 0.7s ease-out; }
-  .stamp { display: inline-block; animation: fx-stamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
-  .urgent .sheet-head { animation: fx-shake 0.45s ease-in-out 0.25s 2; }
-  .flash { @apply pointer-events-none fixed inset-0 z-20 bg-clock/35; }
-  @keyframes fx-pop { from { transform: scale(0.85); } }
-  @keyframes fx-bump { 40% { transform: scale(1.45); } }
-  @keyframes fx-bounce { 30% { transform: translateY(-0.5rem); } 55% { transform: translateY(0); } 75% { transform: translateY(-0.2rem); } }
-  @keyframes fx-stamp { from { transform: scale(2.8) rotate(-25deg); } }
-  @keyframes fx-shake { 20%, 60% { transform: translateX(-0.5rem); } 40%, 80% { transform: translateX(0.5rem); } }
+  .player > div {
+    animation: fx-pop 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .bump {
+    display: inline-block;
+    animation: fx-bump 0.3s ease-out;
+  }
+  .match strong {
+    animation: fx-bounce 0.7s ease-out;
+  }
+  .stamp {
+    display: inline-block;
+    animation: fx-stamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  .urgent .sheet-head {
+    animation: fx-shake 0.45s ease-in-out 0.25s 2;
+  }
+  .flash {
+    @apply pointer-events-none fixed inset-0 z-20 bg-clock/35;
+  }
+  @keyframes fx-pop {
+    from {
+      transform: scale(0.85);
+    }
+  }
+  @keyframes fx-bump {
+    40% {
+      transform: scale(1.45);
+    }
+  }
+  @keyframes fx-bounce {
+    30% {
+      transform: translateY(-0.5rem);
+    }
+    55% {
+      transform: translateY(0);
+    }
+    75% {
+      transform: translateY(-0.2rem);
+    }
+  }
+  @keyframes fx-stamp {
+    from {
+      transform: scale(2.8) rotate(-25deg);
+    }
+  }
+  @keyframes fx-shake {
+    20%,
+    60% {
+      transform: translateX(-0.5rem);
+    }
+    40%,
+    80% {
+      transform: translateX(0.5rem);
+    }
+  }
 
-  .file { @apply relative min-h-tap cursor-pointer items-center justify-center rounded-btn font-display text-lg font-bold ring-[1.5px] ring-line ring-inset; }
-  .file input { @apply absolute inset-0 cursor-pointer opacity-0; }
-  .file:focus-within { @apply outline-3 outline-offset-2 outline-clock; }
+  .file {
+    @apply relative min-h-tap cursor-pointer items-center justify-center rounded-btn font-display text-lg font-bold ring-[1.5px] ring-line ring-inset;
+  }
+  .file input {
+    @apply absolute inset-0 cursor-pointer opacity-0;
+  }
+  .file:focus-within {
+    @apply outline-3 outline-offset-2 outline-clock;
+  }
 
-  .card:focus-visible, .chip:focus-visible, button.go:focus-visible { outline: 3px solid var(--field); outline-offset: -6px; }
-  .chip:not(.selected):focus-visible { outline-color: var(--clock); }
+  .card:focus-visible,
+  .chip:focus-visible,
+  button.go:focus-visible {
+    outline: 3px solid var(--field);
+    outline-offset: -6px;
+  }
+  .chip:not(.selected):focus-visible {
+    outline-color: var(--clock);
+  }
 }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

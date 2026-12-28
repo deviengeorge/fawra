@@ -5,9 +5,14 @@ import type { Session } from './types';
 
 it('lists only players who owe, then the total', () => {
   const s: Session = {
-    id: 's', status: 'open', createdAt: 0,
+    id: 's',
+    status: 'open',
+    createdAt: 0,
     room: { id: 'r', name: 'أرينا', singlePrice: 60, multiPrice: 90, items: [] },
-    players: [{ id: 'a', name: 'علي' }, { id: 'b', name: 'عمر' }],
+    players: [
+      { id: 'a', name: 'علي' },
+      { id: 'b', name: 'عمر' },
+    ],
     periods: [{ id: 'p', start: 0, end: 3_600_000, playerIds: ['a'] }],
     orders: [],
   };
@@ -17,9 +22,15 @@ it('lists only players who owe, then the total', () => {
 it('tells a player who they played with, when and for how long', () => {
   const m = 60_000;
   const s: Session = {
-    id: 's', status: 'open', createdAt: 0,
+    id: 's',
+    status: 'open',
+    createdAt: 0,
     room: { id: 'r', name: 'أرينا', singlePrice: 60, multiPrice: 90, items: [] },
-    players: [{ id: 'd', name: 'ديفين' }, { id: 'b', name: 'بيشوي' }, { id: 'r', name: 'روماني' }],
+    players: [
+      { id: 'd', name: 'ديفين' },
+      { id: 'b', name: 'بيشوي' },
+      { id: 'r', name: 'روماني' },
+    ],
     periods: [
       { id: '1', start: 0, end: 10 * m, playerIds: ['d', 'b'] },
       { id: '2', start: 10 * m, end: 20 * m, playerIds: ['b', 'd'] }, // same pair goes on: one stretch
@@ -40,7 +51,9 @@ it('tells a player who they played with, when and for how long', () => {
 
 it('starts every line right to left, even with Latin names', () => {
   const s: Session = {
-    id: 's', status: 'open', createdAt: 0,
+    id: 's',
+    status: 'open',
+    createdAt: 0,
     room: { id: 'r', name: 'Arena', singlePrice: 60, multiPrice: 90, items: [] },
     players: [{ id: 'd', name: 'Devien' }],
     periods: [{ id: '1', start: 0, end: 60_000, playerIds: ['d'] }],

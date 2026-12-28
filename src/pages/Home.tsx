@@ -30,8 +30,13 @@ export function Home() {
 
   const start = (room: Room) => {
     const session = {
-      id: uid(), room: structuredClone(room), players: [], periods: [], orders: [],
-      status: 'open' as const, createdAt: Date.now(),
+      id: uid(),
+      room: structuredClone(room),
+      players: [],
+      periods: [],
+      orders: [],
+      status: 'open' as const,
+      createdAt: Date.now(),
     };
     update((d) => ({ ...d, sessions: [...d.sessions, session] }));
     navigate('/session');
@@ -40,10 +45,17 @@ export function Home() {
   return (
     <>
       <header className="appbar">
-        <h1 className="flex items-center gap-3"><img className="size-12 rounded-btn ring-1 ring-line" src="/icon.svg" alt="" />فورة</h1>
+        <h1 className="flex items-center gap-3">
+          <img className="size-12 rounded-btn ring-1 ring-line" src="/icon.svg" alt="" />
+          فورة
+        </h1>
         <div className="flex gap-2">
-          <button aria-label="الصوت والاهتزاز" aria-pressed={!muted} onClick={toggleSound}><Icon name={muted ? 'mute' : 'sound'} /></button>
-          <Link to="/settings" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
+          <button aria-label="الصوت والاهتزاز" aria-pressed={!muted} onClick={toggleSound}>
+            <Icon name={muted ? 'mute' : 'sound'} />
+          </button>
+          <Link to="/settings" aria-label="احفظ نسخة">
+            <Icon name="backup" />
+          </Link>
         </div>
       </header>
       <p className="muted">كل واحد يدفع على قد ما لعب.</p>
@@ -52,24 +64,46 @@ export function Home() {
       ) : (
         <>
           <h2>إنتو في أنهي روم؟</h2>
-          {data.rooms.length === 0 && <Link className="card next" to="/rooms">ضيف أول روم <Icon name="next" /></Link>}
+          {data.rooms.length === 0 && (
+            <Link className="card next" to="/rooms">
+              ضيف أول روم <Icon name="next" />
+            </Link>
+          )}
           <div className="carousel">
             {data.rooms.map((room) => (
-              <button key={room.id} className="card fixture" onClick={() => start(room)} {...hold(() => navigate('/rooms', { state: { edit: room.id } }))}>
+              <button
+                key={room.id}
+                className="card fixture"
+                onClick={() => start(room)}
+                {...hold(() => navigate('/rooms', { state: { edit: room.id } }))}
+              >
                 <strong>{room.name}</strong>
                 <span className="chips col-start-1">
-                  <span>سنجل <b>{room.singlePrice} ج</b></span>
-                  <span>مالتي <b>{room.multiPrice} ج</b></span>
+                  <span>
+                    سنجل <b>{room.singlePrice} ج</b>
+                  </span>
+                  <span>
+                    مالتي <b>{room.multiPrice} ج</b>
+                  </span>
                 </span>
-                <span className="kickoff"><Icon name="kickoff" />ابدأ</span>
+                <span className="kickoff">
+                  <Icon name="kickoff" />
+                  ابدأ
+                </span>
               </button>
             ))}
           </div>
         </>
       )}
-      {owed > 0 && <Link className="card next mt-2" to="/history">لسه ما اتدفعش: {owed} ج <Icon name="next" /></Link>}
+      {owed > 0 && (
+        <Link className="card next mt-2" to="/history">
+          لسه ما اتدفعش: {owed} ج <Icon name="next" />
+        </Link>
+      )}
       {needsBackup(data.sessions, Number(localStorage.getItem(BACKUP_KEY))) && (
-        <Link className="card next mt-2" to="/settings">القعدات دي على الموبايل ده بس، احفظ نسخة <Icon name="next" /></Link>
+        <Link className="card next mt-2" to="/settings">
+          القعدات دي على الموبايل ده بس، احفظ نسخة <Icon name="next" />
+        </Link>
       )}
       {stats && (
         <div className="tiles mt-2">
@@ -80,7 +114,9 @@ export function Home() {
           {stats.top && (
             <Link className="card" to="/players">
               <span className="meta">أكتر واحد لعب</span>
-              <strong><Avatar id={stats.top.id} /> {stats.top.name}</strong>
+              <strong>
+                <Avatar id={stats.top.id} /> {stats.top.name}
+              </strong>
             </Link>
           )}
         </div>
@@ -103,10 +139,18 @@ function LiveWidget({ session }: { session: Session }) {
         <Clock ms={bill.roomSingleMs + bill.roomMultiMs} />
       </div>
       <div className="row">
-        <span className="flex gap-1">{ids.map((id) => <Avatar key={id} id={id} />)}</span>
+        <span className="flex gap-1">
+          {ids.map((id) => (
+            <Avatar key={id} id={id} />
+          ))}
+        </span>
         <b className="money">{bill.roomCheck} ج</b>
       </div>
-      <span>{!ids.length && session.periods.length > 0 ? 'العداد واقف، حاسبوا أو كمّلوا' : `${forgotten(session.periods, now) ? 'نسيتوا العداد؟ ' : ''}كمّل الماتش`}</span>
+      <span>
+        {!ids.length && session.periods.length > 0
+          ? 'العداد واقف، حاسبوا أو كمّلوا'
+          : `${forgotten(session.periods, now) ? 'نسيتوا العداد؟ ' : ''}كمّل الماتش`}
+      </span>
     </Link>
   );
 }

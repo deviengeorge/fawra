@@ -4,9 +4,15 @@ import type { Session } from './types';
 
 const HOUR = 3_600_000;
 const session = (createdAt: number, ids: string[], hours: number, status: Session['status'] = 'paid'): Session => ({
-  id: String(createdAt), createdAt, status, orders: [],
+  id: String(createdAt),
+  createdAt,
+  status,
+  orders: [],
   room: { id: 'r', name: 'r', singlePrice: 60, multiPrice: 90, items: [] },
-  players: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }],
+  players: [
+    { id: 'a', name: 'A' },
+    { id: 'b', name: 'B' },
+  ],
   periods: [{ id: 'p', start: 0, end: hours * HOUR, playerIds: ids }],
 });
 
@@ -22,7 +28,9 @@ test('month spend and most played player', () => {
 });
 
 it('asks for a backup after three paid sessions since the last one', () => {
-  const paid = [1, 2, 3].map((createdAt) => ({ status: 'paid', createdAt }) as Parameters<typeof needsBackup>[0][number]);
+  const paid = [1, 2, 3].map(
+    (createdAt) => ({ status: 'paid', createdAt }) as Parameters<typeof needsBackup>[0][number],
+  );
   expect(needsBackup(paid, 0)).toBe(true);
   expect(needsBackup(paid, 1)).toBe(false);
 });

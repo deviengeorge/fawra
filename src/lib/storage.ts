@@ -7,10 +7,16 @@ type Check = (v: unknown) => boolean;
 const str: Check = (v) => typeof v === 'string';
 const money: Check = (v) => Number.isInteger(v) && (v as number) >= 0;
 const time: Check = (v) => Number.isInteger(v);
-const list = (c: Check): Check => (v) => Array.isArray(v) && v.every(c);
-const obj = (shape: Record<string, Check>): Check => (v) =>
-  typeof v === 'object' && v !== null &&
-  Object.entries(shape).every(([k, c]) => c((v as Record<string, unknown>)[k]));
+const list =
+  (c: Check): Check =>
+  (v) =>
+    Array.isArray(v) && v.every(c);
+const obj =
+  (shape: Record<string, Check>): Check =>
+  (v) =>
+    typeof v === 'object' &&
+    v !== null &&
+    Object.entries(shape).every(([k, c]) => c((v as Record<string, unknown>)[k]));
 
 const player = obj({ id: str, name: str, phone: (v) => v === undefined || str(v) });
 const item = obj({ id: str, name: str, price: money });

@@ -15,9 +15,7 @@ const sameIds = (a: string[], b: string[]) => a.length === b.length && a.every((
 export function apply(periods: Period[], playerIds: string[], now: number): Period[] {
   const current = running(periods);
   if (sameIds(current?.playerIds ?? [], playerIds)) return periods;
-  const closed = periods
-    .map((p) => (p.end === null ? { ...p, end: now } : p))
-    .filter((p) => p.end! > p.start);
+  const closed = periods.map((p) => (p.end === null ? { ...p, end: now } : p)).filter((p) => p.end! > p.start);
   return playerIds.length
     ? [...closed, { id: uid(), start: now, end: null, playerIds: playerIds.slice(0, 4) }]
     : closed;

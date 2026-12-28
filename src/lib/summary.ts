@@ -27,8 +27,7 @@ export function timeline(session: Session, playerId: string, now: number) {
     if (last && last.end === next.start && last.mode === next.mode && last.others.join() === next.others.join()) {
       last.end = next.end;
       last.price += next.price;
-    }
-    else out.push(next);
+    } else out.push(next);
   }
   return out;
 }
@@ -50,7 +49,11 @@ const detail = (l: BillLine, time = true) => {
 };
 
 // chat apps take a line's direction from its first letter: the mark keeps Latin names and digits from flipping it
-const rtl = (lines: string[]) => lines.filter(Boolean).map((l) => `\u200F${l}`).join('\n');
+const rtl = (lines: string[]) =>
+  lines
+    .filter(Boolean)
+    .map((l) => `\u200F${l}`)
+    .join('\n');
 
 const transfer = (payTo?: string) => (payTo ? `حوّل على: ${payTo}` : '');
 
@@ -58,7 +61,9 @@ const transfer = (payTo?: string) => (payTo ? `حوّل على: ${payTo}` : '');
 export const summaryText = (session: Session, bill: Bill, payTo?: string) =>
   rtl([
     `فورة · ${session.room.name}`,
-    ...bill.lines.filter((l) => l.total > 0).map((l) => `${l.name}: ${l.total} ج (${detail(l)})${session.paidIds?.includes(l.id) ? ' ✓ دفع' : ''}`),
+    ...bill.lines
+      .filter((l) => l.total > 0)
+      .map((l) => `${l.name}: ${l.total} ج (${detail(l)})${session.paidIds?.includes(l.id) ? ' ✓ دفع' : ''}`),
     `الإجمالي: ${bill.collected} ج`,
     transfer(payTo),
   ]);
@@ -71,7 +76,9 @@ export const playerText = (session: Session, line: BillLine, live: boolean, deta
     // the stretches carry the time, so only the orders are left to list
     detailed ? (line.items.length ? `طلبات: ${detail(line, false)}` : '') : detail(line),
     ...(detailed
-      ? timeline(session, line.id, Date.now()).map((s) => `من ${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`)
+      ? timeline(session, line.id, Date.now()).map(
+          (s) => `من ${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`,
+        )
       : []),
     transfer(payTo),
   ]);

@@ -21,7 +21,9 @@ const NAV = [
 export function Layout() {
   const location = useLocation();
   // a new screen starts at its top, not where the last one was scrolled to
-  useLayoutEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
   return (
     <MotionConfig reducedMotion="user">
       {/* enter animation only: AnimatePresence exit got stuck on the old page */}
@@ -42,7 +44,13 @@ export function Layout() {
           <NavLink key={to} to={to} end>
             {({ isActive }) => (
               <>
-                {isActive && <motion.span className="pill" layoutId="nav-pill" transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }} />}
+                {isActive && (
+                  <motion.span
+                    className="pill"
+                    layoutId="nav-pill"
+                    transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+                  />
+                )}
                 <Icon name={icon} />
                 {label}
               </>

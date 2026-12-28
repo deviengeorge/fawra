@@ -56,16 +56,28 @@ export function Settings() {
 
       <h2>الصوت</h2>
       <button className="ghost" aria-pressed={!muted} onClick={toggleSound}>
-        <Icon name={muted ? 'mute' : 'sound'} />{muted ? 'الصوت والاهتزاز مقفولين' : 'الصوت والاهتزاز شغالين'}
+        <Icon name={muted ? 'mute' : 'sound'} />
+        {muted ? 'الصوت والاهتزاز مقفولين' : 'الصوت والاهتزاز شغالين'}
       </button>
 
       <h2>التحويل</h2>
-      <form onSubmit={(e) => {
-        e.preventDefault();
-        update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
-        setMessage('الرقم اتحفظ');
-      }}>
-        <label>إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)<input dir="ltr" autoCapitalize="none" autoCorrect="off" value={payTo} onChange={(e) => setPayTo(e.target.value)} /></label>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
+          setMessage('الرقم اتحفظ');
+        }}
+      >
+        <label>
+          إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)
+          <input
+            dir="ltr"
+            autoCapitalize="none"
+            autoCorrect="off"
+            value={payTo}
+            onChange={(e) => setPayTo(e.target.value)}
+          />
+        </label>
         <button>احفظ الرقم</button>
       </form>
 
@@ -73,16 +85,29 @@ export function Settings() {
       <p className="muted">كل البيانات على الموبايل ده بس. احفظ نسخة كل فترة.</p>
       {/* .txt: phone share sheets refuse .json */}
       <button onClick={save}>احفظ نسخة</button>
-      <label className="file">استرجع نسخة<input type="file" accept=".txt,.json" onChange={pick} /></label>
+      <label className="file">
+        استرجع نسخة
+        <input type="file" accept=".txt,.json" onChange={pick} />
+      </label>
 
       <h2>مسح البيانات</h2>
-      <button className="danger" onClick={() => setErasing(true)}><Icon name="trash" />امسح كل البيانات</button>
+      <button className="danger" onClick={() => setErasing(true)}>
+        <Icon name="trash" />
+        امسح كل البيانات
+      </button>
 
       <Sheets>
         {incoming && (
           <Confirm
-            title="ده هيمسح كل البيانات الحالية" yes="استرجع" onClose={() => setIncoming(null)}
-            onYes={() => { update(() => incoming); setPayTo(incoming.payTo ?? ''); backedUp(); setMessage('البيانات رجعت'); }}
+            title="ده هيمسح كل البيانات الحالية"
+            yes="استرجع"
+            onClose={() => setIncoming(null)}
+            onYes={() => {
+              update(() => incoming);
+              setPayTo(incoming.payTo ?? '');
+              backedUp();
+              setMessage('البيانات رجعت');
+            }}
           />
         )}
       </Sheets>
@@ -92,7 +117,9 @@ export function Settings() {
             <p>الزباين والرومات والسجل هيتمسحوا، ومش هيرجعوا من غير نسخة.</p>
             <div className="confirm">
               <button onClick={save}>احفظ نسخة الأول</button>
-              <button className="danger" onClick={erase}>امسح كل حاجة</button>
+              <button className="danger" onClick={erase}>
+                امسح كل حاجة
+              </button>
             </div>
           </Dialog>
         )}

@@ -1,327 +1,327 @@
 {
- "schemaVersion": 2,
- "generatedAt": "2026-12-27T20:01:03+00:00",
- "title": "Design System: فورة",
- "extensions": {
-  "colorMeta": {
-   "field": {
-    "role": "primary",
-    "displayName": "Broadcast night pitch green",
-    "canonical": "#10261c",
-    "tonalRamp": [
-     "oklch(15% 0.021 162.8)",
-     "oklch(26% 0.027 162.8)",
-     "oklch(37% 0.034 162.8)",
-     "oklch(49% 0.038 162.8)",
-     "oklch(61% 0.038 162.8)",
-     "oklch(73% 0.031 162.8)",
-     "oklch(84% 0.022 162.8)",
-     "oklch(95% 0.010 162.8)"
-    ]
-   },
-   "field-deep": {
-    "role": "neutral",
-    "displayName": "Deep night pitch green",
-    "canonical": "#0a1a13",
-    "tonalRamp": [
-     "oklch(15% 0.016 164.0)",
-     "oklch(26% 0.021 164.0)",
-     "oklch(37% 0.026 164.0)",
-     "oklch(49% 0.029 164.0)",
-     "oklch(61% 0.029 164.0)",
-     "oklch(73% 0.024 164.0)",
-     "oklch(84% 0.017 164.0)",
-     "oklch(95% 0.008 164.0)"
-    ]
-   },
-   "field-line": {
-    "role": "neutral",
-    "displayName": "Pitch Line",
-    "canonical": "#3d6650",
-    "tonalRamp": [
-     "oklch(15% 0.035 159.6)",
-     "oklch(26% 0.047 159.6)",
-     "oklch(37% 0.059 159.6)",
-     "oklch(49% 0.065 159.6)",
-     "oklch(61% 0.065 159.6)",
-     "oklch(73% 0.053 159.6)",
-     "oklch(84% 0.038 159.6)",
-     "oklch(95% 0.018 159.6)"
-    ]
-   },
-   "strap": {
-    "role": "neutral",
-    "displayName": "Strap White",
-    "canonical": "#e6ece4",
-    "tonalRamp": [
-     "oklch(15% 0.007 137.8)",
-     "oklch(26% 0.010 137.8)",
-     "oklch(37% 0.012 137.8)",
-     "oklch(49% 0.014 137.8)",
-     "oklch(61% 0.014 137.8)",
-     "oklch(73% 0.011 137.8)",
-     "oklch(84% 0.008 137.8)",
-     "oklch(95% 0.004 137.8)"
-    ]
-   },
-   "ink": {
-    "role": "neutral",
-    "displayName": "Strap Ink",
-    "canonical": "#0d1f16",
-    "tonalRamp": [
-     "oklch(15% 0.018 160.8)",
-     "oklch(26% 0.024 160.8)",
-     "oklch(37% 0.030 160.8)",
-     "oklch(49% 0.033 160.8)",
-     "oklch(61% 0.033 160.8)",
-     "oklch(73% 0.027 160.8)",
-     "oklch(84% 0.020 160.8)",
-     "oklch(95% 0.009 160.8)"
-    ]
-   },
-   "ink-soft": {
-    "role": "neutral",
-    "displayName": "Soft Ink",
-    "canonical": "#3f5a4a",
-    "tonalRamp": [
-     "oklch(15% 0.025 158.1)",
-     "oklch(26% 0.033 158.1)",
-     "oklch(37% 0.042 158.1)",
-     "oklch(49% 0.046 158.1)",
-     "oklch(61% 0.046 158.1)",
-     "oklch(73% 0.038 158.1)",
-     "oklch(84% 0.027 158.1)",
-     "oklch(95% 0.013 158.1)"
-    ]
-   },
-   "soft": {
-    "role": "neutral",
-    "displayName": "Floodlight Sage",
-    "canonical": "#a9c2b2",
-    "tonalRamp": [
-     "oklch(15% 0.021 157.4)",
-     "oklch(26% 0.028 157.4)",
-     "oklch(37% 0.035 157.4)",
-     "oklch(49% 0.039 157.4)",
-     "oklch(61% 0.039 157.4)",
-     "oklch(73% 0.032 157.4)",
-     "oklch(84% 0.023 157.4)",
-     "oklch(95% 0.011 157.4)"
-    ]
-   },
-   "clock": {
-    "role": "secondary",
-    "displayName": "Clock Yellow",
-    "canonical": "#f2c71b",
-    "tonalRamp": [
-     "oklch(15% 0.101 92.5)",
-     "oklch(26% 0.134 92.5)",
-     "oklch(37% 0.168 92.5)",
-     "oklch(49% 0.185 92.5)",
-     "oklch(61% 0.185 92.5)",
-     "oklch(73% 0.151 92.5)",
-     "oklch(84% 0.109 92.5)",
-     "oklch(95% 0.050 92.5)"
-    ]
-   },
-   "live": {
-    "role": "tertiary",
-    "displayName": "Live Red",
-    "canonical": "#d4281c",
-    "tonalRamp": [
-     "oklch(15% 0.125 29.4)",
-     "oklch(26% 0.166 29.4)",
-     "oklch(37% 0.208 29.4)",
-     "oklch(49% 0.229 29.4)",
-     "oklch(61% 0.229 29.4)",
-     "oklch(73% 0.187 29.4)",
-     "oklch(84% 0.135 29.4)",
-     "oklch(95% 0.062 29.4)"
-    ]
-   },
-   "hairline": {
-    "role": "neutral",
-    "displayName": "Strap Hairline",
-    "canonical": "#cbd6cc",
-    "tonalRamp": [
-     "oklch(15% 0.011 148.1)",
-     "oklch(26% 0.014 148.1)",
-     "oklch(37% 0.018 148.1)",
-     "oklch(49% 0.020 148.1)",
-     "oklch(61% 0.020 148.1)",
-     "oklch(73% 0.016 148.1)",
-     "oklch(84% 0.012 148.1)",
-     "oklch(95% 0.005 148.1)"
-    ]
-   }
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T20:01:03+00:00",
+  "title": "Design System: فورة",
+  "extensions": {
+    "colorMeta": {
+      "field": {
+        "role": "primary",
+        "displayName": "Broadcast night pitch green",
+        "canonical": "#10261c",
+        "tonalRamp": [
+          "oklch(15% 0.021 162.8)",
+          "oklch(26% 0.027 162.8)",
+          "oklch(37% 0.034 162.8)",
+          "oklch(49% 0.038 162.8)",
+          "oklch(61% 0.038 162.8)",
+          "oklch(73% 0.031 162.8)",
+          "oklch(84% 0.022 162.8)",
+          "oklch(95% 0.010 162.8)"
+        ]
+      },
+      "field-deep": {
+        "role": "neutral",
+        "displayName": "Deep night pitch green",
+        "canonical": "#0a1a13",
+        "tonalRamp": [
+          "oklch(15% 0.016 164.0)",
+          "oklch(26% 0.021 164.0)",
+          "oklch(37% 0.026 164.0)",
+          "oklch(49% 0.029 164.0)",
+          "oklch(61% 0.029 164.0)",
+          "oklch(73% 0.024 164.0)",
+          "oklch(84% 0.017 164.0)",
+          "oklch(95% 0.008 164.0)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Pitch Line",
+        "canonical": "#3d6650",
+        "tonalRamp": [
+          "oklch(15% 0.035 159.6)",
+          "oklch(26% 0.047 159.6)",
+          "oklch(37% 0.059 159.6)",
+          "oklch(49% 0.065 159.6)",
+          "oklch(61% 0.065 159.6)",
+          "oklch(73% 0.053 159.6)",
+          "oklch(84% 0.038 159.6)",
+          "oklch(95% 0.018 159.6)"
+        ]
+      },
+      "strap": {
+        "role": "neutral",
+        "displayName": "Strap White",
+        "canonical": "#e6ece4",
+        "tonalRamp": [
+          "oklch(15% 0.007 137.8)",
+          "oklch(26% 0.010 137.8)",
+          "oklch(37% 0.012 137.8)",
+          "oklch(49% 0.014 137.8)",
+          "oklch(61% 0.014 137.8)",
+          "oklch(73% 0.011 137.8)",
+          "oklch(84% 0.008 137.8)",
+          "oklch(95% 0.004 137.8)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Strap Ink",
+        "canonical": "#0d1f16",
+        "tonalRamp": [
+          "oklch(15% 0.018 160.8)",
+          "oklch(26% 0.024 160.8)",
+          "oklch(37% 0.030 160.8)",
+          "oklch(49% 0.033 160.8)",
+          "oklch(61% 0.033 160.8)",
+          "oklch(73% 0.027 160.8)",
+          "oklch(84% 0.020 160.8)",
+          "oklch(95% 0.009 160.8)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#3f5a4a",
+        "tonalRamp": [
+          "oklch(15% 0.025 158.1)",
+          "oklch(26% 0.033 158.1)",
+          "oklch(37% 0.042 158.1)",
+          "oklch(49% 0.046 158.1)",
+          "oklch(61% 0.046 158.1)",
+          "oklch(73% 0.038 158.1)",
+          "oklch(84% 0.027 158.1)",
+          "oklch(95% 0.013 158.1)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Floodlight Sage",
+        "canonical": "#a9c2b2",
+        "tonalRamp": [
+          "oklch(15% 0.021 157.4)",
+          "oklch(26% 0.028 157.4)",
+          "oklch(37% 0.035 157.4)",
+          "oklch(49% 0.039 157.4)",
+          "oklch(61% 0.039 157.4)",
+          "oklch(73% 0.032 157.4)",
+          "oklch(84% 0.023 157.4)",
+          "oklch(95% 0.011 157.4)"
+        ]
+      },
+      "clock": {
+        "role": "secondary",
+        "displayName": "Clock Yellow",
+        "canonical": "#f2c71b",
+        "tonalRamp": [
+          "oklch(15% 0.101 92.5)",
+          "oklch(26% 0.134 92.5)",
+          "oklch(37% 0.168 92.5)",
+          "oklch(49% 0.185 92.5)",
+          "oklch(61% 0.185 92.5)",
+          "oklch(73% 0.151 92.5)",
+          "oklch(84% 0.109 92.5)",
+          "oklch(95% 0.050 92.5)"
+        ]
+      },
+      "live": {
+        "role": "tertiary",
+        "displayName": "Live Red",
+        "canonical": "#d4281c",
+        "tonalRamp": [
+          "oklch(15% 0.125 29.4)",
+          "oklch(26% 0.166 29.4)",
+          "oklch(37% 0.208 29.4)",
+          "oklch(49% 0.229 29.4)",
+          "oklch(61% 0.229 29.4)",
+          "oklch(73% 0.187 29.4)",
+          "oklch(84% 0.135 29.4)",
+          "oklch(95% 0.062 29.4)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Strap Hairline",
+        "canonical": "#cbd6cc",
+        "tonalRamp": [
+          "oklch(15% 0.011 148.1)",
+          "oklch(26% 0.014 148.1)",
+          "oklch(37% 0.018 148.1)",
+          "oklch(49% 0.020 148.1)",
+          "oklch(61% 0.020 148.1)",
+          "oklch(73% 0.016 148.1)",
+          "oklch(84% 0.012 148.1)",
+          "oklch(95% 0.005 148.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "App page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads and strap names."
+      },
+      "clock": {
+        "displayName": "Clock",
+        "purpose": "Running room clock, tabular figures."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, muted notes."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform .15s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Button press."
+      },
+      {
+        "name": "arrive",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Sheet (.28s), pitch/bench move (.3s), lineup entry (.5s)."
+      },
+      {
+        "name": "page-enter",
+        "value": "0.2s fade and 18px rise",
+        "purpose": "App route change."
+      },
+      {
+        "name": "live-blink",
+        "value": "1.6s steps(2,start) infinite",
+        "purpose": "Live dot."
+      }
+    ],
+    "breakpoints": []
   },
-  "typographyMeta": {
-   "display": {
-    "displayName": "Display",
-    "purpose": "Landing headline only."
-   },
-   "headline": {
-    "displayName": "Headline",
-    "purpose": "App page titles."
-   },
-   "title": {
-    "displayName": "Title",
-    "purpose": "Section heads and strap names."
-   },
-   "clock": {
-    "displayName": "Clock",
-    "purpose": "Running room clock, tabular figures."
-   },
-   "action": {
-    "displayName": "Action",
-    "purpose": "Button labels."
-   },
-   "body": {
-    "displayName": "Body",
-    "purpose": "Reading text."
-   },
-   "label": {
-    "displayName": "Label",
-    "purpose": "Field labels, muted notes."
-   }
-  },
-  "shadows": [],
-  "motion": [
-   {
-    "name": "press",
-    "value": "transform .15s cubic-bezier(.2,.8,.2,1)",
-    "purpose": "Button press."
-   },
-   {
-    "name": "arrive",
-    "value": "cubic-bezier(.16,1,.3,1)",
-    "purpose": "Sheet (.28s), pitch/bench move (.3s), lineup entry (.5s)."
-   },
-   {
-    "name": "page-enter",
-    "value": "0.2s fade and 18px rise",
-    "purpose": "App route change."
-   },
-   {
-    "name": "live-blink",
-    "value": "1.6s steps(2,start) infinite",
-    "purpose": "Live dot."
-   }
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default action.",
+      "html": "<button class=\"ds-btn\">الحساب</button>",
+      "css": ".ds-btn{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#e6ece4;color:#0d1f16} .ds-btn:hover{filter:brightness(.94)} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+    },
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Start or apply.",
+      "html": "<button class=\"ds-go\">ابدأ</button>",
+      "css": ".ds-go{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#f2c71b;color:#0d1f16;font-size:1.4rem;min-height:3.5rem} .ds-go:hover{filter:brightness(.94)} .ds-go:active{transform:scale(.97)} .ds-go:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Stop or delete.",
+      "html": "<button class=\"ds-danger\">إيقاف</button>",
+      "css": ".ds-danger{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#d4281c;color:#fff} .ds-danger:hover{filter:brightness(.94)} .ds-danger:active{transform:scale(.97)} .ds-danger:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on the field.",
+      "html": "<button class=\"ds-ghost\">إقفل</button>",
+      "css": ".ds-ghost{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#10261c;color:#fff;box-shadow:inset 0 0 0 1.5px #3d6650} .ds-ghost:hover{filter:brightness(.94)} .ds-ghost:active{transform:scale(.97)} .ds-ghost:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field.",
+      "html": "<input class=\"ds-input\" placeholder=\"اسم جديد\">",
+      "css": ".ds-input{font:inherit;background:#e6ece4;color:#0d1f16;border:0;border-radius:14px;padding:.65rem .8rem;caret-color:#10261c} .ds-input:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+    },
+    {
+      "name": "Name Strap",
+      "kind": "card",
+      "refersTo": "name-strap",
+      "description": "List item for people and records.",
+      "html": "<div class=\"ds-strap\" dir=\"rtl\"><strong>علي</strong><span>مثال</span></div>",
+      "css": ".ds-strap{display:flex;flex-direction:column;background:#e6ece4;color:#0d1f16;padding:.8rem 1rem;min-height:4rem;border-radius:24px;} .ds-strap strong{font-family:\"Changa Variable\",sans-serif;font-weight:800;font-size:1.35rem} .ds-strap span{color:#3f5a4a;font-size:.85rem}"
+    },
+    {
+      "name": "Scorebug",
+      "kind": "custom",
+      "refersTo": "scorebug-clock",
+      "description": "Room, mode and clock.",
+      "html": "<div class=\"ds-bug\" dir=\"rtl\"><div class=\"ds-bug-name\"><b>روم مثال</b><span>شغال سنجل</span></div><bdi class=\"ds-bug-clock\">0:47:00</bdi></div>",
+      "css": ".ds-bug{display:flex;background:#e6ece4;color:#0d1f16;min-height:4.25rem;border-radius:24px;overflow:hidden} .ds-bug-name{flex:1;padding:.35rem .8rem;display:flex;flex-direction:column;justify-content:center} .ds-bug-name b{font-family:\"Changa Variable\",sans-serif;font-size:1.5rem} .ds-bug-name span{color:#d4281c;font-weight:700;font-size:.8rem} .ds-bug-name span::before{content:\"\";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#d4281c;margin-inline-end:.4rem} .ds-bug-clock{background:#f2c71b;display:grid;place-items:center;min-width:8.5rem;font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:2.1rem;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Bottom Nav",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Five-item app navigation; active is solid yellow.",
+      "html": "<nav class=\"ds-nav\" dir=\"rtl\"><a class=\"ds-on\" href=\"#\">الرئيسية</a><a href=\"#\">الزباين</a><a href=\"#\">السجل</a></nav>",
+      "css": ".ds-nav{display:flex;background:#0a1a13} .ds-nav a{flex:1;text-align:center;padding:.6rem 0 .5rem;font-size:.7rem;color:#a9c2b2;text-decoration:none} .ds-nav a.ds-on{background:#f2c71b;color:#0d1f16;font-weight:700} .ds-nav a:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+    }
   ],
-  "breakpoints": []
- },
- "components": [
-  {
-   "name": "Primary Button",
-   "kind": "button",
-   "refersTo": "button",
-   "description": "Default action.",
-   "html": "<button class=\"ds-btn\">الحساب</button>",
-   "css": ".ds-btn{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#e6ece4;color:#0d1f16} .ds-btn:hover{filter:brightness(.94)} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
-  },
-  {
-   "name": "Go Button",
-   "kind": "button",
-   "refersTo": "button-go",
-   "description": "Start or apply.",
-   "html": "<button class=\"ds-go\">ابدأ</button>",
-   "css": ".ds-go{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#f2c71b;color:#0d1f16;font-size:1.4rem;min-height:3.5rem} .ds-go:hover{filter:brightness(.94)} .ds-go:active{transform:scale(.97)} .ds-go:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
-  },
-  {
-   "name": "Danger Button",
-   "kind": "button",
-   "refersTo": "button-danger",
-   "description": "Stop or delete.",
-   "html": "<button class=\"ds-danger\">إيقاف</button>",
-   "css": ".ds-danger{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#d4281c;color:#fff} .ds-danger:hover{filter:brightness(.94)} .ds-danger:active{transform:scale(.97)} .ds-danger:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
-  },
-  {
-   "name": "Ghost Button",
-   "kind": "button",
-   "refersTo": "button-ghost",
-   "description": "Secondary action on the field.",
-   "html": "<button class=\"ds-ghost\">إقفل</button>",
-   "css": ".ds-ghost{font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:1.1rem;border:0;border-radius:14px;min-height:3rem;padding:.35rem 1.1rem;cursor:pointer;transition:filter .15s,transform .15s cubic-bezier(.2,.8,.2,1);background:#10261c;color:#fff;box-shadow:inset 0 0 0 1.5px #3d6650} .ds-ghost:hover{filter:brightness(.94)} .ds-ghost:active{transform:scale(.97)} .ds-ghost:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
-  },
-  {
-   "name": "Input",
-   "kind": "input",
-   "refersTo": "input",
-   "description": "Text field.",
-   "html": "<input class=\"ds-input\" placeholder=\"اسم جديد\">",
-   "css": ".ds-input{font:inherit;background:#e6ece4;color:#0d1f16;border:0;border-radius:14px;padding:.65rem .8rem;caret-color:#10261c} .ds-input:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
-  },
-  {
-   "name": "Name Strap",
-   "kind": "card",
-   "refersTo": "name-strap",
-   "description": "List item for people and records.",
-   "html": "<div class=\"ds-strap\" dir=\"rtl\"><strong>علي</strong><span>مثال</span></div>",
-   "css": ".ds-strap{display:flex;flex-direction:column;background:#e6ece4;color:#0d1f16;padding:.8rem 1rem;min-height:4rem;border-radius:24px;} .ds-strap strong{font-family:\"Changa Variable\",sans-serif;font-weight:800;font-size:1.35rem} .ds-strap span{color:#3f5a4a;font-size:.85rem}"
-  },
-  {
-   "name": "Scorebug",
-   "kind": "custom",
-   "refersTo": "scorebug-clock",
-   "description": "Room, mode and clock.",
-   "html": "<div class=\"ds-bug\" dir=\"rtl\"><div class=\"ds-bug-name\"><b>روم مثال</b><span>شغال سنجل</span></div><bdi class=\"ds-bug-clock\">0:47:00</bdi></div>",
-   "css": ".ds-bug{display:flex;background:#e6ece4;color:#0d1f16;min-height:4.25rem;border-radius:24px;overflow:hidden} .ds-bug-name{flex:1;padding:.35rem .8rem;display:flex;flex-direction:column;justify-content:center} .ds-bug-name b{font-family:\"Changa Variable\",sans-serif;font-size:1.5rem} .ds-bug-name span{color:#d4281c;font-weight:700;font-size:.8rem} .ds-bug-name span::before{content:\"\";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#d4281c;margin-inline-end:.4rem} .ds-bug-clock{background:#f2c71b;display:grid;place-items:center;min-width:8.5rem;font-family:\"Changa Variable\",sans-serif;font-weight:700;font-size:2.1rem;font-variant-numeric:tabular-nums}"
-  },
-  {
-   "name": "Bottom Nav",
-   "kind": "nav",
-   "refersTo": "nav-item-active",
-   "description": "Five-item app navigation; active is solid yellow.",
-   "html": "<nav class=\"ds-nav\" dir=\"rtl\"><a class=\"ds-on\" href=\"#\">الرئيسية</a><a href=\"#\">الزباين</a><a href=\"#\">السجل</a></nav>",
-   "css": ".ds-nav{display:flex;background:#0a1a13} .ds-nav a{flex:1;text-align:center;padding:.6rem 0 .5rem;font-size:.7rem;color:#a9c2b2;text-decoration:none} .ds-nav a.ds-on{background:#f2c71b;color:#0d1f16;font-weight:700} .ds-nav a:focus-visible{outline:3px solid #f2c71b;outline-offset:2px}"
+  "narrative": {
+    "northStar": "The Match Broadcast",
+    "overview": "The night is a televised match. Players are on the pitch or on the bench, a change is a substitution, and the bill is the full-time card. The interface is the graphics package laid over that match: a solid night pitch green field, white name straps, yellow clock blocks and a red live dot.\n\nEverything is flat and solid, in rounded app cards, so it reads at a glance on a phone passed around a room. It rejects the dark neon gaming dashboard: no gradients, no glows, no shadows. The layout is Arabic right-to-left and both surfaces (landing and app) share one theme file.",
+    "keyCharacteristics": [
+      "Solid night pitch green field, never a gradient.",
+      "Rounded white cards and buttons.",
+      "Yellow marks time, money and the current choice.",
+      "Changa for names and numbers, Alexandria for reading.",
+      "Flat: separation by tone and gaps, not shadow."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Scoreboard Rule",
+        "body": "Clock Yellow is for time, money, the primary action and the current selection (plus focus and warnings). Text on it is always Strap Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Red Rule",
+        "body": "Red means the meter is running or an action stops or destroys. It is never decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Changa carries names, numbers, headings and buttons; Alexandria carries everything read as a sentence.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Feed Rule",
+        "body": "No drop shadows. Outlines are drawn with inset 1.5px lines; surfaces separate by tone and gaps.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build lists of people and records as rounded cards.",
+      "Do set running figures with tabular numerals and wrap clock strings in `bdi` for RTL.",
+      "Do keep touch targets at 48px or more for main actions.",
+      "Do use logical properties (inline, block) so RTL holds.",
+      "Do stop all animation under `prefers-reduced-motion`.",
+      "Do label example names and amounts as examples."
+    ],
+    "donts": [
+      "Don't use gradients, glows or shadows.",
+      "Don't drift toward a dark neon gaming dashboard.",
+      "Don't round corners beyond 24px.",
+      "Don't put white or yellow text on Clock Yellow; use Strap Ink.",
+      "Don't imply affiliation with Sony or PlayStation."
+    ]
   }
- ],
- "narrative": {
-  "northStar": "The Match Broadcast",
-  "overview": "The night is a televised match. Players are on the pitch or on the bench, a change is a substitution, and the bill is the full-time card. The interface is the graphics package laid over that match: a solid night pitch green field, white name straps, yellow clock blocks and a red live dot.\n\nEverything is flat and solid, in rounded app cards, so it reads at a glance on a phone passed around a room. It rejects the dark neon gaming dashboard: no gradients, no glows, no shadows. The layout is Arabic right-to-left and both surfaces (landing and app) share one theme file.",
-  "keyCharacteristics": [
-   "Solid night pitch green field, never a gradient.",
-   "Rounded white cards and buttons.",
-   "Yellow marks time, money and the current choice.",
-   "Changa for names and numbers, Alexandria for reading.",
-   "Flat: separation by tone and gaps, not shadow."
-  ],
-  "rules": [
-   {
-    "name": "The Yellow Scoreboard Rule",
-    "body": "Clock Yellow is for time, money, the primary action and the current selection (plus focus and warnings). Text on it is always Strap Ink.",
-    "section": "colors"
-   },
-   {
-    "name": "The Live Red Rule",
-    "body": "Red means the meter is running or an action stops or destroys. It is never decoration.",
-    "section": "colors"
-   },
-   {
-    "name": "The Two Voices Rule",
-    "body": "Changa carries names, numbers, headings and buttons; Alexandria carries everything read as a sentence.",
-    "section": "typography"
-   },
-   {
-    "name": "The Flat Feed Rule",
-    "body": "No drop shadows. Outlines are drawn with inset 1.5px lines; surfaces separate by tone and gaps.",
-    "section": "elevation"
-   }
-  ],
-  "dos": [
-   "Do build lists of people and records as rounded cards.",
-   "Do set running figures with tabular numerals and wrap clock strings in `bdi` for RTL.",
-   "Do keep touch targets at 48px or more for main actions.",
-   "Do use logical properties (inline, block) so RTL holds.",
-   "Do stop all animation under `prefers-reduced-motion`.",
-   "Do label example names and amounts as examples."
-  ],
-  "donts": [
-   "Don't use gradients, glows or shadows.",
-   "Don't drift toward a dark neon gaming dashboard.",
-   "Don't round corners beyond 24px.",
-   "Don't put white or yellow text on Clock Yellow; use Strap Ink.",
-   "Don't imply affiliation with Sony or PlayStation."
-  ]
- }
 }

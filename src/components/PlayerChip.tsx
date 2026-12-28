@@ -6,7 +6,15 @@ import { Count } from './Count';
 import { Icon } from './Icon';
 import type { useHold } from './useHold';
 
-type Props = { line: BillLine; selected: boolean; playing: boolean; shake: number; change?: 'in' | 'out'; onTap: () => void; holding: ReturnType<ReturnType<typeof useHold>> };
+type Props = {
+  line: BillLine;
+  selected: boolean;
+  playing: boolean;
+  shake: number;
+  change?: 'in' | 'out';
+  onTap: () => void;
+  holding: ReturnType<ReturnType<typeof useHold>>;
+};
 
 export function PlayerChip({ line, selected, playing, shake, change, onTap, holding }: Props) {
   // never played: just a name, so a full bench does not push orders off screen
@@ -23,10 +31,17 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap, hold
       <Avatar id={line.id} />
       <strong>{line.name}</strong>
       {change && (
-        <span className={`sub ${change}`}><Icon name={change} />{change === 'in' ? 'داخل' : 'خارج'}</span>
+        <span className={`sub ${change}`}>
+          <Icon name={change} />
+          {change === 'in' ? 'داخل' : 'خارج'}
+        </span>
       )}
       {!idle && <Clock ms={line.singleMs + line.multiMs} />}
-      {!idle && <small><Count value={line.total} /> ج</small>}
+      {!idle && (
+        <small>
+          <Count value={line.total} /> ج
+        </small>
+      )}
     </motion.button>
   );
 }

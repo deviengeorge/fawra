@@ -20,7 +20,11 @@ type Row = [string, string, string?];
 export function receiptLayout(session: Session, line: BillLine, detailed: boolean, payTo?: string) {
   const rows: Row[] = [
     ...(detailed
-      ? timeline(session, line.id, Date.now()).map((s): Row => [company(s), pounds(s.price), `${span(s)} · ${duration(s.end - s.start)} ${MODE[s.mode]}`])
+      ? timeline(session, line.id, Date.now()).map((s): Row => [
+          company(s),
+          pounds(s.price),
+          `${span(s)} · ${duration(s.end - s.start)} ${MODE[s.mode]}`,
+        ])
       : []),
     ['حساب اللعب', `${line.play} ج`],
     ...line.items.map((o): [string, string] => [o.name, `${o.price} ج`]),
@@ -31,7 +35,13 @@ export function receiptLayout(session: Session, line: BillLine, detailed: boolea
 }
 
 /** Drawn straight on a canvas: DOM screenshots (foreignObject) fail on phone browsers. */
-export async function receiptImage(session: Session, line: BillLine, avatar: string, detailed: boolean, payTo?: string) {
+export async function receiptImage(
+  session: Session,
+  line: BillLine,
+  avatar: string,
+  detailed: boolean,
+  payTo?: string,
+) {
   const { rows, height } = receiptLayout(session, line, detailed, payTo);
   // Arabic and Latin are separate font files, each fetched only when asked for its own text
   const sample = `فورة صفارة النهاية الإجمالي ${session.room.name} ${line.name} ${rows.join(' ')} 0123456789`;
@@ -54,7 +64,15 @@ export async function receiptImage(session: Session, line: BillLine, avatar: str
     ctx.fillRect(0, y, W, h);
   };
   // 'right' is the reading start in Arabic
-  const text = (value: string, y: number, font: string, fill: string, side: 'right' | 'left' = 'right', inset = 20, max = W - 40) => {
+  const text = (
+    value: string,
+    y: number,
+    font: string,
+    fill: string,
+    side: 'right' | 'left' = 'right',
+    inset = 20,
+    max = W - 40,
+  ) => {
     ctx.font = font;
     ctx.fillStyle = color(fill);
     ctx.textAlign = side;

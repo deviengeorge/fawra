@@ -2,7 +2,8 @@ import { expect, type Locator, type Page } from '@playwright/test';
 
 export const T0 = new Date('2026-05-01T20:00:00+03:00').getTime();
 export const at = (page: Page, minutes: number) => page.clock.setFixedTime(T0 + minutes * 60_000);
-export const dialog = (page: Page) => page.locator('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]');
+export const dialog = (page: Page) =>
+  page.locator('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"]');
 export const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name });
 export const chip = (page: Page, name: string) => page.locator('button.chip', { hasText: name });
 export const card = (page: Page, name: string) =>
@@ -25,7 +26,10 @@ export async function createRoom(page: Page) {
   await dialog(page).getByLabel('الاسم').fill('أرينا');
   await dialog(page).getByLabel('سعر السنجل في الساعة').fill('60');
   await dialog(page).getByLabel('سعر المالتي في الساعة').fill('90');
-  for (const [i, [item, price]] of [['بيبسي', '20'], ['شاي', '15']].entries()) {
+  for (const [i, [item, price]] of [
+    ['بيبسي', '20'],
+    ['شاي', '15'],
+  ].entries()) {
     await button(page, '+ صنف').click();
     await dialog(page).getByPlaceholder('الصنف').nth(i).fill(item);
     await dialog(page).getByPlaceholder('السعر').nth(i).fill(price);

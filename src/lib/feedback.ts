@@ -14,7 +14,9 @@ let ac: AudioContext | undefined;
 const audio = () => (ac ??= new AudioContext());
 
 // iOS opens audio only from a finger, and a long press plays from a timer: open it on every lift
-addEventListener('pointerup', () => { if (!isMuted()) void audio().resume(); });
+addEventListener('pointerup', () => {
+  if (!isMuted()) void audio().resume();
+});
 
 /** One note. `trill` is the pea rattling in a referee whistle, `fade` how fast it dies away. */
 function tone(ac: AudioContext, at: number, freq: number, length: number, { trill = 0, fade = 0 } = {}) {
@@ -65,13 +67,38 @@ type Cue = { buzz: number | number[]; play: (ac: AudioContext, at: number) => vo
 
 const CUES = {
   kickoff: { buzz: 30, play: (ac, at) => whistle(ac, at, 0.35) },
-  fulltime: { buzz: [80, 60, 80, 60, 300], play: (ac, at) => { whistle(ac, at, 0.22); whistle(ac, at + 0.32, 0.22); whistle(ac, at + 0.64, 0.7); } },
-  alarm: { buzz: [200, 80, 200], play: (ac, at) => { tone(ac, at, 1175, 0.12); tone(ac, at + 0.2, 1175, 0.12); } },
+  fulltime: {
+    buzz: [80, 60, 80, 60, 300],
+    play: (ac, at) => {
+      whistle(ac, at, 0.22);
+      whistle(ac, at + 0.32, 0.22);
+      whistle(ac, at + 0.64, 0.7);
+    },
+  },
+  alarm: {
+    buzz: [200, 80, 200],
+    play: (ac, at) => {
+      tone(ac, at, 1175, 0.12);
+      tone(ac, at + 0.2, 1175, 0.12);
+    },
+  },
   click: { buzz: 15, play: (ac, at) => tone(ac, at, 900, 0.05, { fade: 40 }) },
   cheer: { buzz: [40, 60, 40], play: (ac, at) => crowd(ac, at, 1.6) },
-  paid: { buzz: [30, 40, 30], play: (ac, at) => { tone(ac, at, 988, 0.08); tone(ac, at + 0.08, 1319, 0.35, { fade: 8 }); } },
+  paid: {
+    buzz: [30, 40, 30],
+    play: (ac, at) => {
+      tone(ac, at, 988, 0.08);
+      tone(ac, at + 0.08, 1319, 0.35, { fade: 8 });
+    },
+  },
   // sad trombone: three falling notes, then a long wobbling one
-  kooz: { buzz: [100, 80, 100, 80, 100, 80, 500], play: (ac, at) => { [392, 370, 349].forEach((f, i) => tone(ac, at + i * 0.4, f, 0.35)); tone(ac, at + 1.2, 330, 1.2, { trill: 14 }); } },
+  kooz: {
+    buzz: [100, 80, 100, 80, 100, 80, 500],
+    play: (ac, at) => {
+      [392, 370, 349].forEach((f, i) => tone(ac, at + i * 0.4, f, 0.35));
+      tone(ac, at + 1.2, 330, 1.2, { trill: 14 });
+    },
+  },
 } satisfies Record<string, Cue>;
 
 function flash() {

@@ -44,7 +44,13 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await button(page, 'الحساب').click();
 
-  for (const [name, total] of [['علي', 57], ['عمر', 47], ['سارة', 12], ['محمد', 12], ['هاني', 15]] as const) {
+  for (const [name, total] of [
+    ['علي', 57],
+    ['عمر', 47],
+    ['سارة', 12],
+    ['محمد', 12],
+    ['هاني', 15],
+  ] as const) {
     await expect(card(page, name).locator('.money')).toHaveText(`${total} ج`);
   }
   await expect(page.locator('.totals b')).toHaveText(['140 ج', '143 ج']);
@@ -57,7 +63,10 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
   await expect(dialog(page).getByRole('img', { name: /إيصال عمر/ })).toBeVisible();
   await expect(button(page, 'ابعت PDF')).toHaveCount(0);
   await button(page, /بالتفاصيل/).click();
-  await expect(dialog(page).getByRole('link', { name: 'ابعت رسالة' })).toHaveAttribute('href', new RegExp(encodeURIComponent('مع ')));
+  await expect(dialog(page).getByRole('link', { name: 'ابعت رسالة' })).toHaveAttribute(
+    'href',
+    new RegExp(encodeURIComponent('مع ')),
+  );
   await expect(dialog(page).getByRole('link', { name: 'ابعت رسالة' })).toHaveAttribute('href', /wa\.me/);
   const [download] = await Promise.all([page.waitForEvent('download'), button(page, 'ابعت صورة').click()]);
   const file = test.info().outputPath(download.suggestedFilename());
