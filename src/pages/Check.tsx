@@ -28,6 +28,7 @@ export function Check() {
   const now = useNow();
   const [actual, setActual] = useState<string | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [payTo, setPayTo] = useState<string | null>(null);
   const session = data.sessions.find((s) => s.id === id);
 
   if (!session) return <Navigate to="/history" replace />; // unknown or just deleted
@@ -90,7 +91,7 @@ export function Check() {
             <span className="meta">سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
             <div className="acts mt-1">
               {line.total > 0 && (
-                <a className="button fill" target="_blank" rel="noopener" aria-label="ابعتله واتساب" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, live))}><Icon name="send" />واتساب</a>
+                <a className="button fill" target="_blank" rel="noopener" aria-label="ابعتله واتساب" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, live, false, data.payTo))}><Icon name="send" />واتساب</a>
               )}
               {!live && <button className="ghost" onClick={() => setReceipt(line)}><Icon name="receipt" />الإيصال</button>}
             </div>
@@ -106,8 +107,11 @@ export function Check() {
       <div className="stack mt-4">
         {!live && (
           <>
-            <button onClick={async () => setCopied(await shareText(summaryText(session, bill)))}><Icon name="send" />ابعت الملخص للجروب</button>
+            <button onClick={async () => setCopied(await shareText(summaryText(session, bill, data.payTo)))}><Icon name="send" />ابعت الملخص للجروب</button>
             {copied && <p role="status" className="muted text-center">الملخص اتنسخ، الزقه في الجروب</p>}
+            <button className="ghost" onClick={() => setPayTo(data.payTo ?? '')}>
+              {data.payTo ? <span>التحويل على <bdi>{data.payTo}</bdi> · عدّل</span> : 'ضيف رقم إنستاباي أو محفظة'}
+            </button>
           </>
         )}
         {!live && !paid && (
@@ -144,6 +148,21 @@ export function Check() {
               setActual(null);
             }}>
               <label>التشيك كله بالطلبات (سيبه فاضي لحساب العداد)<input type="number" inputMode="numeric" min={session.orders.reduce((sum, o) => sum + o.price, 0)} step={1} value={actual} onChange={(e) => setActual(e.target.value)} /></label>
+              <button>احفظ</button>
+            </form>
+          </Dialog>
+        )}
+      </Sheets>
+
+      <Sheets>
+        {payTo !== null && (
+          <Dialog title="التحويل على إيه؟" onClose={() => setPayTo(null)}>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
+              setPayTo(null);
+            }}>
+              <label>إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)<input dir="ltr" autoCapitalize="none" autoCorrect="off" value={payTo} onChange={(e) => setPayTo(e.target.value)} /></label>
               <button>احفظ</button>
             </form>
           </Dialog>

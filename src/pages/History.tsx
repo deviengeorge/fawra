@@ -2,16 +2,39 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { Empty } from '../components/Empty';
+import { Icon } from '../components/Icon';
+import { debts } from '../lib/debts';
 import { date } from '../lib/format';
 import { computeBill } from '../lib/money';
+import { waLink } from '../lib/share';
+import { debtText } from '../lib/summary';
 import { useStore } from '../store';
 
 export function History() {
   const { data } = useStore();
   const paid = data.sessions.filter((s) => s.status === 'paid').sort((a, b) => b.createdAt - a.createdAt);
+  const owed = debts(data.sessions);
   return (
     <>
       <h1>السجل</h1>
+      {owed.length > 0 && <h2>لسه عليهم فلوس</h2>}
+      {owed.map((d) => (
+        <div className="card" key={d.id}>
+          <div className="row">
+            <span className="flex min-w-0 items-center gap-3"><Avatar id={d.id} /><strong>{d.name}</strong></span>
+            <b className="money">{d.total} ج</b>
+          </div>
+          {d.items.map((i) => (
+            <Link className="row min-h-tap text-label underline" key={i.sessionId} to={`/check/${i.sessionId}`}>
+              <span>{i.room} · {date(i.createdAt)}</span><span>{i.amount} ج</span>
+            </Link>
+          ))}
+          <div className="acts">
+            <a className="button fill" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === d.id)?.phone, debtText(d, data.payTo))}><Icon name="send" />فكّره على واتساب</a>
+          </div>
+        </div>
+      ))}
+      {owed.length > 0 && <h2>القعدات</h2>}
       {paid.length === 0 && (
         <Empty icon="history" title="لسه مفيش قعدات مدفوعة">
           <Link className="button go w-full" to="/">ابدأ قعدة</Link>

@@ -17,21 +17,22 @@ const body = (px: number, weight = 400) => `${weight} ${px}px 'Num', 'Alexandria
 type Row = [string, string, string?];
 
 /** What the image will hold and how tall it is, known before anything is drawn. */
-export function receiptLayout(session: Session, line: BillLine, detailed: boolean) {
+export function receiptLayout(session: Session, line: BillLine, detailed: boolean, payTo?: string) {
   const rows: Row[] = [
     ...(detailed
       ? timeline(session, line.id, Date.now()).map((s): Row => [company(s), pounds(s.price), `${span(s)} · ${duration(s.end - s.start)} ${MODE[s.mode]}`])
       : []),
     ['حساب اللعب', `${line.play} ج`],
     ...line.items.map((o): [string, string] => [o.name, `${o.price} ج`]),
+    ...(payTo ? [['حوّل على', payTo] as Row] : []),
   ];
   const height = HEAD + WHO + rows.reduce((sum, r) => sum + (r[2] ? TALL : ROW), 0) + 16 + SUM;
   return { rows, width: W, height };
 }
 
 /** Drawn straight on a canvas: DOM screenshots (foreignObject) fail on phone browsers. */
-export async function receiptImage(session: Session, line: BillLine, avatar: string, detailed: boolean) {
-  const { rows, height } = receiptLayout(session, line, detailed);
+export async function receiptImage(session: Session, line: BillLine, avatar: string, detailed: boolean, payTo?: string) {
+  const { rows, height } = receiptLayout(session, line, detailed, payTo);
   // Arabic and Latin are separate font files, each fetched only when asked for its own text
   const sample = `فورة صفارة النهاية الإجمالي ${session.room.name} ${line.name} ${rows.join(' ')} 0123456789`;
   await Promise.all([display(20), body(14), body(14, 700)].map((f) => document.fonts.load(f, sample)));

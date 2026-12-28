@@ -19,3 +19,8 @@ export function homeStats(sessions: Session[], now: number) {
   const [id, top] = [...played].sort((a, b) => b[1].ms - a[1].ms)[0] ?? [];
   return { spent, top: top?.ms ? { id: id!, name: top.name } : null };
 }
+
+export const BACKUP_KEY = 'ps-room-backup';
+/** Three paid sessions that exist nowhere but this phone. */
+export const needsBackup = (sessions: Session[], last: number) =>
+  sessions.filter((s) => s.status === 'paid' && s.createdAt > last).length >= 3;

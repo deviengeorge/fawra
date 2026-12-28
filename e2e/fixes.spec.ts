@@ -252,3 +252,25 @@ test('each player gets their own cost on WhatsApp', async ({ page }) => {
   expect(href).toContain('https://wa.me/201012345678?text=');
   expect(decodeURIComponent(href)).toContain('علي، عليك 60 ج');
 });
+
+test('transfer number goes into messages, and an unpaid share shows as a debt', async ({ page }) => {
+  await startSession(page, ['علي', 'عمر']);
+  await chip(page, 'علي').click();
+  await chip(page, 'عمر').click();
+  await button(page, 'ابدأ سنجل').click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await at(page, 60);
+  await button(page, 'الحساب').click();
+  await button(page, 'وقّف العداد وحاسب').click();
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+  await button(page, 'ضيف رقم إنستاباي أو محفظة').click();
+  await dialog(page).getByLabel(/إنستاباي/).fill('ali@instapay');
+  await button(page, 'احفظ').click();
+  await expect(card(page, 'علي').getByRole('link', { name: 'ابعتله واتساب' })).toHaveAttribute('href', /ali%40instapay/);
+  await card(page, 'عمر').getByRole('button', { name: 'علّم إنه دفع' }).click();
+  await button(page, 'تم الدفع').click();
+  await button(page, 'أيوه، اتدفع').click();
+  await nav(page, 'السجل');
+  await expect(page.getByRole('heading', { name: 'لسه عليهم فلوس' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'فكّره على واتساب' })).toHaveAttribute('href', /wa\.me.*ali%40instapay/);
+});

@@ -16,5 +16,12 @@ export type Session = {
   /** Players who already handed over their money. */
   paidIds?: string[];
 };
-export type Data = { version: 3; players: Player[]; rooms: Room[]; sessions: Session[] };
+export type Data = {
+  version: 4;
+  players: Player[];
+  rooms: Room[];
+  sessions: Session[];
+  /** InstaPay address or wallet number people send their share to. */
+  payTo?: string;
+};
 export type Mode = 'single' | 'multi';

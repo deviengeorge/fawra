@@ -17,7 +17,7 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
   // built up front: iOS rejects navigator.share after slow async work
   useEffect(() => {
     let closed = false;
-    receiptImage(session, line, avatarUri(line.id), detailed).then(
+    receiptImage(session, line, avatarUri(line.id), detailed, data.payTo).then(
       (file) => { if (!closed) setImage({ file, url: URL.createObjectURL(file), detailed }); },
       () => setFailed(true),
     );
@@ -28,8 +28,8 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
 
   // never send the other version while this one is drawn
   const ready = image?.detailed === detailed;
-  const shown = receiptLayout(session, line, detailed);
-  const tallest = receiptLayout(session, line, true); // the session cannot change while this dialog is open
+  const shown = receiptLayout(session, line, detailed, data.payTo);
+  const tallest = receiptLayout(session, line, true, data.payTo); // the session cannot change while this dialog is open
 
   return (
     <Dialog title="الإيصال" onClose={onClose}>
@@ -42,7 +42,7 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
       </div>
       {failed && <p className="error">معرفناش نعمل الصورة. ابعتها رسالة.</p>}
       <button className={image ? 'disabled:opacity-100' : ''} disabled={!ready} onClick={() => shareFile(image!.file)}>{image || failed ? 'ابعت صورة' : 'بيتجهز…'}</button>
-      <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, false, detailed))}>ابعت رسالة</a>
+      <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, false, detailed, data.payTo))}>ابعت رسالة</a>
     </Dialog>
   );
 }

@@ -1,4 +1,5 @@
-import { duration, MODE, time } from './format';
+import type { Debt } from './debts';
+import { date, duration, MODE, time } from './format';
 import { computeBill, modeOf, type Bill, type BillLine } from './money';
 import type { Mode, Session } from './types';
 
@@ -51,16 +52,19 @@ const detail = (l: BillLine, time = true) => {
 // chat apps take a line's direction from its first letter: the mark keeps Latin names and digits from flipping it
 const rtl = (lines: string[]) => lines.filter(Boolean).map((l) => `\u200F${l}`).join('\n');
 
+const transfer = (payTo?: string) => (payTo ? `حوّل على: ${payTo}` : '');
+
 /** One WhatsApp message for the whole group. */
-export const summaryText = (session: Session, bill: Bill) =>
+export const summaryText = (session: Session, bill: Bill, payTo?: string) =>
   rtl([
     `فورة · ${session.room.name}`,
     ...bill.lines.filter((l) => l.total > 0).map((l) => `${l.name}: ${l.total} ج (${detail(l)})${session.paidIds?.includes(l.id) ? ' ✓ دفع' : ''}`),
     `الإجمالي: ${bill.collected} ج`,
+    transfer(payTo),
   ]);
 
 /** One player's own share, to send to them alone. `detailed` adds each stretch they played. */
-export const playerText = (session: Session, line: BillLine, live: boolean, detailed = false) =>
+export const playerText = (session: Session, line: BillLine, live: boolean, detailed = false, payTo?: string) =>
   rtl([
     `فورة · ${session.room.name}`,
     `يا ${line.name}، عليك ${line.total} ج${live ? ' لحد دلوقتي' : ''}`,
@@ -69,4 +73,13 @@ export const playerText = (session: Session, line: BillLine, live: boolean, deta
     ...(detailed
       ? timeline(session, line.id, Date.now()).map((s) => `من ${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`)
       : []),
+    transfer(payTo),
+  ]);
+
+/** A reminder for money left over from earlier sessions. */
+export const debtText = (debt: Debt, payTo?: string) =>
+  rtl([
+    `يا ${debt.name}، لسه عليك ${debt.total} ج`,
+    ...debt.items.map((i) => `${i.room} · ${date(i.createdAt)}: ${i.amount} ج`),
+    transfer(payTo),
   ]);

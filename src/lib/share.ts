@@ -1,10 +1,11 @@
+/** False when the share sheet was dismissed. */
 export async function shareFile(file: File) {
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
-      return;
+      return true;
     } catch (e) {
-      if ((e as Error).name === 'AbortError') return;
+      if ((e as Error).name === 'AbortError') return false;
     }
   }
   const a = document.createElement('a');
@@ -12,6 +13,7 @@ export async function shareFile(file: File) {
   a.download = file.name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return true;
 }
 
 /** True when the text went to the clipboard instead of a share sheet. */

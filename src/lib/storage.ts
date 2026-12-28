@@ -1,7 +1,7 @@
 import type { Data } from './types';
 
 const KEY = 'ps-room';
-export const emptyData = (): Data => ({ version: 3, players: [], rooms: [], sessions: [] });
+export const emptyData = (): Data => ({ version: 4, players: [], rooms: [], sessions: [] });
 
 type Check = (v: unknown) => boolean;
 const str: Check = (v) => typeof v === 'string';
@@ -27,17 +27,18 @@ const session = obj({
   paidIds: (v) => v === undefined || list(str)(v),
 });
 const data = obj({
-  version: (v) => v === 1 || v === 2 || v === 3,
+  version: (v) => v === 1 || v === 2 || v === 3 || v === 4,
   players: list(player),
   rooms: list(room),
   sessions: list(session),
+  payTo: (v) => v === undefined || str(v),
 });
 
 export function parseBackup(json: string): Data {
   const value: unknown = JSON.parse(json);
   if (!data(value)) throw new Error('invalid backup');
-  // v2 and v3 only added optional fields
-  return { ...(value as Data), version: 3 };
+  // v2, v3 and v4 only added optional fields
+  return { ...(value as Data), version: 4 };
 }
 
 export function load(): Data {

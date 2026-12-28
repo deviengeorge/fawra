@@ -6,7 +6,7 @@ import { useHold } from '../components/useHold';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf } from '../lib/money';
 import { forgotten, running } from '../lib/session';
-import { homeStats } from '../lib/stats';
+import { BACKUP_KEY, homeStats, needsBackup } from '../lib/stats';
 import { uid } from '../lib/uid';
 import type { Room, Session } from '../lib/types';
 import { useStore } from '../store';
@@ -53,6 +53,9 @@ export function Home() {
             ))}
           </div>
         </>
+      )}
+      {needsBackup(data.sessions, Number(localStorage.getItem(BACKUP_KEY))) && (
+        <Link className="card next mt-2" to="/backup">القعدات دي على الموبايل ده بس، احفظ نسخة <Icon name="next" /></Link>
       )}
       {stats && (
         <div className="tiles mt-2">

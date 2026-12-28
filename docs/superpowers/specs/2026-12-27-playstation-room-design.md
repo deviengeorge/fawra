@@ -142,3 +142,9 @@ a pound), period validation, backup import. UI is checked by hand on the phone.
 
 Online sync, live view on other phones, accounts, shared items, more than 4
 players on screen, more than one running session.
+
+## Transfer number, debts, backup reminder (2026-12-28)
+
+- One InstaPay address or wallet number (`payTo`, data v4), set on the check; added to WhatsApp messages and the receipt.
+- السجل lists who still owes from paid sessions where at least one person was ticked; a session with no ticks counts as settled.
+- Home asks for a backup after 3 paid sessions since the last save or restore.

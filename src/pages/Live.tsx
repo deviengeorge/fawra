@@ -356,7 +356,7 @@ function Board({ session }: { session: Session }) {
                 );
               })}
             </div>
-            <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === menuLine.id)?.phone, playerText(session, menuLine, current.length > 0))}>ابعتله واتساب</a>
+            <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === menuLine.id)?.phone, playerText(session, menuLine, current.length > 0, false, data.payTo))}>ابعتله واتساب</a>
           </Dialog>
         )}
       </Sheets>

@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest';
-import { homeStats } from './stats';
+import { expect, it, test } from 'vitest';
+import { homeStats, needsBackup } from './stats';
 import type { Session } from './types';
 
 const HOUR = 3_600_000;
@@ -19,4 +19,10 @@ test('month spend and most played player', () => {
   ];
   expect(homeStats(sessions, now)).toEqual({ spent: 60, top: { id: 'b', name: 'B' } });
   expect(homeStats([], now)).toBeNull();
+});
+
+it('asks for a backup after three paid sessions since the last one', () => {
+  const paid = [1, 2, 3].map((createdAt) => ({ status: 'paid', createdAt }) as Parameters<typeof needsBackup>[0][number]);
+  expect(needsBackup(paid, 0)).toBe(true);
+  expect(needsBackup(paid, 1)).toBe(false);
 });
