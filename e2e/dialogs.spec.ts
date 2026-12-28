@@ -96,3 +96,16 @@ test('a receipt error does not stick to the version that did draw', async ({ pag
   await button(page, /بالتفاصيل/).click();
   await expect(failure).toHaveCount(0);
 });
+
+test('bringing back a deleted order still works after switching tabs', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, /^الطلبات/).click();
+  await button(page, /^بيبسي/).click();
+  await dialog(page).getByRole('button', { name: /علي/ }).click();
+  await button(page, 'تمام').click();
+  await button(page, 'امسح الطلب').click();
+  await button(page, /^الماتش/).click();
+  await button(page, /^الطلبات/).click();
+  await button(page, 'رجّع بيبسي اللي اتمسح').click();
+  await expect(page.getByRole('listitem')).toContainText('بيبسي');
+});

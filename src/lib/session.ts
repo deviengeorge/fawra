@@ -1,6 +1,13 @@
 import { modeOf } from './money';
 import { uid } from './uid';
-import type { Mode, Period, Session } from './types';
+import type { Item, Mode, Order, Period, Session } from './types';
+
+export const newOrder = (playerId: string, item: Pick<Item, 'name' | 'price'>): Order => ({
+  id: uid(),
+  playerId,
+  name: item.name,
+  price: item.price,
+});
 
 export const running = (periods: Period[]) => periods.find((p) => p.end === null);
 
