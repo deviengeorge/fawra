@@ -1,27 +1,48 @@
 <div dir="rtl">
 
-# فورة
+<p align="center"><img src="docs/media/banner.png" alt="فورة: كل واحد يدفع على قد ما لعب" width="100%"></p>
 
-[English](README.md) · **العربية**
+<h1 align="center"><img src="public/icon.svg" alt="" width="40" height="40" align="center">&nbsp;فورة</h1>
 
-قسّم تشيك روم البلايستيشن بين الشلة: كل واحد يدفع على قد ما لعب، وطلباته هو بس.
+<p align="center"><b>كل واحد يدفع على قد ما لعب.</b><br>قسّم تشيك روم البلايستيشن بين الشلة: وقتك إنت وطلباتك إنت.</p>
 
-### [افتح التطبيق](https://hesab-elroom.vercel.app/app/) · [صفحة التعريف](https://hesab-elroom.vercel.app)
+<p align="center">
+<a href="https://hesab-elroom.vercel.app/app/"><img src="https://img.shields.io/badge/افتح_التطبيق-f2c71b?style=for-the-badge" alt="افتح التطبيق"></a>
+<a href="https://hesab-elroom.vercel.app"><img src="https://img.shields.io/badge/صفحة_التعريف-3d6650?style=for-the-badge" alt="صفحة التعريف"></a>
+</p>
 
-من غير تسجيل، ومن غير سيرفر، وبيشتغل من غير نت.
+<p align="center">
+<img src="https://img.shields.io/badge/offline-PWA-3d6650" alt="Offline PWA">
+<img src="https://img.shields.io/badge/no-account-3d6650" alt="No account">
+<img src="https://img.shields.io/badge/UI-Egyptian_Arabic-3d6650" alt="Egyptian Arabic UI">
+<img src="https://img.shields.io/badge/React-TypeScript-3d6650" alt="React and TypeScript">
+</p>
+
+<p align="center"><a href="#تستخدمه-إزاي">الاستخدام</a> · <a href="#الحساب-بيتقسم-إزاي">الحساب</a> · <a href="#شاشات-تانية">الشاشات</a> · <a href="#حطه-على-موبايلك">التثبيت</a> · <a href="#للمطورين">للمطورين</a></p>
+
+<p align="center"><a href="README.md">English</a> · <b>العربية</b></p>
 
 ![شاشة الماتش والحساب والإيصال](docs/media/hero.png)
 
 ## بيعمل إيه
 
-- عداد منفصل لكل زبون
-- سعر السنجل لواحد أو اتنين، والمالتي لتلاتة أو أربعة، بيتحول لوحده
-- بيفكرك تقول للستاف لما العداد محتاج يتغير
-- قرعة لمين يلعب ومين يستنى الدور
-- كل طلب على اللي أخده
-- إيصال على واتساب، صورة أو رسالة
-- نتايج الماتشات، ومين الكوز
-- سجل باللي لسه عليهم فلوس، ونسخة احتياطية
+<table>
+<tr>
+<td width="33%" valign="top"><b>عداد لكل زبون</b><br>قاعد بره؟ مش هتدفع الوقت ده.</td>
+<td width="33%" valign="top"><b>سنجل أو مالتي</b><br>لاتنين أو لأربعة، بيتحول لوحده.</td>
+<td width="33%" valign="top"><b>تنبيه الستاف</b><br>بيقولك إمتى العداد يتغير.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b>الطلب على صاحبه</b><br>اللي أخد يدفع.</td>
+<td width="33%" valign="top"><b>إيصال واتساب</b><br>صورة أو رسالة.</td>
+<td width="33%" valign="top"><b>مين لسه عليه</b><br>سجل بالقعدات، ونسخة احتياطية.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><b>القرعة</b><br>مين يلعب ومين يستنى الدور.</td>
+<td width="33%" valign="top"><b>النتايج</b><br>ومين الكوز: أكتر واحد لبس جوان.</td>
+<td width="33%" valign="top"><b>من غير نت</b><br>ثبّته زي أي تطبيق.</td>
+</tr>
+</table>
 
 ## تستخدمه إزاي
 
@@ -52,7 +73,13 @@
 3. فترات كل واحد بتتجمع، وتتقرب <b>لفوق مرة واحدة</b> لأقرب جنيه.
 4. وبعدين بتتضاف طلباته.
 
-مثال بسعر ١٠٠ جنيه في الساعة: علي وعمر لعبوا ربع ساعة، وعلي كمل ٤٥ دقيقة لوحده. عمر يدفع ١٣، وعلي يدفع ٨٨.
+**مثال** بسعر ١٠٠ جنيه في الساعة. علي وعمر لعبوا ربع ساعة، وعلي كمل ٤٥ دقيقة لوحده:
+
+| الفترة | في الملعب | تمنها | علي | عمر |
+|---|---|--:|--:|--:|
+| أول ١٥ دقيقة | علي وعمر | ٢٥ | ١٢٫٥ | ١٢٫٥ |
+| بعدها ٤٥ دقيقة | علي | ٧٥ | ٧٥ | |
+| **يدفع** (متقرب لفوق) | | | **٨٨** | **١٣** |
 
 ## شاشات تانية
 
