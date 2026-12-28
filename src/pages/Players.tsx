@@ -7,6 +7,7 @@ import { Icon } from '../components/Icon';
 import { useSheet } from '../components/useSheet';
 import type { Player } from '../lib/types';
 import { uid } from '../lib/uid';
+import { addPlayer, deletePlayer, updatePlayer } from '../lib/services/data';
 import { useStore } from '../store';
 
 export function Players() {
@@ -19,18 +20,12 @@ export function Players() {
   const add = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || taken(name)) return;
-    update((d) => ({ ...d, players: [...d.players, { id: uid(), name: name.trim() }] }));
+    update(addPlayer({ id: uid(), name: name.trim() }));
     setName('');
   };
 
   const rename = (player: Player) => {
-    const renamed = (p: Player) => (p.id === player.id ? player : p);
-    // the open session follows the fix; paid ones stay as they were
-    update((d) => ({
-      ...d,
-      players: d.players.map(renamed),
-      sessions: d.sessions.map((s) => (s.status === 'open' ? { ...s, players: s.players.map(renamed) } : s)),
-    }));
+    update(updatePlayer(player));
     close();
   };
 
@@ -87,7 +82,7 @@ export function Players() {
             title={`تمسح ${chosen.name}؟`}
             yes="امسح"
             onClose={close}
-            onYes={() => update((d) => ({ ...d, players: d.players.filter((p) => p.id !== chosen.id) }))}
+            onYes={() => update(deletePlayer(chosen.id))}
           />
         )}
       </Sheets>

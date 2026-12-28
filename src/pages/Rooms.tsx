@@ -6,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { useSheet } from '../components/useSheet';
 import type { Item, Room } from '../lib/types';
 import { uid } from '../lib/uid';
+import { deleteRoom, saveRoom } from '../lib/services/data';
 import { useStore } from '../store';
 
 // inputs keep strings while typing; native validation guarantees whole pounds on submit
@@ -32,13 +33,8 @@ export function Rooms() {
   const { sheet, of, open, close } = useSheet();
   const chosen = data.rooms.find((r) => r.id === of);
 
-  const saveRoom = (room: Room) => {
-    update((data) => ({
-      ...data,
-      rooms: data.rooms.some((r) => r.id === room.id)
-        ? data.rooms.map((r) => (r.id === room.id ? room : r))
-        : [...data.rooms, room],
-    }));
+  const save = (room: Room) => {
+    update(saveRoom(room));
     close();
   };
 
@@ -87,14 +83,14 @@ export function Rooms() {
         ))}
       </AnimatePresence>
       <button onClick={() => open('room')}>+ روم جديدة</button>
-      <Sheets>{sheet === 'room' && <RoomDialog room={chosen} onSave={saveRoom} onClose={close} />}</Sheets>
+      <Sheets>{sheet === 'room' && <RoomDialog room={chosen} onSave={save} onClose={close} />}</Sheets>
       <Sheets>
         {sheet === 'remove' && chosen && (
           <Confirm
             title={`تمسح ${chosen.name}؟`}
             yes="امسح"
             onClose={close}
-            onYes={() => update((d) => ({ ...d, rooms: d.rooms.filter((r) => r.id !== chosen.id) }))}
+            onYes={() => update(deleteRoom(chosen.id))}
           />
         )}
       </Sheets>

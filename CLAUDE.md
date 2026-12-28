@@ -34,6 +34,7 @@ SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, afte
 ## Code
 
 - `src/lib/`: pure logic, no React (`money`, `session`, `storage`, `share`)
+- `src/lib/services/`: every change to saved data (`session`, `data`). Do not write updaters inline in UI
 - `src/store.tsx`: all data, saved to `localStorage` key `ps-room`
 - `src/pages/`, `src/components/`: UI. `Dialog.tsx` wraps Radix Dialog
 - `src/index.css`: app styles. Tailwind v4: tokens in `@theme`, shared shapes in `@layer components`, one-off layout as utilities on the 4px scale

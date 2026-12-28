@@ -10,8 +10,8 @@ import { cue, isMuted, setMuted } from '../lib/feedback';
 import { computeBill, modeOf } from '../lib/money';
 import { forgotten, running } from '../lib/session';
 import { BACKUP_KEY, homeStats, needsBackup } from '../lib/stats';
-import { uid } from '../lib/uid';
 import type { Room, Session } from '../lib/types';
+import { addSession, newSession } from '../lib/services/data';
 import { useStore } from '../store';
 
 export function Home() {
@@ -29,16 +29,7 @@ export function Home() {
   const owed = debts(data.sessions).reduce((sum, d) => sum + d.total, 0);
 
   const start = (room: Room) => {
-    const session = {
-      id: uid(),
-      room: structuredClone(room),
-      players: [],
-      periods: [],
-      orders: [],
-      status: 'open' as const,
-      createdAt: Date.now(),
-    };
-    update((d) => ({ ...d, sessions: [...d.sessions, session] }));
+    update(addSession(newSession(room, Date.now())));
     navigate('/session');
   };
 

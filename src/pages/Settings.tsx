@@ -7,12 +7,13 @@ import { shareFile } from '../lib/share';
 import { emptyData, parseBackup } from '../lib/storage';
 import { BACKUP_KEY } from '../lib/stats';
 import type { Data } from '../lib/types';
+import { setPayTo } from '../lib/services/data';
 import { useStore } from '../store';
 
 export function Settings() {
   const { data, update } = useStore();
   const [muted, showMuted] = useState(isMuted);
-  const [payTo, setPayTo] = useState(data.payTo ?? '');
+  const [payTo, setTyped] = useState(data.payTo ?? '');
   const [incoming, setIncoming] = useState<Data | null>(null);
   const { sheet, open, close } = useSheet();
   const [message, setMessage] = useState('');
@@ -46,7 +47,7 @@ export function Settings() {
     update(emptyData);
     localStorage.removeItem(BACKUP_KEY);
     localStorage.removeItem('ps-room-broken'); // the copy kept when the data would not load
-    setPayTo('');
+    setTyped('');
     close();
     setMessage('كل البيانات اتمسحت');
   };
@@ -66,7 +67,7 @@ export function Settings() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
+          update(setPayTo(payTo));
           setMessage('الرقم اتحفظ');
         }}
       >
@@ -77,7 +78,7 @@ export function Settings() {
             autoCapitalize="none"
             autoCorrect="off"
             value={payTo}
-            onChange={(e) => setPayTo(e.target.value)}
+            onChange={(e) => setTyped(e.target.value)}
           />
         </label>
         <button>احفظ الرقم</button>
@@ -106,7 +107,7 @@ export function Settings() {
             onClose={close}
             onYes={() => {
               update(() => incoming);
-              setPayTo(incoming.payTo ?? '');
+              setTyped(incoming.payTo ?? '');
               backedUp();
               setMessage('البيانات رجعت');
             }}

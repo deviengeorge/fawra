@@ -20,6 +20,7 @@ import { markPaid, setActual, setPeriods, togglePaid } from '../lib/services/ses
 import { running } from '../lib/session';
 import { shareText, waLink } from '../lib/share';
 import { playerText, summaryText } from '../lib/summary';
+import { deleteSession, setPayTo } from '../lib/services/data';
 import { useStore } from '../store';
 
 export function Check() {
@@ -249,7 +250,7 @@ export function Check() {
           <PayToDialog
             current={data.payTo ?? ''}
             onSave={(payTo) => {
-              update((d) => ({ ...d, payTo }));
+              update(setPayTo(payTo ?? ''));
               close();
             }}
             onClose={close}
@@ -264,7 +265,7 @@ export function Check() {
             yes="امسح القعدة"
             onClose={close}
             onYes={() => {
-              update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }));
+              update(deleteSession(session.id));
             }}
           />
         )}

@@ -36,6 +36,7 @@ import {
 import { forgotten, newOrder, running, switchAlert } from '../lib/session';
 import type { Order, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
+import { addPlayer, deleteSession } from '../lib/services/data';
 import { useStore } from '../store';
 
 const ALERTS = { single: 'قول للستاف يشغّل سنجل', multi: 'قول للستاف يحوّل مالتي', stop: 'قول للستاف يوقف العداد' };
@@ -85,7 +86,7 @@ function Board({ session }: { session: Session }) {
   const createAndJoin = (value: string) => {
     const existing = data.players.find((p) => p.name === value);
     const player = existing ?? { id: uid(), name: value };
-    if (!existing) update((d) => ({ ...d, players: [...d.players, player] }));
+    if (!existing) update(addPlayer(player));
     if (!session.players.some((p) => p.id === player.id)) join(player);
   };
 
@@ -292,7 +293,7 @@ function Board({ session }: { session: Session }) {
             title="تلغي القعدة وتمسحها؟"
             yes="امسح القعدة"
             onClose={close}
-            onYes={() => update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }))}
+            onYes={() => update(deleteSession(session.id))}
           />
         )}
       </Sheets>
