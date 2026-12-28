@@ -4,6 +4,7 @@ import { Clock, useNow } from '../components/Clock';
 import { Icon } from '../components/Icon';
 import { useHold } from '../components/useHold';
 import { MODE } from '../lib/format';
+import { debts } from '../lib/debts';
 import { computeBill, modeOf } from '../lib/money';
 import { forgotten, running } from '../lib/session';
 import { BACKUP_KEY, homeStats, needsBackup } from '../lib/stats';
@@ -17,6 +18,7 @@ export function Home() {
   const hold = useHold();
   const open = data.sessions.find((s) => s.status === 'open');
   const stats = homeStats(data.sessions, Date.now());
+  const owed = debts(data.sessions).reduce((sum, d) => sum + d.total, 0);
 
   const start = (room: Room) => {
     const session = {
@@ -54,6 +56,7 @@ export function Home() {
           </div>
         </>
       )}
+      {owed > 0 && <Link className="card next mt-2" to="/history">لسه ما اتدفعش: {owed} ج <Icon name="next" /></Link>}
       {needsBackup(data.sessions, Number(localStorage.getItem(BACKUP_KEY))) && (
         <Link className="card next mt-2" to="/backup">القعدات دي على الموبايل ده بس، احفظ نسخة <Icon name="next" /></Link>
       )}

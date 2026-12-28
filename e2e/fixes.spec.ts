@@ -275,6 +275,8 @@ test('transfer number goes into messages, and an unpaid share shows as a debt', 
   await card(page, 'عمر').getByRole('button', { name: 'علّم إنه دفع' }).click();
   await button(page, 'تم الدفع').click();
   await button(page, 'أيوه، اتدفع').click();
+  await nav(page, 'الرئيسية');
+  await expect(page.getByRole('link', { name: /لسه ما اتدفعش/ })).toContainText('ج');
   await nav(page, 'السجل');
   await expect(page.getByRole('heading', { name: 'لسه عليهم فلوس' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'فكّره على واتساب' })).toHaveAttribute('href', /wa\.me.*ali%40instapay/);
