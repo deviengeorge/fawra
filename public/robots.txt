@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hesab-elroom.vercel.app/sitemap.xml
+Sitemap: https://fowra.vercel.app/sitemap.xml

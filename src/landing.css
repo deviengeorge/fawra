@@ -2,18 +2,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: 1rem;
 }
+.top,
 main,
 footer {
-  max-width: 40rem;
+  max-width: 70rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
 h1 {
-  font-size: clamp(2.6rem, 12vw, 5.5rem);
+  font-size: clamp(2.6rem, 11vw, 5rem);
 }
 h2 {
-  font-size: 2.1rem;
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
   margin-block-end: 1rem;
 }
 h3 {
@@ -22,8 +24,54 @@ h3 {
 p {
   margin: 0;
 }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 800 1.5rem var(--display);
+  color: inherit;
+  text-decoration: none;
+}
+.brand img {
+  border-radius: var(--radius-btn);
+  box-shadow: 0 0 0 1px var(--field-line);
+}
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.top nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.6rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+.top nav a:hover {
+  color: var(--text);
+}
+.top nav a.open {
+  color: var(--clock);
+}
+
 .hero {
-  padding-block: 2.5rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  padding-block: 1.5rem;
+}
+.pitch {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -37,6 +85,12 @@ p {
   font-size: 1.1rem;
   color: var(--soft);
   max-width: 34ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
 }
 .cta {
   display: inline-block;
@@ -55,21 +109,147 @@ p {
   outline-offset: -5px;
   outline-color: var(--ink);
 }
+.more {
+  color: var(--text);
+  text-underline-offset: 0.3em;
+}
 .note {
   color: var(--soft);
   font-size: 0.85rem;
 }
 
-.brand {
+/* the tour: a plain list without scripts, one screen at a time with them */
+.demo {
+  text-align: center;
+}
+.demo h2 {
+  font-size: 1.5rem;
+}
+.slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+.slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.slide h3 {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-block-start: 1.25rem;
-  font: 800 1.5rem var(--display);
+  gap: 0.5rem;
 }
-.brand img {
+.slide p {
+  color: var(--soft);
+  max-width: 34ch;
+}
+.num {
+  background: var(--clock);
+  color: var(--ink);
+  min-width: 1.6em;
   border-radius: var(--radius-btn);
-  box-shadow: 0 0 0 1px var(--field-line);
+}
+.phone {
+  position: relative;
+  width: min(280px, 74vw, max(210px, (100svh - 390px) / 2));
+  border: 8px solid var(--field-deep);
+  outline: 2px solid var(--field-line);
+  border-radius: 34px;
+  overflow: hidden;
+  cursor: pointer;
+  margin-block-end: 0.5rem;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tap {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  border: 3px solid var(--clock);
+  outline: 2px solid var(--ink);
+  animation: tap 1.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes tap {
+  from {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+/* all slides share one cell, so the tallest sets the height and nothing jumps */
+.tour .slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.tour .slide.on {
+  visibility: visible;
+}
+.tour .slide.on .phone img {
+  animation: screen 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes screen {
+  from {
+    transform: translateX(-24px);
+    opacity: 0.4;
+  }
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+.controls[hidden] {
+  display: none;
+}
+.dots {
+  display: flex;
+  gap: 0.25rem;
+}
+.controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid var(--field-line);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: inherit;
+  font: 700 1.1rem var(--display);
+  cursor: pointer;
+}
+.controls button[aria-current='true'] {
+  background: var(--clock);
+  border-color: var(--clock);
+  color: var(--ink);
+}
+.controls .play {
+  padding-inline: 1rem;
+  font-size: 0.95rem;
+}
+.controls [data-go] {
+  display: none;
+}
+
+main > section {
+  margin-block: 4.5rem;
 }
 
 /* the arguments everyone knows, each answered */
@@ -87,10 +267,10 @@ p {
   padding: 1.1rem 1.25rem;
 }
 .pains li:nth-child(odd) {
-  rotate: -1deg;
+  rotate: -0.6deg;
 }
 .pains li:nth-child(even) {
-  rotate: 1deg;
+  rotate: 0.6deg;
 }
 .pains li:first-child {
   background: var(--clock);
@@ -103,53 +283,17 @@ p {
   max-width: 45ch;
 }
 
-/* example broadcast */
-.broadcast {
-  margin-block: 1.5rem 0;
+.compare {
+  display: grid;
+  gap: 1.25rem;
+  margin-block-start: 1rem;
 }
-.broadcast figcaption {
-  color: var(--soft);
-  font-size: 0.85rem;
-  margin-block-end: 0.5rem;
-}
-.bug {
-  clip-path: var(--cut);
-  display: flex;
-  background: var(--strap);
-  color: var(--ink);
-}
-.bug > div {
-  flex: 1;
-  padding: 0.5rem 1rem;
-  font: 800 1.3rem var(--display);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.bug > div::before {
-  content: '';
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--live);
-  animation: blink 1.6s steps(2, start) infinite;
-}
-.bug > div.time {
-  flex: none;
-  background: var(--clock);
-  font-size: 2rem;
-}
-.bug > div.time::before {
-  display: none;
-}
-@keyframes blink {
-  to {
-    visibility: hidden;
-  }
+.split h3 {
+  margin-block-end: 0.4rem;
 }
 .lineup {
   list-style: none;
-  margin: 2px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 2px;
@@ -165,10 +309,6 @@ p {
   padding-inline-start: 1rem;
   min-height: 3.25rem;
   font-variant-numeric: tabular-nums;
-  animation: in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.lineup li:nth-child(2) {
-  animation-delay: 0.12s;
 }
 .lineup b {
   font: 800 1.25rem var(--display);
@@ -187,12 +327,6 @@ p {
   display: grid;
   place-items: center;
 }
-.split {
-  margin-block-start: 1.25rem;
-}
-.split h3 {
-  margin-block-end: 0.4rem;
-}
 .split.flat h3,
 .split.flat li {
   color: var(--soft);
@@ -203,31 +337,30 @@ p {
 .split.flat bdi {
   background: transparent;
 }
-@keyframes in {
-  from {
-    transform: translateX(40px);
-    opacity: 0;
-  }
-}
 
-section {
-  margin-block: 4.5rem;
-}
-.timeline {
+.features {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0 2rem;
 }
-.timeline li {
+.features li {
   border-block-start: 2px solid var(--field-line);
   padding-block: 1.1rem 1.4rem;
 }
-.timeline h3 {
+.features h3 {
   color: var(--clock);
   margin-block-end: 0.25rem;
 }
-.timeline p {
+.features p {
   color: var(--soft);
+}
+
+.list {
+  max-width: 45rem;
+  margin-block-start: 1rem;
 }
 details {
   border-block-start: 2px solid var(--field-line);
@@ -264,11 +397,17 @@ summary h3 {
   display: inline;
   font-size: 1.15rem;
 }
-details p {
+details p,
+details ol {
   color: var(--soft);
+  margin: 0;
   padding-block-end: 1rem;
   max-width: 65ch;
 }
+details ol {
+  padding-inline-start: 1.5rem;
+}
+
 .end {
   display: flex;
   flex-direction: column;
@@ -280,11 +419,39 @@ footer {
   font-size: 0.75rem;
   padding-block: 1.5rem;
 }
+
+@media (min-width: 30rem) {
+  .controls [data-go] {
+    display: block;
+  }
+}
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    align-items: center;
+    gap: 4rem;
+    padding-block: 2rem;
+  }
+  .compare,
+  .pains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pains li:first-child {
+    grid-column: 1 / -1;
+  }
+  .end {
+    align-items: center;
+    text-align: center;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   html {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto;
+  }
+  .tap {
+    opacity: 1;
   }
 }

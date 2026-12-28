@@ -2,7 +2,26 @@
   "framework": "vite",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/app/:path*", "destination": "/app/index.html" },
-    { "source": "/app", "destination": "/app/index.html" }
+    {
+      "source": "/app/:path*",
+      "destination": "/app/index.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "hesab-elroom.vercel.app"
+        }
+      ],
+      "destination": "https://fowra.vercel.app/",
+      "permanent": true
+    }
   ]
 }

@@ -1,12 +1,12 @@
 <p align="center"><img src="docs/media/banner.png" alt="فورة: everyone pays for the time they played" width="100%"></p>
 
-<h1 align="center"><img src="public/icon.svg" alt="" width="40" height="40" align="center">&nbsp;فورة (Fawra)</h1>
+<h1 align="center"><img src="public/icon.svg" alt="" width="40" height="40" align="center">&nbsp;فورة (Fowra)</h1>
 
 <p align="center"><b>Split the PlayStation room check by who actually played.</b><br>Each friend pays for their own playing time and their own orders.</p>
 
 <p align="center">
-<a href="https://hesab-elroom.vercel.app/app/"><img src="https://img.shields.io/badge/Open_the_app-f2c71b?style=for-the-badge" alt="Open the app"></a>
-<a href="https://hesab-elroom.vercel.app"><img src="https://img.shields.io/badge/Landing_page-3d6650?style=for-the-badge" alt="Landing page"></a>
+<a href="https://fowra.vercel.app/app/"><img src="https://img.shields.io/badge/Open_the_app-f2c71b?style=for-the-badge" alt="Open the app"></a>
+<a href="https://fowra.vercel.app"><img src="https://img.shields.io/badge/Landing_page-3d6650?style=for-the-badge" alt="Landing page"></a>
 </p>
 
 <p align="center">
@@ -94,7 +94,7 @@ so a stray tap never stops the clock.
 
 ## Install on your phone
 
-Open [the app](https://hesab-elroom.vercel.app/app/), then:
+Open [the app](https://fowra.vercel.app/app/), then:
 
 - **Android:** browser menu, "Add to Home screen"
 - **iPhone:** Share button, "Add to Home Screen"
@@ -111,6 +111,7 @@ React, TypeScript, Vite, Tailwind CSS, installable PWA. Hosted on Vercel.
 ```bash
 npm install
 npm run dev                      # local development
+npm run lint                     # oxlint + oxfmt check, `npm run fix` applies
 npm test                         # money, periods, backup parsing
 npx playwright install chromium  # once
 npm run test:e2e                 # browser tests

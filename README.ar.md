@@ -7,8 +7,8 @@
 <p align="center"><b>كل واحد يدفع على قد ما لعب.</b><br>قسّم تشيك روم البلايستيشن بين الشلة: وقتك إنت وطلباتك إنت.</p>
 
 <p align="center">
-<a href="https://hesab-elroom.vercel.app/app/"><img src="https://img.shields.io/badge/افتح_التطبيق-f2c71b?style=for-the-badge" alt="افتح التطبيق"></a>
-<a href="https://hesab-elroom.vercel.app"><img src="https://img.shields.io/badge/صفحة_التعريف-3d6650?style=for-the-badge" alt="صفحة التعريف"></a>
+<a href="https://fowra.vercel.app/app/"><img src="https://img.shields.io/badge/افتح_التطبيق-f2c71b?style=for-the-badge" alt="افتح التطبيق"></a>
+<a href="https://fowra.vercel.app"><img src="https://img.shields.io/badge/صفحة_التعريف-3d6650?style=for-the-badge" alt="صفحة التعريف"></a>
 </p>
 
 <p align="center">
@@ -95,7 +95,7 @@
 
 ## حطه على موبايلك
 
-افتح [التطبيق](https://hesab-elroom.vercel.app/app/)، وبعدين:
+افتح [التطبيق](https://fowra.vercel.app/app/)، وبعدين:
 
 - **أندرويد:** قايمة المتصفح، "إضافة إلى الشاشة الرئيسية"
 - **آيفون:** زرار المشاركة، "إضافة إلى الشاشة الرئيسية"

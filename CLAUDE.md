@@ -1,9 +1,9 @@
-# فورة (Fawra)
+# فورة (Fowra)
 
 Offline PWA that splits a PlayStation room check among friends in Egypt: each pays
 for their own playing time plus their own orders.
 
-Live: https://hesab-elroom.vercel.app (landing `/`, app `/app/`). Push to `main`
+Live: https://fowra.vercel.app (landing `/`, app `/app/`). Push to `main`
 deploys through Vercel.
 
 ## Read first
@@ -23,8 +23,9 @@ The spec's look and dialog details predate the redesign; `DESIGN.md` and the cod
 ```bash
 npm run dev
 npm test            # money, periods, backup parsing
+npm run lint        # oxlint + oxfmt check; `npm run fix` applies
 npm run test:e2e    # builds, serves, runs Playwright
-BASE_URL=https://hesab-elroom.vercel.app npm run test:e2e   # against live
+BASE_URL=https://fowra.vercel.app npm run test:e2e   # against live
 SHOTS=/some/dir npm run test:e2e shots                      # every screen, two phone sizes
 python scripts/og.py   # redraw og.png and PWA icons (needs Python Playwright)
 SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, after `shots`
@@ -36,7 +37,9 @@ SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, afte
 - `src/store.tsx`: all data, saved to `localStorage` key `ps-room`
 - `src/pages/`, `src/components/`: UI. `Dialog.tsx` wraps Radix Dialog
 - `src/index.css`: app styles. Tailwind v4: tokens in `@theme`, shared shapes in `@layer components`, one-off layout as utilities on the 4px scale
-- `index.html` + `src/landing.css`: static landing, no React
+- `index.html` + `src/landing.css` + `src/landing.ts`: static landing, no React. Tour screens in `public/guide`
+- Landing FAQ, steps and install text repeat in its JSON-LD and `public/llms.txt`: change together
+- `hesab-elroom.vercel.app` (old address) still serves `/app`, where old data lives: do not redirect it
 - `src/styles/theme.css`: color tokens shared by app and landing
 
 ## Rules
