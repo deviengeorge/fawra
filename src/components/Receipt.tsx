@@ -11,7 +11,8 @@ import { Dialog } from './Dialog';
 export function Receipt({ session, line, onClose }: { session: Session; line: BillLine; onClose: () => void }) {
   const { data } = useStore();
   const [image, setImage] = useState<{ file: File; url: string; detailed: boolean } | null>(null);
-  const [failed, setFailed] = useState(false);
+  // which version could not be drawn, so the error does not follow the other one
+  const [failedFor, setFailedFor] = useState<boolean | null>(null);
   const [detailed, setDetailed] = useState(false);
 
   // built up front: iOS rejects navigator.share after slow async work
@@ -21,7 +22,9 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
       (file) => {
         if (!closed) setImage({ file, url: URL.createObjectURL(file), detailed });
       },
-      () => setFailed(true),
+      () => {
+        if (!closed) setFailedFor(detailed);
+      },
     );
     return () => {
       closed = true;
@@ -39,6 +42,7 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
 
   // never send the other version while this one is drawn
   const ready = image?.detailed === detailed;
+  const failed = !ready && failedFor === detailed;
   const shown = receiptLayout(session, line, detailed, data.payTo);
   const tallest = receiptLayout(session, line, true, data.payTo); // the session cannot change while this dialog is open
 

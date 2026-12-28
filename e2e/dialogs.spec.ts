@@ -69,3 +69,30 @@ test('the live tab survives a reload and the back button from the check', async 
   await page.goBack();
   await expect(button(page, /^الطلبات/)).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('a receipt error does not stick to the version that did draw', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await chip(page, 'علي').click();
+  await button(page, 'ابدأ سنجل').click();
+  await button(page, 'تمام، قولتله').click();
+  await at(page, 60);
+  await button(page, 'الحساب').click();
+  await button(page, 'وقّف العداد وحاسب').click();
+  await button(page, 'تمام، قولتله').click();
+  await page.locator('summary').click();
+  await button(page, 'الإيصال').click();
+  await expect(button(page, 'ابعت صورة')).toBeEnabled();
+
+  await page.evaluate(() => {
+    const draw = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (done) {
+      HTMLCanvasElement.prototype.toBlob = draw; // fail once
+      done(null);
+    };
+  });
+  const failure = page.getByText('معرفناش نعمل الصورة. ابعتها رسالة.');
+  await button(page, /بالتفاصيل/).click();
+  await expect(failure).toBeVisible();
+  await button(page, /بالتفاصيل/).click();
+  await expect(failure).toHaveCount(0);
+});
