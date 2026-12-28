@@ -42,8 +42,8 @@
 
 @layer base {
   /* keep scrolled-to and focused things clear of the match tabs and the bottom bars */
-  /* app feel: a pull never bounces the page, a long press never selects text */
-  html { scroll-padding-block: 4.5rem 11rem; overscroll-behavior-y: none; }
+  /* app feel: a long press never selects text. Pull-to-refresh stays: it is how the app reloads */
+  html { scroll-padding-block: 4.5rem 11rem; }
   body { @apply select-none; -webkit-touch-callout: none; }
   input, textarea { @apply select-text; }
   button, .button, nav a, summary { touch-action: manipulation; }
