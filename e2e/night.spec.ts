@@ -152,3 +152,18 @@ test('settings: transfer number is kept, erase all empties the phone', async ({ 
   await expect(page.getByRole('status')).toHaveText('كل البيانات اتمسحت');
   await expect(number).toHaveValue('');
 });
+
+test('two open tabs do not overwrite each other', async ({ page, context }) => {
+  const other = await context.newPage();
+  await page.goto('/app/players');
+  await other.goto('/app/players');
+  for (const [tab, name] of [
+    [page, 'علي'],
+    [other, 'منى'],
+  ] as const) {
+    await tab.getByPlaceholder('اسم جديد').fill(name);
+    await tab.getByRole('button', { name: 'ضيف', exact: true }).click();
+  }
+  await page.reload();
+  await expect(page.getByRole('listitem')).toHaveCount(2);
+});

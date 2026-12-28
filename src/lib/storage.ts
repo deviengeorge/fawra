@@ -1,6 +1,6 @@
 import type { Data } from './types';
 
-const KEY = 'ps-room';
+export const KEY = 'ps-room';
 export const emptyData = (): Data => ({ version: 6, players: [], rooms: [], sessions: [] });
 
 type Check = (v: unknown) => boolean;

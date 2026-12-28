@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { revise } from './lib/session';
-import { load, save } from './lib/storage';
+import { load, parseBackup, save, KEY } from './lib/storage';
 import type { Data, Session } from './lib/types';
 
 type Store = {
@@ -14,6 +14,14 @@ const Ctx = createContext<Store | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState(load);
   useEffect(() => save(data), [data]);
+  // the installed app and a browser tab share storage: take the other one's save, or ours would overwrite it
+  useEffect(() => {
+    const sync = (e: StorageEvent) => {
+      if (e.key === KEY && e.newValue) setData(parseBackup(e.newValue));
+    };
+    addEventListener('storage', sync);
+    return () => removeEventListener('storage', sync);
+  }, []);
   // ask the browser not to evict our data under storage pressure
   useEffect(() => void navigator.storage?.persist?.(), []);
   const updateSession: Store['updateSession'] = (id, fn) =>
