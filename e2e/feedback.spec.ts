@@ -60,3 +60,18 @@ test('the home toggle silences sound and buzz, and stays off', async ({ page }) 
   await acknowledge(page, 'قول للستاف يوقف العداد');
   expect(await fx(page)).toEqual([]);
 });
+
+test('the draw changes nothing until applied, and never starts the clock', async ({ page }) => {
+  await startSession(page, ['علي', 'عمر', 'سيف']);
+  await button(page, 'قرعة: مين يلعب؟').click();
+  await button(page, 'اعمل القرعة').click();
+  await button(page, 'إغلاق').click();
+  await expect(page.locator('.pitch')).toHaveCount(0);
+
+  await button(page, 'قرعة: مين يلعب؟').click();
+  await button(page, 'اعمل القرعة').click();
+  await button(page, 'طبّق').click();
+  await expect(page.locator('.pitch .chip')).toHaveCount(2);
+  await expect(page.getByText(/^الدور: 1\./)).toBeVisible();
+  await expect(button(page, 'ابدأ سنجل')).toBeVisible();
+});

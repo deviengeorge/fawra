@@ -9,6 +9,7 @@ import { Empty } from '../components/Empty';
 import { MatchForm, MatchList } from '../components/Matches';
 import { OrderLog } from '../components/OrderLog';
 import { PlayerChip } from '../components/PlayerChip';
+import { Shuffle } from '../components/Shuffle';
 import { useHold } from '../components/useHold';
 import { cue } from '../lib/feedback';
 import { duration, MODE } from '../lib/format';
@@ -44,6 +45,7 @@ function Board({ session }: { session: Session }) {
   const [removed, setRemoved] = useState<Order | null>(null);
   const [scoring, setScoring] = useState(false);
   const [discarding, setDiscarding] = useState(false);
+  const [shuffling, setShuffling] = useState(false);
   const [tab, setTab] = useState<'match' | 'orders'>('match');
 
   const hold = useHold();
@@ -154,6 +156,8 @@ function Board({ session }: { session: Session }) {
   const pitch = bill.lines.filter((l) => draft.includes(l.id));
   const bench = bill.lines.filter((l) => !draft.includes(l.id));
 
+  const queue = (session.queue ?? []).flatMap((id) => bench.filter((l) => l.id === id));
+
   // shared layoutId makes a player slide between bench and pitch
   const player = (line: BillLine) => (
     <motion.div className="player" key={line.id} layoutId={line.id} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
@@ -221,7 +225,9 @@ function Board({ session }: { session: Session }) {
             {bench.map(player)}
             <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
           </div>
+          {queue.length > 0 && <p className="muted">الدور: {queue.map((l, i) => `${i + 1}. ${l.name}`).join('، ')}</p>}
           <p className="muted">دوس مطوّل على زبون للاختصارات</p>
+          {session.players.length > 1 && <button className="ghost" onClick={() => setShuffling(true)}>قرعة: مين يلعب؟</button>}
           {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
           {current.length > 1 && <button className="ghost" onClick={() => setScoring(true)}>+ سجّل نتيجة</button>}
           <MatchList
@@ -384,6 +390,21 @@ function Board({ session }: { session: Session }) {
               })}
             </div>
             <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === menuLine.id)?.phone, playerText(session, menuLine, current.length > 0, false, data.payTo))}>ابعتله واتساب</a>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {shuffling && (
+          <Dialog title="القرعة" onClose={() => setShuffling(false)}>
+            <Shuffle
+              players={session.players} onClose={() => setShuffling(false)}
+              onApply={(playing, waiting) => {
+                // only lines them up: the clock still starts from the button
+                setDraft(playing);
+                patch((s) => ({ ...s, queue: waiting }));
+                setShuffling(false);
+              }}
+            />
           </Dialog>
         )}
       </Sheets>

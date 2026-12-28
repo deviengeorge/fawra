@@ -17,9 +17,11 @@ export type Session = {
   /** Players who already handed over their money. */
   paidIds?: string[];
   matches?: Match[];
+  /** Who plays next, in order, from the last draw. */
+  queue?: string[];
 };
 export type Data = {
-  version: 5;
+  version: 6;
   players: Player[];
   rooms: Room[];
   sessions: Session[];

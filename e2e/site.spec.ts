@@ -27,3 +27,11 @@ test('app works offline, including a deep link', async ({ page, context }) => {
   await page.goto('/app/history');
   await expect(page.getByRole('heading', { name: 'السجل' })).toBeVisible();
 });
+
+test('every tab stays inside the installed app, so Chrome shows no address bar', async ({ page }) => {
+  await page.goto('/app/');
+  const { scope } = await (await page.request.get('/manifest.webmanifest')).json();
+  const paths = await page.locator('nav a').evaluateAll((links) => links.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+  expect(paths.length).toBeGreaterThan(0);
+  for (const path of paths) expect(path.startsWith(scope), path).toBe(true);
+});

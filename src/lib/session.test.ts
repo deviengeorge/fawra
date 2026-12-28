@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apply, running, switchAlert, validatePeriods } from './session';
+import { apply, running, switchAlert, validatePeriods, shuffle } from './session';
 import type { Period } from './types';
 
 const p = (start: number, end: number | null, ...playerIds: string[]): Period =>
@@ -37,4 +37,10 @@ it('validatePeriods', () => {
   expect(validatePeriods([p(0, 40, 'a')], 30)).toBe('future');
   expect(validatePeriods([p(0, 10, 'a'), p(5, 20, 'a')], 30)).toBe('overlap');
   expect(validatePeriods([p(0, 10)], 30)).toBe('players');
+});
+
+it('shuffle keeps everyone exactly once', () => {
+  const all = ['a', 'b', 'c', 'd', 'e', 'f'];
+  for (const r of [0, 0.5, 0.999]) expect([...shuffle(all, () => r)].sort()).toEqual(all);
+  expect(all).toEqual(['a', 'b', 'c', 'd', 'e', 'f']);
 });

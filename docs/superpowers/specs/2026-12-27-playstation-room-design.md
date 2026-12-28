@@ -174,3 +174,9 @@ Football broadcast sounds, made with Web Audio (`src/lib/feedback.ts`): no audio
 - Ordinary buttons stay silent
 - The home speaker button turns sound and vibration off; kept per phone (`ps-room-muted`), not in the backup
 - Reduced motion turns the effects off, not the sounds
+
+## Shuffle (قرعة)
+
+- From the match screen: untick who is not playing, pick Single (2) or Multi (4), draw.
+- Result shows the two teams and the waiting order. Drawing alone changes nothing.
+- إغلاق closes. طبّق (small) puts the drawn players on the pitch, pending, and saves the order as the session's `queue` (data version 6). The clock starts only from the usual button.

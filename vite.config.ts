@@ -35,7 +35,8 @@ export default defineConfig({
       manifest: {
         id: '/app/',
         start_url: '/app/',
-        scope: '/app/',
+        // no trailing slash: the home route is /app, and outside the scope Chrome shows its address bar
+        scope: '/app',
         name: 'فورة',
         short_name: 'فورة',
         lang: 'ar-EG',

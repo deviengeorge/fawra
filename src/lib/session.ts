@@ -23,6 +23,15 @@ export function apply(periods: Period[], playerIds: string[], now: number): Peri
     : closed;
 }
 
+export function shuffle<T>(list: T[], random = Math.random): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 /** What to tell the staff when the player count goes from `before` to `after`. */
 export function switchAlert(before: number, after: number): Mode | 'stop' | null {
   if (!after) return before ? 'stop' : null;
