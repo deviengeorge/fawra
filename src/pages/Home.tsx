@@ -43,7 +43,7 @@ export function Home() {
         <h1 className="flex items-center gap-3"><img className="size-12 rounded-btn ring-1 ring-line" src="/icon.svg" alt="" />فورة</h1>
         <div className="flex gap-2">
           <button aria-label="الصوت والاهتزاز" aria-pressed={!muted} onClick={toggleSound}><Icon name={muted ? 'mute' : 'sound'} /></button>
-          <Link to="/backup" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
+          <Link to="/settings" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
         </div>
       </header>
       <p className="muted">كل واحد يدفع على قد ما لعب.</p>
@@ -69,7 +69,7 @@ export function Home() {
       )}
       {owed > 0 && <Link className="card next mt-2" to="/history">لسه ما اتدفعش: {owed} ج <Icon name="next" /></Link>}
       {needsBackup(data.sessions, Number(localStorage.getItem(BACKUP_KEY))) && (
-        <Link className="card next mt-2" to="/backup">القعدات دي على الموبايل ده بس، احفظ نسخة <Icon name="next" /></Link>
+        <Link className="card next mt-2" to="/settings">القعدات دي على الموبايل ده بس، احفظ نسخة <Icon name="next" /></Link>
       )}
       {stats && (
         <div className="tiles mt-2">

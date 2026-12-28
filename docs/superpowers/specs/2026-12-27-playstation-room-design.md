@@ -121,6 +121,11 @@ Each player card also has a WhatsApp button that sends only that player's share
 Share opens the phone's share sheet, where the user picks WhatsApp and the
 contact. Where file sharing is unsupported, the file downloads instead.
 
+## Settings
+
+The last tab (الإعدادات): sound on/off, transfer number, backup, and erase all data
+(confirms first and offers to save a backup; the sound choice is kept).
+
 ## Backup
 
 - Export: one JSON file with all data, shareable to Drive or WhatsApp

@@ -87,7 +87,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click(); await shot('receipt'); await close();
       await nav(page, 'السجل'); await shot('history');
       await nav(page, 'الزباين'); await shot('players');
-      await nav(page, 'النسخة'); await shot('backup');
+      await nav(page, 'الإعدادات'); await shot('backup');
     });
   });
 }

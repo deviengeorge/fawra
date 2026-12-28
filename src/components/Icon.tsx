@@ -17,6 +17,7 @@ const PATHS = {
   rooms: 'M7 8h10a5 5 0 0 1 4 8c-1 2-3 2-5-1H8c-2 3-4 3-5 1a5 5 0 0 1 4-8zM8 10.5v3M6.500 12h3M16 11v.01M18 13v.01',
   history: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l4 2',
   backup: 'M12 3v12m-5-5 5 5 5-5M4 20h16',
+  settings: 'M4 7h9m4 0h3M4 17h3m4 0h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4M9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
 };
 
 export type IconName = keyof typeof PATHS;

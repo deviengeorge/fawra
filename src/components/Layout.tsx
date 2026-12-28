@@ -2,20 +2,20 @@ import { MotionConfig, motion } from 'motion/react';
 import { useLayoutEffect } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { Icon } from './Icon';
-import { Backup } from '../pages/Backup';
 import { Check } from '../pages/Check';
 import { History } from '../pages/History';
 import { Home } from '../pages/Home';
 import { Live } from '../pages/Live';
 import { Players } from '../pages/Players';
 import { Rooms } from '../pages/Rooms';
+import { Settings } from '../pages/Settings';
 
 const NAV = [
   ['/', 'home', 'الرئيسية'],
   ['/players', 'players', 'الزباين'],
   ['/rooms', 'rooms', 'الرومات'],
   ['/history', 'history', 'السجل'],
-  ['/backup', 'backup', 'النسخة'],
+  ['/settings', 'settings', 'الإعدادات'],
 ] as const;
 
 export function Layout() {
@@ -33,7 +33,7 @@ export function Layout() {
           <Route path="/session" element={<Live />} />
           <Route path="/check/:id" element={<Check />} />
           <Route path="/history" element={<History />} />
-          <Route path="/backup" element={<Backup />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </motion.main>

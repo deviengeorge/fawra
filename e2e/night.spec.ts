@@ -114,7 +114,7 @@ test('price changes do not alter the running session', async ({ page }) => {
 });
 
 test('backup export, bad import, restore', async ({ page }) => {
-  await nav(page, 'النسخة');
+  await nav(page, 'الإعدادات');
   const [download] = await Promise.all([page.waitForEvent('download'), button(page, 'احفظ نسخة').click()]);
   const file = test.info().outputPath('backup.txt');
   await download.saveAs(file);
@@ -129,4 +129,17 @@ test('backup export, bad import, restore', async ({ page }) => {
   await dialog(page).getByRole('button', { name: 'استرجع', exact: true }).click();
   await nav(page, 'الرومات');
   await expect(card(page, 'أرينا')).toBeVisible();
+});
+
+test('settings: transfer number is kept, erase all empties the phone', async ({ page }) => {
+  await nav(page, 'الإعدادات');
+  const number = page.getByLabel('إنستاباي أو رقم محفظة');
+  await number.fill('01000000000');
+  await button(page, 'احفظ الرقم').click();
+  await page.reload();
+  await expect(number).toHaveValue('01000000000');
+  await button(page, 'امسح كل البيانات').click();
+  await dialog(page).getByRole('button', { name: 'امسح كل حاجة' }).click();
+  await expect(page.getByRole('status')).toHaveText('كل البيانات اتمسحت');
+  await expect(number).toHaveValue('');
 });

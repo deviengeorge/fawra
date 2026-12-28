@@ -102,7 +102,7 @@ Open [the app](https://hesab-elroom.vercel.app/app/), then:
 ## Your data
 
 Everything stays in your browser on your phone. Clearing browser data deletes it,
-so save a backup file from **النسخة** now and then.
+so save a backup file from **الإعدادات** now and then.
 
 ## Development
 
