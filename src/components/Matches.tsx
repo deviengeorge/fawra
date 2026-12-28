@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import { cue } from '../lib/feedback';
 import { kooz } from '../lib/kooz';
 import type { Match, Player } from '../lib/types';
 import { Dialog, Sheets } from './Dialog';
 import { Icon } from './Icon';
+import { useSheet } from './useSheet';
 
 const names = (players: Player[], ids: string[]) =>
   players
@@ -22,9 +22,7 @@ export function MatchList({
   onRemove?: (id: string) => void;
 }) {
   const worst = kooz(matches);
-  // the sheet lives in the URL (#kooz), so the phone's back button closes it
-  const { hash } = useLocation();
-  const navigate = useNavigate();
+  const { sheet, open, close } = useSheet();
   return (
     <>
       {worst.ids.length > 0 && (
@@ -35,7 +33,7 @@ export function MatchList({
           key={`${matches.length} ${worst.ids}`}
           onClick={() => {
             cue('kooz');
-            navigate({ hash: 'kooz' });
+            open('kooz');
           }}
         >
           <span className="mug">
@@ -48,8 +46,8 @@ export function MatchList({
         </button>
       )}
       <Sheets>
-        {hash === '#kooz' && worst.ids.length > 0 && (
-          <Dialog title="الكوز" onClose={() => navigate(-1)}>
+        {sheet === 'kooz' && worst.ids.length > 0 && (
+          <Dialog title="الكوز" onClose={close}>
             <div className="kooz-stage">
               <span className="mug">
                 <Icon name="cup" />

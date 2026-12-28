@@ -36,3 +36,25 @@ test('staff alert cannot be dismissed by mistake', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(alert).toBeVisible();
 });
+
+test('the back button closes a sheet and stays on the screen', async ({ page }) => {
+  await button(page, 'عدّل').click();
+  await expect(dialog(page)).toBeVisible();
+  await page.goBack();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/app\/rooms$/);
+
+  await startSession(page, ['علي']);
+  await button(page, /· عدّل$/).click();
+  await page.goBack();
+  await expect(dialog(page)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/app\/session$/);
+});
+
+test('discarding a session from its sheet lands on home', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, 'إلغاء القعدة').click();
+  await button(page, 'امسح القعدة').click();
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(page.getByText('إنتو في أنهي روم؟')).toBeVisible();
+});

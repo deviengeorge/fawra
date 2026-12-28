@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
+import { Leave } from '../components/Leave';
 import { Empty } from '../components/Empty';
 import {
   CustomItemDialog,
@@ -19,6 +20,7 @@ import { OrderLog } from '../components/OrderLog';
 import { PlayerChip } from '../components/PlayerChip';
 import { Shuffle } from '../components/Shuffle';
 import { useHold } from '../components/useHold';
+import { useSheet } from '../components/useSheet';
 import { cue } from '../lib/feedback';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
@@ -27,16 +29,11 @@ import type { Item, Order, Period, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
 
-type Sheet =
-  | { kind: 'prices' | 'join' | 'custom' | 'shuffle' | 'score' | 'discard' }
-  | { kind: 'order'; item: Item }
-  | { kind: 'player'; id: string };
-
 const ALERTS = { single: 'قول للستاف يشغّل سنجل', multi: 'قول للستاف يحوّل مالتي', stop: 'قول للستاف يوقف العداد' };
 
 export function Live() {
   const session = useStore().data.sessions.find((s) => s.status === 'open');
-  return session ? <Board session={session} /> : <Navigate to="/" replace />;
+  return session ? <Board session={session} /> : <Leave to="/" />;
 }
 
 function Board({ session }: { session: Session }) {
@@ -51,9 +48,8 @@ function Board({ session }: { session: Session }) {
   const [removed, setRemoved] = useState<Order | null>(null);
   const [tab, setTab] = useState<'match' | 'orders'>('match');
 
-  // one sheet at a time; the staff alert is apart because it can rise over one
-  const [sheet, setSheet] = useState<Sheet | null>(null);
-  const close = () => setSheet(null);
+  // the open sheet is in the URL; the staff alert is apart because it can rise over one
+  const { sheet, of, price, open, close } = useSheet();
   const hold = useHold();
   const [round, setRound] = useState<{ name: string; ids: string[] } | null>(null);
   const [holdHint, setHoldHint] = useState(false);
@@ -132,7 +128,8 @@ function Board({ session }: { session: Session }) {
     setRound({ name: item.name, ids: orders.map((o) => o.id) });
   };
 
-  const menuLine = bill.lines.find((l) => sheet?.kind === 'player' && l.id === sheet.id);
+  const ordering = sheet === 'order' && of !== null && price !== null ? { name: of, price } : null;
+  const menuLine = bill.lines.find((l) => sheet === 'player' && l.id === of);
 
   const drinks = session.orders.reduce((sum, o) => sum + o.price, 0);
 
@@ -170,7 +167,7 @@ function Board({ session }: { session: Session }) {
           playing={current.includes(line.id)}
           shake={shake.id === line.id ? shake.n : 0}
           onTap={() => tap(line.id)}
-          holding={hold(() => setSheet({ kind: 'player', id: line.id }))}
+          holding={hold(() => open('player', { of: line.id }))}
           change={
             !current.length || draft.includes(line.id) === current.includes(line.id)
               ? undefined
@@ -212,7 +209,7 @@ function Board({ session }: { session: Session }) {
         </p>
       )}
 
-      <button className="ghost small" onClick={() => setSheet({ kind: 'prices' })}>
+      <button className="ghost small" onClick={() => open('prices')}>
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
       </button>
 
@@ -224,7 +221,7 @@ function Board({ session }: { session: Session }) {
               نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}
             </button>
           )}
-          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setSheet({ kind: 'join' })}>
+          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => open('join')}>
             + ضيف للروم
           </button>
         </Empty>
@@ -263,7 +260,7 @@ function Board({ session }: { session: Session }) {
               <h2>على الدكة</h2>
               <div className="bench">
                 {bench.map(player)}
-                <button className="chip add" onClick={() => setSheet({ kind: 'join' })}>
+                <button className="chip add" onClick={() => open('join')}>
                   + ضيف للروم
                 </button>
               </div>
@@ -272,13 +269,13 @@ function Board({ session }: { session: Session }) {
               )}
               <p className="muted">دوس مطوّل على زبون للاختصارات</p>
               {session.players.length > 1 && (
-                <button className="ghost" onClick={() => setSheet({ kind: 'shuffle' })}>
+                <button className="ghost" onClick={() => open('shuffle')}>
                   قرعة: مين يلعب؟
                 </button>
               )}
               {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
               {current.length > 1 && (
-                <button className="ghost" onClick={() => setSheet({ kind: 'score' })}>
+                <button className="ghost" onClick={() => open('score')}>
                   + سجّل نتيجة
                 </button>
               )}
@@ -303,13 +300,13 @@ function Board({ session }: { session: Session }) {
                   <button
                     key={item.id}
                     className="ghost justify-between"
-                    onClick={() => setSheet({ kind: 'order', item })}
+                    onClick={() => open('order', { of: item.name, price: item.price })}
                     {...hold(() => buyRound(item))}
                   >
                     {item.name} <span className="text-soft">{item.price} ج</span>
                   </button>
                 ))}
-                <button className="ghost" onClick={() => setSheet({ kind: 'custom' })}>
+                <button className="ghost" onClick={() => open('custom')}>
                   + حاجة تانية
                 </button>
               </div>
@@ -361,7 +358,7 @@ function Board({ session }: { session: Session }) {
       )}
       <div className="stack mt-6">
         {!checkInBar && <button onClick={toCheck}>الحساب</button>}
-        <button className="ghost" onClick={() => setSheet({ kind: 'discard' })}>
+        <button className="ghost" onClick={() => open('discard')}>
           إلغاء القعدة
         </button>
       </div>
@@ -412,7 +409,7 @@ function Board({ session }: { session: Session }) {
       </AnimatePresence>
 
       <Sheets>
-        {sheet?.kind === 'prices' && (
+        {sheet === 'prices' && (
           <PricesDialog
             session={session}
             onSave={(singlePrice, multiPrice) => {
@@ -424,26 +421,24 @@ function Board({ session }: { session: Session }) {
         )}
       </Sheets>
       <Sheets>
-        {sheet?.kind === 'join' && (
-          <JoinDialog outside={outside} onJoin={join} onCreate={createAndJoin} onClose={close} />
-        )}
+        {sheet === 'join' && <JoinDialog outside={outside} onJoin={join} onCreate={createAndJoin} onClose={close} />}
       </Sheets>
       <Sheets>
-        {sheet?.kind === 'custom' && (
+        {sheet === 'custom' && (
           <CustomItemDialog
             onPick={(item) => {
-              setSheet({ kind: 'order', item });
+              open('order', { of: item.name, price: item.price }, true);
             }}
             onClose={close}
           />
         )}
       </Sheets>
       <Sheets>
-        {sheet?.kind === 'order' && (
+        {ordering && (
           <OrderDialog
             session={session}
-            item={sheet.item}
-            onAdd={(playerId) => addOrder(playerId, sheet.item)}
+            item={ordering}
+            onAdd={(playerId) => addOrder(playerId, ordering)}
             onRemove={(id) => patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== id) }))}
             onClose={close}
           />
@@ -462,7 +457,7 @@ function Board({ session }: { session: Session }) {
         )}
       </Sheets>
       <Sheets>
-        {sheet?.kind === 'shuffle' && (
+        {sheet === 'shuffle' && (
           <Dialog title="القرعة" onClose={close}>
             <Shuffle
               players={session.players}
@@ -478,7 +473,7 @@ function Board({ session }: { session: Session }) {
         )}
       </Sheets>
       <Sheets>
-        {sheet?.kind === 'score' && (
+        {sheet === 'score' && (
           <Dialog title="مين كسب؟" onClose={close}>
             <MatchForm
               players={session.players.filter((p) => current.includes(p.id))}
@@ -492,7 +487,7 @@ function Board({ session }: { session: Session }) {
         )}
       </Sheets>
       <Sheets>
-        {sheet?.kind === 'discard' && (
+        {sheet === 'discard' && (
           <Confirm
             title="تلغي القعدة وتمسحها؟"
             yes="امسح القعدة"

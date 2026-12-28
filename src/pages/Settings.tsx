@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
+import { useSheet } from '../components/useSheet';
 import { cue, isMuted, setMuted } from '../lib/feedback';
 import { shareFile } from '../lib/share';
 import { emptyData, parseBackup } from '../lib/storage';
@@ -13,7 +14,7 @@ export function Settings() {
   const [muted, showMuted] = useState(isMuted);
   const [payTo, setPayTo] = useState(data.payTo ?? '');
   const [incoming, setIncoming] = useState<Data | null>(null);
-  const [erasing, setErasing] = useState(false);
+  const { sheet, open, close } = useSheet();
   const [message, setMessage] = useState('');
 
   const toggleSound = () => {
@@ -33,6 +34,7 @@ export function Settings() {
     if (!file) return;
     try {
       setIncoming(parseBackup(await file.text()));
+      open('restore');
       setMessage('');
     } catch {
       setMessage('الملف ده مش نسخة سليمة');
@@ -45,7 +47,7 @@ export function Settings() {
     localStorage.removeItem(BACKUP_KEY);
     localStorage.removeItem('ps-room-broken'); // the copy kept when the data would not load
     setPayTo('');
-    setErasing(false);
+    close();
     setMessage('كل البيانات اتمسحت');
   };
 
@@ -91,17 +93,17 @@ export function Settings() {
       </label>
 
       <h2>مسح البيانات</h2>
-      <button className="danger" onClick={() => setErasing(true)}>
+      <button className="danger" onClick={() => open('erase')}>
         <Icon name="trash" />
         امسح كل البيانات
       </button>
 
       <Sheets>
-        {incoming && (
+        {sheet === 'restore' && incoming && (
           <Confirm
             title="ده هيمسح كل البيانات الحالية"
             yes="استرجع"
-            onClose={() => setIncoming(null)}
+            onClose={close}
             onYes={() => {
               update(() => incoming);
               setPayTo(incoming.payTo ?? '');
@@ -112,8 +114,8 @@ export function Settings() {
         )}
       </Sheets>
       <Sheets>
-        {erasing && (
-          <Dialog title="تمسح كل حاجة؟" onClose={() => setErasing(false)} alert>
+        {sheet === 'erase' && (
+          <Dialog title="تمسح كل حاجة؟" onClose={close} alert>
             <p>الزباين والرومات والسجل هيتمسحوا، ومش هيرجعوا من غير نسخة.</p>
             <div className="confirm">
               <button onClick={save}>احفظ نسخة الأول</button>

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
+import { useSheet } from '../components/useSheet';
 import type { Player } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
@@ -11,9 +12,8 @@ import { useStore } from '../store';
 export function Players() {
   const { data, update } = useStore();
   const [name, setName] = useState('');
-  const [editing, setEditing] = useState<Player | null>(null);
-  const [removing, setRemoving] = useState<Player | null>(null);
-
+  const { sheet, of, open, close } = useSheet();
+  const chosen = data.players.find((p) => p.id === of);
   const taken = (value: string, id?: string) => data.players.some((p) => p.id !== id && p.name === value.trim());
 
   const add = (e: FormEvent) => {
@@ -23,19 +23,15 @@ export function Players() {
     setName('');
   };
 
-  const rename = (e: FormEvent) => {
-    e.preventDefault();
-    const next = editing!.name.trim();
-    if (!next || taken(next, editing!.id)) return;
-    const renamed = (p: Player) =>
-      p.id === editing!.id ? { ...p, name: next, phone: editing!.phone?.trim() || undefined } : p;
+  const rename = (player: Player) => {
+    const renamed = (p: Player) => (p.id === player.id ? player : p);
     // the open session follows the fix; paid ones stay as they were
     update((d) => ({
       ...d,
       players: d.players.map(renamed),
       sessions: d.sessions.map((s) => (s.status === 'open' ? { ...s, players: s.players.map(renamed) } : s)),
     }));
-    setEditing(null);
+    close();
   };
 
   return (
@@ -70,10 +66,10 @@ export function Players() {
             >
               <Avatar id={p.id} />
               <span className="min-w-0 flex-1 font-display text-title font-bold wrap-anywhere">{p.name}</span>
-              <button className="icon" aria-label="عدّل" onClick={() => setEditing(p)}>
+              <button className="icon" aria-label="عدّل" onClick={() => open('edit', { of: p.id })}>
                 <Icon name="edit" />
               </button>
-              <button className="icon trash" aria-label="امسح" onClick={() => setRemoving(p)}>
+              <button className="icon trash" aria-label="امسح" onClick={() => open('remove', { of: p.id })}>
                 <Icon name="trash" />
               </button>
             </motion.li>
@@ -81,40 +77,54 @@ export function Players() {
         </AnimatePresence>
       </ul>
       <Sheets>
-        {editing && (
-          <Dialog title="تعديل الزبون" onClose={() => setEditing(null)}>
-            <form onSubmit={rename}>
-              <input
-                autoFocus
-                value={editing.name}
-                onChange={(e) => setEditing({ ...editing, name: e.target.value })}
-                aria-label="الاسم"
-              />
-              {taken(editing.name, editing.id) && <p className="error">الاسم موجود</p>}
-              <label>
-                رقم الواتساب (اختياري)
-                <input
-                  type="tel"
-                  dir="ltr"
-                  value={editing.phone ?? ''}
-                  onChange={(e) => setEditing({ ...editing, phone: e.target.value })}
-                />
-              </label>
-              <button>احفظ</button>
-            </form>
-          </Dialog>
+        {sheet === 'edit' && chosen && (
+          <EditDialog player={chosen} taken={(name) => taken(name, chosen.id)} onSave={rename} onClose={close} />
         )}
       </Sheets>
       <Sheets>
-        {removing && (
+        {sheet === 'remove' && chosen && (
           <Confirm
-            title={`تمسح ${removing.name}؟`}
+            title={`تمسح ${chosen.name}؟`}
             yes="امسح"
-            onClose={() => setRemoving(null)}
-            onYes={() => update((d) => ({ ...d, players: d.players.filter((p) => p.id !== removing.id) }))}
+            onClose={close}
+            onYes={() => update((d) => ({ ...d, players: d.players.filter((p) => p.id !== chosen.id) }))}
           />
         )}
       </Sheets>
     </>
+  );
+}
+
+function EditDialog({
+  player,
+  taken,
+  onSave,
+  onClose,
+}: {
+  player: Player;
+  taken: (name: string) => boolean;
+  onSave: (player: Player) => void;
+  onClose: () => void;
+}) {
+  const [name, setName] = useState(player.name);
+  const [phone, setPhone] = useState(player.phone ?? '');
+  return (
+    <Dialog title="تعديل الزبون" onClose={onClose}>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!name.trim() || taken(name)) return;
+          onSave({ ...player, name: name.trim(), phone: phone.trim() || undefined });
+        }}
+      >
+        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} aria-label="الاسم" />
+        {taken(name) && <p className="error">الاسم موجود</p>}
+        <label>
+          رقم الواتساب (اختياري)
+          <input type="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} />
+        </label>
+        <button>احفظ</button>
+      </form>
+    </Dialog>
   );
 }

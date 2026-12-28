@@ -4,7 +4,6 @@ import type { BillLine } from '../lib/money';
 import { waLink } from '../lib/share';
 import { playerText } from '../lib/summary';
 import type { Item, Player, Session } from '../lib/types';
-import { uid } from '../lib/uid';
 import { useStore } from '../store';
 import { Avatar } from './Avatar';
 import { Dialog } from './Dialog';
@@ -96,14 +95,20 @@ export function JoinDialog({
   );
 }
 
-export function CustomItemDialog({ onPick, onClose }: { onPick: (item: Item) => void; onClose: () => void }) {
+export function CustomItemDialog({
+  onPick,
+  onClose,
+}: {
+  onPick: (item: Pick<Item, 'name' | 'price'>) => void;
+  onClose: () => void;
+}) {
   const [custom, setCustom] = useState({ name: '', price: '' });
   return (
     <Dialog title="طلب مش في المنيو" onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          onPick({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
+          onPick({ name: custom.name.trim(), price: Number(custom.price) });
         }}
       >
         <label>
@@ -141,7 +146,7 @@ export function OrderDialog({
   onClose,
 }: {
   session: Session;
-  item: Item;
+  item: Pick<Item, 'name' | 'price'>;
   onAdd: (playerId: string) => void;
   onRemove: (orderId: string) => void;
   onClose: () => void;

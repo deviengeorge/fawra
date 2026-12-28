@@ -1,14 +1,17 @@
 import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
+import { ActualDialog, PayToDialog } from '../components/CheckSheets';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
+import { Leave } from '../components/Leave';
 import { Count } from '../components/Count';
 import { MatchList } from '../components/Matches';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
+import { useSheet } from '../components/useSheet';
 import { cue } from '../lib/feedback';
 import { date, MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
@@ -22,18 +25,14 @@ export function Check() {
   const { id } = useParams();
   const { data, update, updateSession } = useStore();
   const navigate = useNavigate();
-  const [paying, setPaying] = useState(false);
-  const [receipt, setReceipt] = useState<BillLine | null>(null);
+  const { sheet, of, open, close } = useSheet();
   const [copied, setCopied] = useState(false);
   const [staff, setStaff] = useState('');
   const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const now = useNow();
-  const [actual, setActual] = useState<string | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [payTo, setPayTo] = useState<string | null>(null);
   const session = data.sessions.find((s) => s.id === id);
 
-  if (!session) return <Navigate to="/history" replace />; // unknown or just deleted
+  if (!session) return <Leave to="/history" />; // unknown or just deleted
 
   const paid = session.status === 'paid';
   const live = !!running(session.periods);
@@ -47,6 +46,7 @@ export function Check() {
       return { ...s, paidIds: ids.includes(pid) ? ids.filter((x) => x !== pid) : [...ids, pid] };
     });
   };
+  const receipt = sheet === 'receipt' ? bill.lines.find((l) => l.id === of) : undefined;
   const owed = bill.lines.filter((l) => !session.paidIds?.includes(l.id)).reduce((sum, l) => sum + l.total, 0);
   const stop = () => {
     const at = Math.floor(Date.now() / 1000) * 1000;
@@ -155,7 +155,7 @@ export function Check() {
                     </a>
                   )}
                   {!live && (
-                    <button className="ghost" onClick={() => setReceipt(line)}>
+                    <button className="ghost" onClick={() => open('receipt', { of: line.id })}>
                       <Icon name="receipt" />
                       الإيصال
                     </button>
@@ -193,7 +193,7 @@ export function Check() {
                 الملخص اتنسخ، الزقه في الجروب
               </p>
             )}
-            <button className="ghost" onClick={() => setPayTo(data.payTo ?? '')}>
+            <button className="ghost" onClick={() => open('payto')}>
               {data.payTo ? (
                 <span>
                   التحويل على <bdi>{data.payTo}</bdi> · عدّل
@@ -206,7 +206,7 @@ export function Check() {
         )}
         {!live && !paid && (
           <>
-            <button className="ghost" onClick={() => setActual(String(session.actual ?? ''))}>
+            <button className="ghost" onClick={() => open('actual')}>
               التشيك طلع رقم تاني؟
             </button>
             <PeriodEditor
@@ -224,7 +224,7 @@ export function Check() {
           </button>
         )}
         {paid && (
-          <button className="ghost" onClick={() => setDeleting(true)}>
+          <button className="ghost" onClick={() => open('delete')}>
             امسح القعدة من السجل
           </button>
         )}
@@ -240,7 +240,7 @@ export function Check() {
             ) : (
               <>
                 {beforeStop && <button onClick={undoStop}>رجّع العداد</button>}
-                <button className="go" onClick={() => setPaying(true)}>
+                <button className="go" onClick={() => open('pay')}>
                   تم الدفع
                 </button>
               </>
@@ -250,64 +250,37 @@ export function Check() {
       </AnimatePresence>
 
       <Sheets>
-        {actual !== null && (
-          <Dialog title="المحل حسب كام؟" onClose={() => setActual(null)}>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                updateSession(session.id, (s) => ({ ...s, actual: actual === '' ? undefined : Number(actual) }));
-                setActual(null);
-              }}
-            >
-              <label>
-                التشيك كله بالطلبات (سيبه فاضي لحساب العداد)
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={session.orders.reduce((sum, o) => sum + o.price, 0)}
-                  step={1}
-                  value={actual}
-                  onChange={(e) => setActual(e.target.value)}
-                />
-              </label>
-              <button>احفظ</button>
-            </form>
-          </Dialog>
+        {sheet === 'actual' && (
+          <ActualDialog
+            session={session}
+            onSave={(actual) => {
+              updateSession(session.id, (s) => ({ ...s, actual }));
+              close();
+            }}
+            onClose={close}
+          />
         )}
       </Sheets>
 
       <Sheets>
-        {payTo !== null && (
-          <Dialog title="التحويل على إيه؟" onClose={() => setPayTo(null)}>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                update((d) => ({ ...d, payTo: payTo.trim() || undefined }));
-                setPayTo(null);
-              }}
-            >
-              <label>
-                إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)
-                <input
-                  dir="ltr"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  value={payTo}
-                  onChange={(e) => setPayTo(e.target.value)}
-                />
-              </label>
-              <button>احفظ</button>
-            </form>
-          </Dialog>
+        {sheet === 'payto' && (
+          <PayToDialog
+            current={data.payTo ?? ''}
+            onSave={(payTo) => {
+              update((d) => ({ ...d, payTo }));
+              close();
+            }}
+            onClose={close}
+          />
         )}
       </Sheets>
 
       <Sheets>
-        {deleting && (
+        {sheet === 'delete' && (
           <Confirm
             title="تمسح القعدة دي خالص؟"
             yes="امسح القعدة"
-            onClose={() => setDeleting(false)}
+            onClose={close}
             onYes={() => {
               update((d) => ({ ...d, sessions: d.sessions.filter((s) => s.id !== session.id) }));
             }}
@@ -323,12 +296,12 @@ export function Check() {
         )}
       </Sheets>
       <Sheets>
-        {paying && (
+        {sheet === 'pay' && (
           <Confirm
             title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده"
             yes="أيوه، اتدفع"
             tone="go"
-            onClose={() => setPaying(false)}
+            onClose={close}
             onYes={() => {
               cue('paid');
               updateSession(session.id, (s) => ({ ...s, status: 'paid' }));
@@ -336,7 +309,7 @@ export function Check() {
           />
         )}
       </Sheets>
-      <Sheets>{receipt && <Receipt session={session} line={receipt} onClose={() => setReceipt(null)} />}</Sheets>
+      <Sheets>{receipt && <Receipt session={session} line={receipt} onClose={close} />}</Sheets>
     </>
   );
 }

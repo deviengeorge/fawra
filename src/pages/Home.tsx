@@ -75,7 +75,7 @@ export function Home() {
                 key={room.id}
                 className="card fixture"
                 onClick={() => start(room)}
-                {...hold(() => navigate('/rooms', { state: { edit: room.id } }))}
+                {...hold(() => navigate(`/rooms?sheet=room&of=${room.id}`))}
               >
                 <strong>{room.name}</strong>
                 <span className="chips col-start-1">
