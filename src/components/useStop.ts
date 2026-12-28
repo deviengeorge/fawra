@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { cue } from '../lib/feedback';
 import { MODE } from '../lib/format';
 import { modeOf } from '../lib/money';
-import { apply, running } from '../lib/session';
+import { setPeriods, switchPlayers } from '../lib/services/session';
+import { running } from '../lib/session';
 import type { Period, Session } from '../lib/types';
 import { useStore } from '../store';
 
@@ -19,14 +20,14 @@ export function useStop(session: Session | undefined) {
       // whole seconds, so hand-edited times line up with recorded ones
       const at = Math.floor(Date.now() / 1000) * 1000;
       setBefore(session!.periods);
-      updateSession(session!.id, (s) => ({ ...s, periods: apply(s.periods, [], at) }));
+      updateSession(session!.id, switchPlayers([], at));
       cue('fulltime');
       return 'قول للستاف يوقف العداد';
     },
     /** As if stop was never pressed: the clock also counts the seconds in between. */
     undo: () => {
       const playerIds = running(before!)!.playerIds;
-      updateSession(session!.id, (s) => ({ ...s, periods: before! }));
+      updateSession(session!.id, setPeriods(before!));
       setBefore(null);
       cue('alarm');
       return { playerIds, text: `قول للستاف يشغّل ${MODE[modeOf(playerIds.length)]}` };

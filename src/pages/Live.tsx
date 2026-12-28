@@ -24,7 +24,16 @@ import { useStop } from '../components/useStop';
 import { cue } from '../lib/feedback';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf } from '../lib/money';
-import { apply, forgotten, newOrder, running, switchAlert } from '../lib/session';
+import {
+  addMatch,
+  addOrders,
+  addPlayers,
+  removeOrders,
+  setPrices,
+  setQueue,
+  switchPlayers,
+} from '../lib/services/session';
+import { forgotten, newOrder, running, switchAlert } from '../lib/session';
 import type { Order, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
@@ -58,7 +67,7 @@ function Board({ session }: { session: Session }) {
   const commit = (ids: string[]) => {
     // whole seconds, so hand-edited times line up with recorded ones
     const at = Math.floor(Date.now() / 1000) * 1000;
-    patch((s) => ({ ...s, periods: apply(s.periods, ids, at) }));
+    patch(switchPlayers(ids, at));
     clock.forget();
     const kind = switchAlert(current.length, ids.length);
     // a mode switch mid-match, else a whistle for kick-off and substitutions
@@ -70,7 +79,7 @@ function Board({ session }: { session: Session }) {
 
   const join = (...players: Player[]) => {
     cue('kickoff');
-    patch((s) => ({ ...s, players: [...s.players, ...players.map((p) => ({ ...p }))] }));
+    patch(addPlayers(...players));
   };
 
   const createAndJoin = (value: string) => {
@@ -93,9 +102,9 @@ function Board({ session }: { session: Session }) {
     setAlert({ text, subs: { in: [], out: [] } });
   };
 
-  const addOrders = (...orders: Order[]) => {
+  const order = (...orders: Order[]) => {
     cue('click');
-    patch((s) => ({ ...s, orders: [...s.orders, ...orders] }));
+    patch(addOrders(...orders));
   };
 
   const ordering = sheet === 'order' && of !== null && price !== null ? { name: of, price } : null;
@@ -176,7 +185,7 @@ function Board({ session }: { session: Session }) {
             session={session}
             shown={tab === 'orders'}
             playing={current.length ? current : draft}
-            onAdd={addOrders}
+            onAdd={order}
             patch={patch}
           />
         </>
@@ -204,7 +213,7 @@ function Board({ session }: { session: Session }) {
           <PricesDialog
             session={session}
             onSave={(singlePrice, multiPrice) => {
-              patch((s) => ({ ...s, room: { ...s.room, singlePrice, multiPrice } }));
+              patch(setPrices(singlePrice, multiPrice));
               close();
             }}
             onClose={close}
@@ -229,8 +238,8 @@ function Board({ session }: { session: Session }) {
           <OrderDialog
             session={session}
             item={ordering}
-            onAdd={(playerId) => addOrders(newOrder(playerId, ordering))}
-            onRemove={(id) => patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== id) }))}
+            onAdd={(playerId) => order(newOrder(playerId, ordering))}
+            onRemove={(id) => patch(removeOrders([id]))}
             onClose={close}
           />
         )}
@@ -242,7 +251,7 @@ function Board({ session }: { session: Session }) {
             session={session}
             line={menuLine}
             live={current.length > 0}
-            onAdd={(item) => addOrders(newOrder(menuLine.id, item))}
+            onAdd={(item) => order(newOrder(menuLine.id, item))}
             onClose={close}
           />
         )}
@@ -256,7 +265,7 @@ function Board({ session }: { session: Session }) {
               onApply={(playing, waiting) => {
                 // only lines them up: the clock still starts from the button
                 setDraft(playing);
-                patch((s) => ({ ...s, queue: waiting }));
+                patch(setQueue(waiting));
                 close();
               }}
             />
@@ -270,7 +279,7 @@ function Board({ session }: { session: Session }) {
               players={session.players.filter((p) => current.includes(p.id))}
               onSave={(winnerIds, loserIds, goals) => {
                 cue('cheer');
-                patch((s) => ({ ...s, matches: [...(s.matches ?? []), { id: uid(), winnerIds, loserIds, goals }] }));
+                patch(addMatch({ id: uid(), winnerIds, loserIds, goals }));
                 close();
               }}
             />

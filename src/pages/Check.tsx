@@ -16,6 +16,7 @@ import { useStop } from '../components/useStop';
 import { cue } from '../lib/feedback';
 import { date } from '../lib/format';
 import { computeBill, type BillLine } from '../lib/money';
+import { markPaid, setActual, setPeriods, togglePaid } from '../lib/services/session';
 import { running } from '../lib/session';
 import { shareText, waLink } from '../lib/share';
 import { playerText, summaryText } from '../lib/summary';
@@ -39,12 +40,9 @@ export function Check() {
   const bill = computeBill(session, now);
   const took = (l: BillLine) => l.singleMs + l.multiMs > 0 || l.items.length > 0;
   const out = bill.lines.filter((l) => !took(l)).map((l) => l.name);
-  const togglePaid = (pid: string) => {
+  const tick = (pid: string) => {
     if (!session.paidIds?.includes(pid)) cue('paid');
-    updateSession(session.id, (s) => {
-      const ids = s.paidIds ?? [];
-      return { ...s, paidIds: ids.includes(pid) ? ids.filter((x) => x !== pid) : [...ids, pid] };
-    });
+    updateSession(session.id, togglePaid(pid));
   };
   const receipt = sheet === 'receipt' ? bill.lines.find((l) => l.id === of) : undefined;
   const owed = bill.lines.filter((l) => !session.paidIds?.includes(l.id)).reduce((sum, l) => sum + l.total, 0);
@@ -150,11 +148,7 @@ export function Check() {
                   )}
                 </div>
                 {!live && line.total > 0 && (
-                  <button
-                    className={done ? 'toggle on' : 'ghost'}
-                    aria-pressed={done}
-                    onClick={() => togglePaid(line.id)}
-                  >
+                  <button className={done ? 'toggle on' : 'ghost'} aria-pressed={done} onClick={() => tick(line.id)}>
                     {done ? 'دفع ✓' : 'علّم إنه دفع'}
                   </button>
                 )}
@@ -201,7 +195,7 @@ export function Check() {
               session={session}
               onSave={(periods) => {
                 clock.forget();
-                updateSession(session.id, (s) => ({ ...s, periods }));
+                updateSession(session.id, setPeriods(periods));
               }}
             />
           </>
@@ -242,7 +236,7 @@ export function Check() {
           <ActualDialog
             session={session}
             onSave={(actual) => {
-              updateSession(session.id, (s) => ({ ...s, actual }));
+              updateSession(session.id, setActual(actual));
               close();
             }}
             onClose={close}
@@ -292,7 +286,7 @@ export function Check() {
             onClose={close}
             onYes={() => {
               cue('paid');
-              updateSession(session.id, (s) => ({ ...s, status: 'paid' }));
+              updateSession(session.id, markPaid);
             }}
           />
         )}

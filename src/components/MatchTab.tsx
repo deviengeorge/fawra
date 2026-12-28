@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import type { BillLine } from '../lib/money';
+import { removeMatch, removePlayer } from '../lib/services/session';
 import type { Session } from '../lib/types';
 import { Empty } from './Empty';
 import { Icon } from './Icon';
@@ -69,7 +70,7 @@ export function MatchTab({ session, lines, draft, current, onDraft, patch }: Pro
         <button
           className="ghost w-11 px-0"
           aria-label={`شيل ${line.name}`}
-          onClick={() => patch((s) => ({ ...s, players: s.players.filter((p) => p.id !== line.id) }))}
+          onClick={() => patch(removePlayer(line.id))}
         >
           <Icon name="close" />
         </button>
@@ -118,7 +119,7 @@ export function MatchTab({ session, lines, draft, current, onDraft, patch }: Pro
       <MatchList
         players={session.players}
         matches={[...(session.matches ?? [])].reverse()}
-        onRemove={(id) => patch((s) => ({ ...s, matches: s.matches?.filter((m) => m.id !== id) }))}
+        onRemove={(id) => patch(removeMatch(id))}
       />
     </>
   );

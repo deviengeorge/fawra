@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { addOrders, removeOrders } from '../lib/services/session';
 import { newOrder } from '../lib/session';
 import type { Item, Order, Session } from '../lib/types';
 import { Empty } from './Empty';
@@ -64,7 +65,7 @@ export function OrdersTab({ session, shown, playing, onAdd, patch }: Props) {
         <button
           className="ghost small"
           onClick={() => {
-            patch((s) => ({ ...s, orders: s.orders.filter((o) => !round.ids.includes(o.id)) }));
+            patch(removeOrders(round.ids));
             setRound(null);
           }}
         >
@@ -85,14 +86,14 @@ export function OrdersTab({ session, shown, playing, onAdd, patch }: Props) {
         onAdd={(o) => onAdd(newOrder(o.playerId, o))}
         onRemove={(o) => {
           setRemoved(o);
-          patch((s) => ({ ...s, orders: s.orders.filter((x) => x.id !== o.id) }));
+          patch(removeOrders([o.id]));
         }}
       />
       {removed && (
         <button
           className="ghost small"
           onClick={() => {
-            patch((s) => ({ ...s, orders: [...s.orders, removed] }));
+            patch(addOrders(removed));
             setRemoved(null);
           }}
         >
