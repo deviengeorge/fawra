@@ -9,3 +9,4 @@ dev-dist
 *.log
 test-results
 playwright-report
+roast.txt
