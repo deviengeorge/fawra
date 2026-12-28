@@ -1,20 +1,26 @@
-import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import { Empty } from '../components/Empty';
+import {
+  CustomItemDialog,
+  JoinDialog,
+  OrderDialog,
+  PlayerMenu,
+  PricesDialog,
+  StaffAlert,
+  type StaffAlertInfo,
+} from '../components/LiveSheets';
 import { MatchForm, MatchList } from '../components/Matches';
 import { OrderLog } from '../components/OrderLog';
 import { PlayerChip } from '../components/PlayerChip';
 import { Shuffle } from '../components/Shuffle';
 import { useHold } from '../components/useHold';
 import { cue } from '../lib/feedback';
-import { duration, MODE } from '../lib/format';
-import { waLink } from '../lib/share';
-import { playerText } from '../lib/summary';
+import { MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, forgotten, running, switchAlert } from '../lib/session';
 import type { Item, Order, Period, Player, Session } from '../lib/types';
@@ -35,12 +41,11 @@ function Board({ session }: { session: Session }) {
   const current = running(session.periods)?.playerIds ?? [];
   const [draft, setDraft] = useState<string[]>(current);
   const [shake, setShake] = useState({ id: '', n: 0 });
-  const [alert, setAlert] = useState<{ text: string; subs: { in: string[]; out: string[] } } | null>(null);
+  const [alert, setAlert] = useState<StaffAlertInfo | null>(null);
   const [adding, setAdding] = useState(false);
-  const [name, setName] = useState('');
   const [ordering, setOrdering] = useState<Item | null>(null);
-  const [custom, setCustom] = useState<{ name: string; price: string } | null>(null);
-  const [prices, setPrices] = useState<{ single: string; multi: string } | null>(null);
+  const [custom, setCustom] = useState(false);
+  const [prices, setPrices] = useState(false);
   const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const [removed, setRemoved] = useState<Order | null>(null);
   const [scoring, setScoring] = useState(false);
@@ -82,24 +87,11 @@ function Board({ session }: { session: Session }) {
     patch((s) => ({ ...s, players: [...s.players, ...players.map((p) => ({ ...p }))] }));
   };
 
-  const createAndJoin = (e: FormEvent) => {
-    e.preventDefault();
-    const value = name.trim();
-    if (!value) return;
+  const createAndJoin = (value: string) => {
     const existing = data.players.find((p) => p.name === value);
     const player = existing ?? { id: uid(), name: value };
     if (!existing) update((d) => ({ ...d, players: [...d.players, player] }));
     if (!session.players.some((p) => p.id === player.id)) join(player);
-    setName('');
-  };
-
-  const savePrices = (e: FormEvent) => {
-    e.preventDefault();
-    patch((s) => ({
-      ...s,
-      room: { ...s.room, singlePrice: Number(prices!.single), multiPrice: Number(prices!.multi) },
-    }));
-    setPrices(null);
   };
 
   const stop = () => {
@@ -220,10 +212,7 @@ function Board({ session }: { session: Session }) {
         </p>
       )}
 
-      <button
-        className="ghost small"
-        onClick={() => setPrices({ single: String(session.room.singlePrice), multi: String(session.room.multiPrice) })}
-      >
+      <button className="ghost small" onClick={() => setPrices(true)}>
         سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
       </button>
 
@@ -320,7 +309,7 @@ function Board({ session }: { session: Session }) {
                     {item.name} <span className="text-soft">{item.price} ج</span>
                   </button>
                 ))}
-                <button className="ghost" onClick={() => setCustom({ name: '', price: '' })}>
+                <button className="ghost" onClick={() => setCustom(true)}>
                   + حاجة تانية
                 </button>
               </div>
@@ -424,176 +413,53 @@ function Board({ session }: { session: Session }) {
 
       <Sheets>
         {prices && (
-          <Dialog title="أسعار القعدة دي" onClose={() => setPrices(null)}>
-            <form onSubmit={savePrices}>
-              {(['single', 'multi'] as const).map((mode) => (
-                <label key={mode}>
-                  سعر ال{MODE[mode]} في الساعة
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    step={1}
-                    required
-                    value={prices[mode]}
-                    onChange={(e) => setPrices({ ...prices, [mode]: e.target.value })}
-                  />
-                </label>
-              ))}
-              <button>احفظ</button>
-            </form>
-          </Dialog>
+          <PricesDialog
+            session={session}
+            onSave={(singlePrice, multiPrice) => {
+              patch((s) => ({ ...s, room: { ...s.room, singlePrice, multiPrice } }));
+              setPrices(false);
+            }}
+            onClose={() => setPrices(false)}
+          />
         )}
       </Sheets>
       <Sheets>
         {adding && (
-          <Dialog title="مين في الروم؟" onClose={() => setAdding(false)}>
-            <div className="items">
-              {outside.map((p) => (
-                <button key={p.id} className="ghost" onClick={() => join(p)}>
-                  <Avatar id={p.id} />+ {p.name}
-                </button>
-              ))}
-            </div>
-            <form className="row" onSubmit={createAndJoin}>
-              <input
-                className="flex-1"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="اسم جديد"
-                aria-label="اسم جديد"
-              />
-              <button>ضيف</button>
-            </form>
-          </Dialog>
+          <JoinDialog outside={outside} onJoin={join} onCreate={createAndJoin} onClose={() => setAdding(false)} />
         )}
       </Sheets>
       <Sheets>
         {custom && (
-          <Dialog title="طلب مش في المنيو" onClose={() => setCustom(null)}>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setOrdering({ id: uid(), name: custom.name.trim(), price: Number(custom.price) });
-                setCustom(null);
-              }}
-            >
-              <label>
-                الصنف
-                <input
-                  required
-                  pattern=".*\S.*"
-                  value={custom.name}
-                  onChange={(e) => setCustom({ ...custom, name: e.target.value })}
-                />
-              </label>
-              <label>
-                السعر
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={0}
-                  step={1}
-                  required
-                  value={custom.price}
-                  onChange={(e) => setCustom({ ...custom, price: e.target.value })}
-                />
-              </label>
-              <button>اختار مين أخده</button>
-            </form>
-          </Dialog>
+          <CustomItemDialog
+            onPick={(item) => {
+              setOrdering(item);
+              setCustom(false);
+            }}
+            onClose={() => setCustom(false)}
+          />
         )}
       </Sheets>
       <Sheets>
         {ordering && (
-          <Dialog title={`مين أخد ${ordering.name}؟`} onClose={() => setOrdering(null)}>
-            <div className="items">
-              {session.players.map((p) => {
-                const taken = session.orders.filter((o) => o.playerId === p.id && o.name === ordering.name);
-                const count = taken.length;
-                return (
-                  <span className="flex gap-1" role="group" aria-label={p.name} key={p.id}>
-                    <button className={count ? 'toggle on' : 'ghost'} onClick={() => addOrder(p.id, ordering)}>
-                      <Avatar id={p.id} />
-                      {p.name}
-                      {count > 0 && (
-                        <bdi key={count} className="bump">
-                          ×{count}
-                        </bdi>
-                      )}
-                    </button>
-                    {count > 0 && (
-                      <button
-                        className="ghost w-tap px-0"
-                        aria-label="شيل واحد"
-                        onClick={() =>
-                          patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
-                        }
-                      >
-                        −
-                      </button>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-            <button onClick={() => setOrdering(null)}>تمام</button>
-          </Dialog>
+          <OrderDialog
+            session={session}
+            item={ordering}
+            onAdd={(playerId) => addOrder(playerId, ordering)}
+            onRemove={(id) => patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== id) }))}
+            onClose={() => setOrdering(null)}
+          />
         )}
       </Sheets>
-      <Sheets>
-        {alert && (
-          <Dialog title={alert.text}>
-            {(['in', 'out'] as const).map(
-              (way) =>
-                alert.subs[way].length > 0 && (
-                  <p className={`subline ${way}`} key={way}>
-                    <Icon name={way} />
-                    {way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
-                  </p>
-                ),
-            )}
-            <button onClick={() => setAlert(null)}>تمام، قولتله</button>
-          </Dialog>
-        )}
-      </Sheets>
+      <Sheets>{alert && <StaffAlert alert={alert} onDone={() => setAlert(null)} />}</Sheets>
       <Sheets>
         {menuLine && (
-          <Dialog title={menuLine.name} onClose={() => setMenu('')}>
-            <p>
-              {duration(menuLine.singleMs + menuLine.multiMs)} لعب · عليه <b>{menuLine.total} ج</b> لحد دلوقتي
-            </p>
-            <div className="grid2">
-              {session.room.items.map((item) => {
-                const n = menuLine.items.filter((o) => o.name === item.name).length;
-                return (
-                  <button
-                    key={item.id}
-                    className={n ? 'toggle on' : 'ghost'}
-                    onClick={() => addOrder(menuLine.id, item)}
-                  >
-                    {item.name}
-                    {n > 0 && (
-                      <bdi key={n} className="bump">
-                        ×{n}
-                      </bdi>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            <a
-              className="button"
-              target="_blank"
-              rel="noopener"
-              href={waLink(
-                data.players.find((p) => p.id === menuLine.id)?.phone,
-                playerText(session, menuLine, current.length > 0, false, data.payTo),
-              )}
-            >
-              ابعتله واتساب
-            </a>
-          </Dialog>
+          <PlayerMenu
+            session={session}
+            line={menuLine}
+            live={current.length > 0}
+            onAdd={(item) => addOrder(menuLine.id, item)}
+            onClose={() => setMenu('')}
+          />
         )}
       </Sheets>
       <Sheets>
