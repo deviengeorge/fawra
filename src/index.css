@@ -160,6 +160,10 @@
   .card.stat.zero { @apply bg-deep text-soft; }
   .card.stat.zero .meta, .card.stat.zero .chips > span { @apply text-soft; }
   .card.stat.zero .money { @apply bg-transparent text-soft; }
+  .stat summary { @apply min-h-tap cursor-pointer list-none items-center; }
+  .stat summary::-webkit-details-marker { display: none; }
+  .stat summary svg { @apply size-5 shrink-0 -rotate-90; }
+  .stat details[open] summary svg { @apply rotate-90; }
   .acts { @apply flex gap-2; }
   .acts > * { @apply min-h-tap flex-1 gap-1.5 px-2 text-base whitespace-nowrap; }
   .card > .toggle.on { @apply bg-field text-fg; }

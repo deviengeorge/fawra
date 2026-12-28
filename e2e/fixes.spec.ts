@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, hold } from './helpers';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, hold, open } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await at(page, 0);
@@ -20,6 +20,7 @@ const oneHour = async (page: import('@playwright/test').Page) => {
 
 test('receipt is available before paying', async ({ page }) => {
   await oneHour(page);
+  await open(page, 'علي');
   await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click();
   await expect(dialog(page).getByRole('img', { name: 'إيصال علي: 60 ج' })).toBeVisible();
 });
@@ -112,6 +113,7 @@ test('the shop number can replace the clock', async ({ page }) => {
 
 test('mark who already paid', async ({ page }) => {
   await oneHour(page);
+  await open(page, 'علي');
   const paid = card(page, 'علي').getByRole('button', { name: /دفع/ });
   await expect(paid).toHaveText('علّم إنه دفع');
   await paid.click();
@@ -248,6 +250,7 @@ test('each player gets their own cost on WhatsApp', async ({ page }) => {
   await nav(page, 'الرئيسية');
   await page.getByRole('link', { name: /حاسبوا أو كمّلوا/ }).click();
   await button(page, 'الحساب').click();
+  await open(page, 'علي');
   const href = (await card(page, 'علي').getByRole('link', { name: 'ابعتله واتساب' }).getAttribute('href'))!;
   expect(href).toContain('https://wa.me/201012345678?text=');
   expect(decodeURIComponent(href)).toContain('علي، عليك 60 ج');
@@ -266,7 +269,9 @@ test('transfer number goes into messages, and an unpaid share shows as a debt', 
   await button(page, 'ضيف رقم إنستاباي أو محفظة').click();
   await dialog(page).getByLabel(/إنستاباي/).fill('ali@instapay');
   await button(page, 'احفظ').click();
+  await open(page, 'علي');
   await expect(card(page, 'علي').getByRole('link', { name: 'ابعتله واتساب' })).toHaveAttribute('href', /ali%40instapay/);
+  await open(page, 'عمر');
   await card(page, 'عمر').getByRole('button', { name: 'علّم إنه دفع' }).click();
   await button(page, 'تم الدفع').click();
   await button(page, 'أيوه، اتدفع').click();

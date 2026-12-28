@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, hold } from './helpers';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, hold, open } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await at(page, 0);
@@ -51,6 +51,7 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
 
   await button(page, 'تم الدفع').click();
   await button(page, 'أيوه، اتدفع').click();
+  await open(page, 'عمر');
   await card(page, 'عمر').getByRole('button', { name: 'الإيصال' }).click();
 
   await expect(dialog(page).getByRole('img', { name: /إيصال عمر/ })).toBeVisible();

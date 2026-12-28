@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { acknowledge, at, button, chip, createRoom, dialog, hold, nav, startSession } from './helpers';
+import { acknowledge, at, button, chip, createRoom, dialog, hold, nav, open, startSession } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await at(page, 0);
@@ -60,6 +60,7 @@ test('the receipt does not move while it loads or switches detail', async ({ pag
   await hold(page, button(page, 'إيقاف'));
   await acknowledge(page, 'قول للستاف يوقف العداد');
   await button(page, 'الحساب').click();
+  await open(page, 'علي');
   await page.getByRole('button', { name: 'الإيصال' }).first().click();
   const send = button(page, /ابعت صورة|بيتجهز/);
   await expect(dialog(page).getByRole('img', { name: /إيصال/ })).toBeVisible();

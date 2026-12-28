@@ -80,24 +80,28 @@ export function Check() {
             className={`card stat${line.total ? '' : ' zero'}${done ? ' paid' : ''}`} key={line.id}
             initial={{ y: 24 }} animate={{ y: 0, scale: done ? [1, 1.04, 1] : 1 }} transition={{ delay: done ? 0 : i * 0.07 }}
           >
-            <div className="row">
-              <span className="flex min-w-0 items-center gap-3"><Avatar id={line.id} /><strong>{line.name}</strong></span>
-              <b className="money">{line.total} ج</b>
-            </div>
-            <div className="chips">
-              <span>لعب <b>{line.play} ج</b></span>
-              <span>طلبات <b>{line.orders} ج</b></span>
-            </div>
-            <span className="meta">سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
-            <div className="acts mt-1">
-              {line.total > 0 && (
-                <a className="button fill" target="_blank" rel="noopener" aria-label="ابعتله واتساب" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, live, false, data.payTo))}><Icon name="send" />واتساب</a>
+            <details>
+              <summary className="row">
+                <span className="flex min-w-0 items-center gap-3"><Avatar id={line.id} /><strong>{line.name}</strong></span>
+                <span className="flex items-center gap-2">{done && <span aria-hidden>✓</span>}<b className="money">{line.total} ج</b><Icon name="next" /></span>
+              </summary>
+              <div className="flex flex-col gap-2 pt-2">
+              <div className="chips">
+                <span>لعب <b>{line.play} ج</b></span>
+                <span>طلبات <b>{line.orders} ج</b></span>
+              </div>
+              <span className="meta">سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} /></span>
+              <div className="acts mt-1">
+                {line.total > 0 && (
+                  <a className="button fill" target="_blank" rel="noopener" aria-label="ابعتله واتساب" href={waLink(data.players.find((p) => p.id === line.id)?.phone, playerText(session, line, live, false, data.payTo))}><Icon name="send" />واتساب</a>
+                )}
+                {!live && <button className="ghost" onClick={() => setReceipt(line)}><Icon name="receipt" />الإيصال</button>}
+              </div>
+              {!live && line.total > 0 && (
+                <button className={done ? 'toggle on' : 'ghost'} aria-pressed={done} onClick={() => togglePaid(line.id)}>{done ? 'دفع ✓' : 'علّم إنه دفع'}</button>
               )}
-              {!live && <button className="ghost" onClick={() => setReceipt(line)}><Icon name="receipt" />الإيصال</button>}
-            </div>
-            {!live && line.total > 0 && (
-              <button className={done ? 'toggle on' : 'ghost'} aria-pressed={done} onClick={() => togglePaid(line.id)}>{done ? 'دفع ✓' : 'علّم إنه دفع'}</button>
-            )}
+              </div>
+            </details>
           </motion.div>
         );
       })}

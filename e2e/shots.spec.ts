@@ -1,5 +1,5 @@
 import { devices, test } from '@playwright/test';
-import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession } from './helpers';
+import { acknowledge, at, button, card, chip, createRoom, dialog, nav, startSession, open } from './helpers';
 
 // every screen at phone size: SHOTS=dir npx playwright test shots
 test.skip(!process.env.SHOTS, 'set SHOTS=<dir> to capture screens');
@@ -63,6 +63,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await button(page, /عدّل الأوقات/).click(); await shot('periods'); await close();
       await button(page, 'تم الدفع').click(); await shot('confirm');
       await button(page, 'أيوه، اتدفع').click();
+      await open(page, 'علي');
       await card(page, 'علي').getByRole('button', { name: 'الإيصال' }).click(); await shot('receipt'); await close();
       await nav(page, 'السجل'); await shot('history');
       await nav(page, 'الزباين'); await shot('players');

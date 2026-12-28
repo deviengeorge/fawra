@@ -7,6 +7,8 @@ export const button = (page: Page, name: string | RegExp) => page.getByRole('but
 export const chip = (page: Page, name: string) => page.locator('button.chip', { hasText: name });
 export const card = (page: Page, name: string) =>
   page.locator('.card').filter({ has: page.locator('strong', { hasText: name }) });
+/** Opens a player's row on the check screen. */
+export const open = (page: Page, name: string) => card(page, name).locator('summary').click();
 /** A long press, the way a finger does it. */
 export const hold = async (page: Page, target: Locator) => {
   await target.scrollIntoViewIfNeeded();
