@@ -27,6 +27,7 @@ npm run test:e2e    # builds, serves, runs Playwright
 BASE_URL=https://hesab-elroom.vercel.app npm run test:e2e   # against live
 SHOTS=/some/dir npm run test:e2e shots                      # every screen, two phone sizes
 python scripts/og.py   # redraw og.png and PWA icons (needs Python Playwright)
+SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, after `shots`
 ```
 
 ## Code
