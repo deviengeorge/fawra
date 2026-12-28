@@ -21,6 +21,15 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       };
       const close = async () => { await page.keyboard.press('Escape'); };
 
+      // a fixed clock stalls fades, which leaves dimmed screens in the captures
+      await page.addInitScript(() => addEventListener('DOMContentLoaded', () => {
+        const style = document.createElement('style');
+        style.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}'
+          + '.backdrop[data-state=closed],.sheet[data-state=closed]{display:none!important}'
+          + '.backdrop[data-state=open]{opacity:1!important}';
+        document.head.append(style);
+      }));
+
       await page.goto('/');
       await shot('landing');
       await at(page, 0);
@@ -54,6 +63,14 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await page.mouse.wheel(0, 500); await shot('orders');
       await page.mouse.wheel(0, 2000); await shot('live-bottom');
       await button(page, /^الماتش/).click();
+      await page.mouse.wheel(0, -4000); await shot('match');
+      await button(page, '+ سجّل نتيجة').click();
+      await dialog(page).getByRole('button', { name: 'علي' }).click();
+      await dialog(page).getByLabel('جوان الكسبان').fill('4');
+      await dialog(page).getByLabel('جوان الخسران').fill('1');
+      await button(page, 'احفظ النتيجة').click();
+      await page.mouse.wheel(0, 2000); await shot('result');
+      await page.mouse.wheel(0, -4000);
       await chip(page, 'سارة').click(); await shot('live-subs');
       await button(page, 'الحساب').click();
   await button(page, 'وقّف العداد وحاسب').click();
