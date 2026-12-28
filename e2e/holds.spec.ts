@@ -23,11 +23,13 @@ test('holding a player opens his menu without moving him', async ({ page }) => {
   await expect(dialog(page).getByRole('link', { name: 'ابعتله واتساب' })).toBeVisible();
   await button(page, 'إقفل').click();
   await expect(chip(page, 'علي')).toHaveAttribute('aria-pressed', 'true');
+  await button(page, /^الطلبات/).click();
   await expect(page.locator('li')).toHaveText([/بيبسي.*20 ج/]);
 });
 
 test('holding a drink orders one for everyone on the pitch; holding an order repeats it', async ({ page }) => {
   await onPitch(page);
+  await button(page, /^الطلبات/).click();
   await hold(page, button(page, /^بيبسي/));
   await expect(page.locator('li')).toHaveCount(2);
   await button(page, /الغي الدور/).click();
@@ -80,6 +82,7 @@ test('the receipt does not move while it loads or switches detail', async ({ pag
 test('the match screen never scrolls sideways on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await onPitch(page);
+  await button(page, /^الطلبات/).click();
   await button(page, /^بيبسي/).click();
   await dialog(page).getByRole('button', { name: 'علي' }).click();
   await button(page, 'تمام').click();

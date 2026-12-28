@@ -41,6 +41,7 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await button(page, 'ابدأ سنجل').click(); await shot('alert');
       await acknowledge(page, 'قول للستاف يشغّل سنجل');
       await at(page, 47);
+      await button(page, /^الطلبات/).click();
       await button(page, /^بيبسي/).click(); await shot('order');
       await dialog(page).getByRole('button', { name: 'علي' }).click();
       await button(page, 'تمام').click();
@@ -50,9 +51,9 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
         for (const name of who) await dialog(page).getByRole('button', { name }).click();
         await button(page, 'تمام').click();
       }
-      await page.locator('#orders').scrollIntoViewIfNeeded();
       await page.mouse.wheel(0, 500); await shot('orders');
       await page.mouse.wheel(0, 2000); await shot('live-bottom');
+      await button(page, /^الماتش/).click();
       await chip(page, 'سارة').click(); await shot('live-subs');
       await button(page, 'الحساب').click();
   await button(page, 'وقّف العداد وحاسب').click();

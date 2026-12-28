@@ -60,6 +60,7 @@ test('a wrong price can be fixed in the open session', async ({ page }) => {
 
 test('order something that is not on the menu', async ({ page }) => {
   await startSession(page, ['علي']);
+  await button(page, /^الطلبات/).click();
   await button(page, '+ حاجة تانية').click();
   await dialog(page).getByLabel('الصنف').fill('قهوة');
   await dialog(page).getByLabel('السعر').fill('25');
@@ -72,6 +73,7 @@ test('order something that is not on the menu', async ({ page }) => {
 
 test('several of the same drink in one go', async ({ page }) => {
   await startSession(page, ['علي', 'عمر']);
+  await button(page, /^الطلبات/).click();
   await button(page, /^بيبسي/).click();
   for (const name of [/علي/, /علي/, /عمر/]) await dialog(page).getByRole('button', { name }).click();
   await expect(dialog(page).getByRole('button', { name: /علي/ })).toContainText('×2');
@@ -128,6 +130,7 @@ test('a test session can be deleted from history', async ({ page }) => {
 
 test('a deleted order can be brought back', async ({ page }) => {
   await startSession(page, ['علي']);
+  await button(page, /^الطلبات/).click();
   await button(page, /^بيبسي/).click();
   await dialog(page).getByRole('button', { name: /علي/ }).click();
   await button(page, 'تمام').click();
@@ -162,6 +165,7 @@ test('a clock left running for hours is flagged', async ({ page }) => {
 
 test('a quantity can be taken back down to zero', async ({ page }) => {
   await startSession(page, ['علي']);
+  await button(page, /^الطلبات/).click();
   await button(page, /^بيبسي/).click();
   const ali = dialog(page).getByRole('group', { name: 'علي' });
   await ali.getByRole('button', { name: /علي/ }).click();
@@ -190,6 +194,7 @@ test('playing on after a typed check drops the typed number', async ({ page }) =
 
 test('the shop number cannot be below the orders', async ({ page }) => {
   await startSession(page, ['علي']);
+  await button(page, /^الطلبات/).click();
   await button(page, /^بيبسي/).click();
   await dialog(page).getByRole('button', { name: /علي/ }).click();
   await button(page, 'تمام').click();

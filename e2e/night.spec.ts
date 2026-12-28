@@ -29,6 +29,7 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
   await button(page, 'طبّق سنجل').click();
   await acknowledge(page, 'قول للستاف يشغّل سنجل');
 
+  await button(page, /^الطلبات/).click();
   await button(page, /^بيبسي/).click();
   await dialog(page).getByRole('button', { name: 'عمر' }).click();
   await button(page, 'تمام').click();
@@ -36,6 +37,7 @@ test('a full night: timers, staff alerts, orders, check, receipts, history', asy
   await dialog(page).getByRole('button', { name: 'هاني' }).click();
   await button(page, 'تمام').click();
 
+  await button(page, /^الماتش/).click();
   await at(page, 90);
   await expect(chip(page, 'علي')).toContainText('1:30:00');
   await hold(page, button(page, 'إيقاف'));
