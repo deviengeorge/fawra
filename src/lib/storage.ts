@@ -61,9 +61,21 @@ export function load(): Data {
   try {
     return parseBackup(raw);
   } catch {
-    localStorage.setItem(`${KEY}-broken`, raw); // keep it recoverable
+    try {
+      localStorage.setItem(`${KEY}-broken`, raw); // keep it recoverable
+    } catch {
+      // no room for the copy: still start the app
+    }
     return emptyData();
   }
 }
 
-export const save = (d: Data) => localStorage.setItem(KEY, JSON.stringify(d));
+/** False when the phone refused, usually because its storage is full. */
+export function save(d: Data) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(d));
+    return true;
+  } catch {
+    return false;
+  }
+}

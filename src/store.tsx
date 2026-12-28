@@ -13,7 +13,10 @@ const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState(load);
-  useEffect(() => save(data), [data]);
+  const [unsaved, setUnsaved] = useState(false);
+  // only storage knows whether the write worked, so this state has to come from the effect
+  // oxlint-disable-next-line react/set-state-in-effect
+  useEffect(() => setUnsaved(!save(data)), [data]);
   // the installed app and a browser tab share storage: take the other one's save, or ours would overwrite it
   useEffect(() => {
     const sync = (e: StorageEvent) => {
@@ -26,7 +29,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => void navigator.storage?.persist?.(), []);
   const updateSession: Store['updateSession'] = (id, fn) =>
     setData((d) => ({ ...d, sessions: d.sessions.map((s) => (s.id === id ? revise(s, fn) : s)) }));
-  return <Ctx value={{ data, update: setData, updateSession }}>{children}</Ctx>;
+  return (
+    <Ctx value={{ data, update: setData, updateSession }}>
+      {unsaved && (
+        <p className="error" role="alert">
+          التغييرات مش بتتحفظ، مساحة الموبايل ممكن تكون مليانة
+        </p>
+      )}
+      {children}
+    </Ctx>
+  );
 }
 
 export const useStore = () => useContext(Ctx)!;

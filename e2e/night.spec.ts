@@ -167,3 +167,16 @@ test('two open tabs do not overwrite each other', async ({ page, context }) => {
   await page.reload();
   await expect(page.getByRole('listitem')).toHaveCount(2);
 });
+
+test('a full phone warns instead of going blank', async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    };
+  });
+  await page.goto('/app/players');
+  await page.getByPlaceholder('اسم جديد').fill('علي');
+  await page.getByRole('button', { name: 'ضيف', exact: true }).click();
+  await expect(page.getByRole('listitem')).toHaveCount(1);
+  await expect(page.getByRole('alert')).toContainText('مش بتتحفظ');
+});
