@@ -64,6 +64,9 @@ for (const [phone, viewport] of Object.entries(PHONES)) {
       await page.mouse.wheel(0, 2000); await shot('live-bottom');
       await button(page, /^الماتش/).click();
       await page.mouse.wheel(0, -4000); await shot('match');
+      await button(page, 'قرعة: مين يلعب؟').click();
+      await button(page, 'اعمل القرعة').click(); await shot('draw');
+      await button(page, 'إغلاق').click();
       await button(page, '+ سجّل نتيجة').click();
       await dialog(page).getByRole('button', { name: 'علي' }).click();
       await dialog(page).getByLabel('جوان الكسبان').fill('4');

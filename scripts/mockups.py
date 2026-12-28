@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 SHOTS = Path(os.environ['SHOTS'])
 OUT = Path('docs/media')
-SCREENS = ['landing', 'home', 'room-form', 'live-idle', 'alert', 'match', 'orders', 'live-subs',
+SCREENS = ['landing', 'home', 'room-form', 'live-idle', 'alert', 'match', 'draw', 'orders', 'live-subs',
            'result', 'check', 'receipt', 'history', 'backup']
 
 
