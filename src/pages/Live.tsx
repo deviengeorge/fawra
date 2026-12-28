@@ -21,11 +21,12 @@ import { PlayerChip } from '../components/PlayerChip';
 import { Shuffle } from '../components/Shuffle';
 import { useHold } from '../components/useHold';
 import { useSheet } from '../components/useSheet';
+import { useStop } from '../components/useStop';
 import { cue } from '../lib/feedback';
 import { MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, forgotten, running, switchAlert } from '../lib/session';
-import type { Item, Order, Period, Player, Session } from '../lib/types';
+import type { Item, Order, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { useStore } from '../store';
 
@@ -44,12 +45,12 @@ function Board({ session }: { session: Session }) {
   const [draft, setDraft] = useState<string[]>(current);
   const [shake, setShake] = useState({ id: '', n: 0 });
   const [alert, setAlert] = useState<StaffAlertInfo | null>(null);
-  const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const [removed, setRemoved] = useState<Order | null>(null);
   const [tab, setTab] = useState<'match' | 'orders'>('match');
 
   // the open sheet is in the URL; the staff alert is apart because it can rise over one
   const { sheet, of, price, open, close } = useSheet();
+  const clock = useStop(session);
   const hold = useHold();
   const [round, setRound] = useState<{ name: string; ids: string[] } | null>(null);
   const [holdHint, setHoldHint] = useState(false);
@@ -69,13 +70,13 @@ function Board({ session }: { session: Session }) {
     // whole seconds, so hand-edited times line up with recorded ones
     const at = Math.floor(Date.now() / 1000) * 1000;
     patch((s) => ({ ...s, periods: apply(s.periods, ids, at) }));
-    setBeforeStop(null);
+    clock.forget();
     const kind = switchAlert(current.length, ids.length);
-    const names = (list: string[], not: string[]) =>
-      session.players.filter((p) => list.includes(p.id) && !not.includes(p.id)).map((p) => p.name);
-    // full time, a mode switch mid-match, else a whistle for kick-off and substitutions
-    cue(!ids.length ? 'fulltime' : kind && current.length ? 'alarm' : 'kickoff');
-    if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(ids, current), out: names(current, ids) } });
+    // a mode switch mid-match, else a whistle for kick-off and substitutions
+    cue(kind && current.length ? 'alarm' : 'kickoff');
+    const joined = ids.filter((id) => !current.includes(id));
+    const left = current.filter((id) => !ids.includes(id));
+    if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(joined), out: names(left) } });
   };
 
   const join = (...players: Player[]) => {
@@ -90,22 +91,17 @@ function Board({ session }: { session: Session }) {
     if (!session.players.some((p) => p.id === player.id)) join(player);
   };
 
+  const names = (ids: string[]) => session.players.filter((p) => ids.includes(p.id)).map((p) => p.name);
+
   const stop = () => {
-    const before = session.periods;
     setDraft([]);
-    commit([]);
-    setBeforeStop(before);
+    setAlert({ text: clock.stop(), subs: { in: [], out: names(current) } });
   };
 
-  // as if stop was never pressed: the clock also counts the seconds in between
   const undoStop = () => {
-    const before = beforeStop!;
-    const ids = running(before)!.playerIds;
-    patch((s) => ({ ...s, periods: before }));
-    setDraft(ids);
-    setBeforeStop(null);
-    cue('alarm');
-    setAlert({ text: ALERTS[modeOf(ids.length)], subs: { in: [], out: [] } });
+    const { playerIds, text } = clock.undo();
+    setDraft(playerIds);
+    setAlert({ text, subs: { in: [], out: [] } });
   };
 
   const addOrders = (...orders: Order[]) => {
@@ -364,7 +360,7 @@ function Board({ session }: { session: Session }) {
       </div>
 
       <AnimatePresence>
-        {(changed || current.length > 0 || beforeStop) && (
+        {(changed || current.length > 0 || clock.canUndo) && (
           <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
             {holdHint && current.length > 0 && (
               <p className="hint" role="status">
@@ -381,7 +377,7 @@ function Board({ session }: { session: Session }) {
                 {current.length ? 'طبّق' : 'ابدأ'} {MODE[modeOf(draft.length)]}
               </motion.button>
             )}
-            {beforeStop && !changed && (
+            {clock.canUndo && !changed && (
               <button className="go" onClick={undoStop}>
                 رجّع العداد
               </button>

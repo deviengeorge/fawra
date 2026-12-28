@@ -12,13 +12,13 @@ import { MatchList } from '../components/Matches';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
 import { useSheet } from '../components/useSheet';
+import { useStop } from '../components/useStop';
 import { cue } from '../lib/feedback';
-import { date, MODE } from '../lib/format';
-import { computeBill, modeOf, type BillLine } from '../lib/money';
-import { apply, running } from '../lib/session';
+import { date } from '../lib/format';
+import { computeBill, type BillLine } from '../lib/money';
+import { running } from '../lib/session';
 import { shareText, waLink } from '../lib/share';
 import { playerText, summaryText } from '../lib/summary';
-import type { Period } from '../lib/types';
 import { useStore } from '../store';
 
 export function Check() {
@@ -28,10 +28,10 @@ export function Check() {
   const { sheet, of, open, close } = useSheet();
   const [copied, setCopied] = useState(false);
   const [staff, setStaff] = useState('');
-  const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const session = data.sessions.find((s) => s.id === id);
   const live = !!session && !!running(session.periods);
   const now = useNow(live);
+  const clock = useStop(session);
 
   if (!session) return <Leave to="/history" />; // unknown or just deleted
 
@@ -48,20 +48,8 @@ export function Check() {
   };
   const receipt = sheet === 'receipt' ? bill.lines.find((l) => l.id === of) : undefined;
   const owed = bill.lines.filter((l) => !session.paidIds?.includes(l.id)).reduce((sum, l) => sum + l.total, 0);
-  const stop = () => {
-    const at = Math.floor(Date.now() / 1000) * 1000;
-    setBeforeStop(session.periods);
-    updateSession(session.id, (s) => ({ ...s, periods: apply(s.periods, [], at) }));
-    setStaff('قول للستاف يوقف العداد');
-    cue('fulltime');
-  };
-  // as if stop was never pressed
-  const undoStop = () => {
-    updateSession(session.id, (s) => ({ ...s, periods: beforeStop! }));
-    setStaff(`قول للستاف يشغّل ${MODE[modeOf(running(beforeStop!)!.playerIds.length)]}`);
-    setBeforeStop(null);
-    cue('alarm');
-  };
+  const stop = () => setStaff(clock.stop());
+  const undoStop = () => setStaff(clock.undo().text);
 
   return (
     <>
@@ -212,7 +200,7 @@ export function Check() {
             <PeriodEditor
               session={session}
               onSave={(periods) => {
-                setBeforeStop(null);
+                clock.forget();
                 updateSession(session.id, (s) => ({ ...s, periods }));
               }}
             />
@@ -239,7 +227,7 @@ export function Check() {
               </button>
             ) : (
               <>
-                {beforeStop && <button onClick={undoStop}>رجّع العداد</button>}
+                {clock.canUndo && <button onClick={undoStop}>رجّع العداد</button>}
                 <button className="go" onClick={() => open('pay')}>
                   تم الدفع
                 </button>

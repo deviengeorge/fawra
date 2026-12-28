@@ -358,3 +358,15 @@ test('a stopped check does not keep ticking', async ({ page }) => {
   await oneHour(page);
   await expect.poll(() => page.evaluate(() => (window as unknown as { seconds: Set<number> }).seconds.size)).toBe(0);
 });
+
+test('undoing a multi stop asks the staff to turn it on, not to switch', async ({ page }) => {
+  await startSession(page, ['علي', 'عمر', 'منى']);
+  for (const name of ['علي', 'عمر', 'منى']) await chip(page, name).click();
+  await button(page, 'ابدأ مالتي').click();
+  await acknowledge(page, 'قول للستاف يحوّل مالتي');
+  await at(page, 30);
+  await hold(page, button(page, 'إيقاف'));
+  await acknowledge(page, 'قول للستاف يوقف العداد');
+  await button(page, 'رجّع العداد').click();
+  await acknowledge(page, 'قول للستاف يشغّل مالتي');
+});
