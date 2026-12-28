@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
+import { parseAsStringLiteral, useQueryState } from 'nuqs';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
@@ -37,6 +38,8 @@ export function Live() {
   return session ? <Board session={session} /> : <Leave to="/" />;
 }
 
+const tabs = parseAsStringLiteral(['match', 'orders']);
+
 function Board({ session }: { session: Session }) {
   const { data, update, updateSession } = useStore();
   const navigate = useNavigate();
@@ -46,7 +49,8 @@ function Board({ session }: { session: Session }) {
   const [shake, setShake] = useState({ id: '', n: 0 });
   const [alert, setAlert] = useState<StaffAlertInfo | null>(null);
   const [removed, setRemoved] = useState<Order | null>(null);
-  const [tab, setTab] = useState<'match' | 'orders'>('match');
+  // replaces the entry: switching tabs is not a step to go back through
+  const [tab, setTab] = useQueryState('tab', tabs.withDefault('match').withOptions({ shallow: false }));
 
   // the open sheet is in the URL; the staff alert is apart because it can rise over one
   const { sheet, of, price, open, close } = useSheet();

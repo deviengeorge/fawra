@@ -58,3 +58,14 @@ test('discarding a session from its sheet lands on home', async ({ page }) => {
   await expect(page).toHaveURL(/\/app$/);
   await expect(page.getByText('إنتو في أنهي روم؟')).toBeVisible();
 });
+
+test('the live tab survives a reload and the back button from the check', async ({ page }) => {
+  await startSession(page, ['علي']);
+  await button(page, /^الطلبات/).click();
+  await expect(page).toHaveURL(/tab=orders/);
+  await page.reload();
+  await expect(button(page, /^الطلبات/)).toHaveAttribute('aria-pressed', 'true');
+  await button(page, 'الحساب').click();
+  await page.goBack();
+  await expect(button(page, /^الطلبات/)).toHaveAttribute('aria-pressed', 'true');
+});
