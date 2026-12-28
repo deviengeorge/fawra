@@ -281,3 +281,38 @@ test('transfer number goes into messages, and an unpaid share shows as a debt', 
   await expect(page.getByRole('heading', { name: 'لسه عليهم فلوس' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'فكّره على واتساب' })).toHaveAttribute('href', /wa\.me.*ali%40instapay/);
 });
+
+test('a new session offers the last crew in one tap', async ({ page }) => {
+  await startSession(page, ['علي', 'منى']);
+  await button(page, 'إلغاء القعدة').click();
+  await dialog(page).getByRole('button', { name: 'امسح القعدة' }).click();
+  await startSession(page, ['سيد']);
+  await page.evaluate(() => {
+    const d = JSON.parse(localStorage.getItem('ps-room')!);
+    d.sessions[0].status = 'paid';
+    localStorage.setItem('ps-room', JSON.stringify(d));
+  });
+  await page.goto('/app/');
+  await page.locator('button.card', { hasText: 'أرينا' }).click();
+  await button(page, /نفس شلة المرة اللي فاتت/).click();
+  await expect(chip(page, 'سيد')).toBeVisible();
+  await expect(chip(page, 'علي')).toHaveCount(0);
+});
+
+test('a result is saved and the loser leaves the pitch', async ({ page }) => {
+  await startSession(page, ['علي', 'منى']);
+  await chip(page, 'علي').click();
+  await chip(page, 'منى').click();
+  await button(page, /^ابدأ/).click();
+  await acknowledge(page, 'قول للستاف يشغّل سنجل');
+  await button(page, '+ سجّل نتيجة').click();
+  await dialog(page).getByRole('button', { name: 'منى' }).click();
+  await dialog(page).getByLabel('جوان الكسبان').fill('3');
+  await dialog(page).getByLabel('جوان الخسران').fill('1');
+  await button(page, 'احفظ وطلّع الخسران').click();
+  await expect(page.locator('.pitch .chip')).toHaveCount(1);
+  await expect(page.locator('.match')).toContainText('منى3 - 1علي');
+  await expect(page.locator('.kooz')).toContainText('الكوز: علي');
+  await page.reload();
+  await expect(page.locator('.match')).toContainText('منى');
+});

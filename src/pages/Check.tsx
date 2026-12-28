@@ -6,6 +6,7 @@ import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import { Count } from '../components/Count';
+import { MatchList } from '../components/Matches';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
 import { date, MODE } from '../lib/format';
@@ -107,6 +108,9 @@ export function Check() {
       })}
 
       {out.length > 0 && <p className="muted">ما لعبوش: {out.join('، ')}</p>}
+
+      {!!session.matches?.length && <h2>الماتشات</h2>}
+      <MatchList players={session.players} matches={session.matches ?? []} />
 
       <div className="stack mt-4">
         {!live && (

@@ -148,3 +148,11 @@ players on screen, more than one running session.
 - One InstaPay address or wallet number (`payTo`, data v4), set on the check; added to WhatsApp messages and the receipt.
 - السجل lists who still owes from paid sessions where at least one person was ticked; a session with no ticks counts as settled.
 - Home asks for a backup after 3 paid sessions since the last save or restore.
+
+## Match results
+
+- A new session offers the last session's players in one tap.
+- A result is winners, losers and the goals of each. Saving it moves the losers to
+  the bench as a pending change; billing changes only when the lineup is applied.
+- الكوز: most goals taken in lost matches in this session; ties share it.
+- Data version 5 adds the optional `matches` list on a session.

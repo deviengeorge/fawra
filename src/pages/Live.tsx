@@ -6,6 +6,7 @@ import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
 import { Empty } from '../components/Empty';
+import { MatchForm, MatchList } from '../components/Matches';
 import { OrderLog } from '../components/OrderLog';
 import { PlayerChip } from '../components/PlayerChip';
 import { useHold } from '../components/useHold';
@@ -40,6 +41,7 @@ function Board({ session }: { session: Session }) {
   const [prices, setPrices] = useState<{ single: string; multi: string } | null>(null);
   const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
   const [removed, setRemoved] = useState<Order | null>(null);
+  const [scoring, setScoring] = useState(false);
   const [discarding, setDiscarding] = useState(false);
   const [tab, setTab] = useState<'match' | 'orders'>('match');
 
@@ -132,6 +134,11 @@ function Board({ session }: { session: Session }) {
     !session.periods.some((p) => p.playerIds.includes(id)) &&
     !session.orders.some((o) => o.playerId === id);
 
+  const crew = data.sessions
+    .filter((s) => s.id !== session.id && s.players.length > 0)
+    .sort((a, b) => b.createdAt - a.createdAt)[0]
+    ?.players.flatMap((p) => data.players.filter((x) => x.id === p.id)) ?? []; // current names, deleted ones left out
+
   const outside = data.players.filter((p) => !session.players.some((x) => x.id === p.id));
   const pitch = bill.lines.filter((l) => draft.includes(l.id));
   const bench = bill.lines.filter((l) => !draft.includes(l.id));
@@ -173,7 +180,10 @@ function Board({ session }: { session: Session }) {
       {session.players.length === 0 ? (
         <Empty icon="players" title="الروم فاضية">
           <p className="muted">ضيف اللي معاك، وبعدين نزّلهم الملعب.</p>
-          <button className="go w-full" onClick={() => setAdding(true)}>+ ضيف للروم</button>
+          {crew.length > 0 && (
+            <button className="go w-full" onClick={() => crew.forEach(join)}>نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}</button>
+          )}
+          <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setAdding(true)}>+ ضيف للروم</button>
         </Empty>
       ) : (
         <>
@@ -201,6 +211,12 @@ function Board({ session }: { session: Session }) {
             <button className="chip add" onClick={() => setAdding(true)}>+ ضيف للروم</button>
           </div>
           <p className="muted">دوس مطوّل على زبون للاختصارات</p>
+          {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
+          {current.length > 1 && <button className="ghost" onClick={() => setScoring(true)}>+ سجّل نتيجة</button>}
+          <MatchList
+            players={session.players} matches={[...(session.matches ?? [])].reverse()}
+            onRemove={(id) => patch((s) => ({ ...s, matches: s.matches?.filter((m) => m.id !== id) }))}
+          />
           </>
           ) : (
           <>
@@ -357,6 +373,21 @@ function Board({ session }: { session: Session }) {
               })}
             </div>
             <a className="button" target="_blank" rel="noopener" href={waLink(data.players.find((p) => p.id === menuLine.id)?.phone, playerText(session, menuLine, current.length > 0, false, data.payTo))}>ابعتله واتساب</a>
+          </Dialog>
+        )}
+      </Sheets>
+      <Sheets>
+        {scoring && (
+          <Dialog title="مين كسب؟" onClose={() => setScoring(false)}>
+            <MatchForm
+              players={session.players.filter((p) => current.includes(p.id))}
+              onSave={(winnerIds, loserIds, goals) => {
+                patch((s) => ({ ...s, matches: [...(s.matches ?? []), { id: uid(), winnerIds, loserIds, goals }] }));
+                // only a pending change: the clock switches when the next lineup is applied
+                setDraft(draft.filter((id) => !loserIds.includes(id)));
+                setScoring(false);
+              }}
+            />
           </Dialog>
         )}
       </Sheets>

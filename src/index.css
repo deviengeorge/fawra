@@ -144,6 +144,12 @@
   .subline { @apply animate-wipe self-stretch bg-strap px-5 py-2 text-lg text-ink; clip-path: var(--cut); }
 
   /* match screen: players or orders */
+  .kooz { @apply flex items-center gap-3 rounded-card bg-clock px-4 py-3 font-display text-title font-extrabold text-ink; animation: kooz-in 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .kooz small { @apply block text-label font-bold; }
+  .kooz .mug { @apply [&_svg]:size-10; transform-origin: 50% 100%; animation: kooz-wobble 1.2s ease-in-out 0.5s 2; }
+  @keyframes kooz-in { from { transform: translateY(-1.5rem) scale(0.8); } }
+  @keyframes kooz-wobble { 20% { transform: rotate(-22deg); } 40% { transform: rotate(18deg); } 60% { transform: rotate(-10deg); } 80% { transform: rotate(5deg); } }
+  @media (prefers-reduced-motion: reduce) { .kooz, .kooz .mug { animation: none; } }
   .tabs { @apply sticky top-0 z-2 -mx-4 flex gap-2 bg-field px-4 py-2; }
   .tabs button { @apply min-h-11 min-w-0 flex-1 gap-1.5 bg-deep px-1 text-base whitespace-nowrap text-fg; }
   .tabs bdi { @apply rounded-full bg-fg/10 px-2 text-label; }

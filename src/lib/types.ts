@@ -3,6 +3,7 @@ export type Item = { id: string; name: string; price: number };
 export type Room = { id: string; name: string; singlePrice: number; multiPrice: number; items: Item[] };
 export type Period = { id: string; start: number; end: number | null; playerIds: string[] };
 export type Order = { id: string; playerId: string; name: string; price: number };
+export type Match = { id: string; winnerIds: string[]; loserIds: string[]; goals: [number, number] };
 export type Session = {
   id: string;
   room: Room;
@@ -15,9 +16,10 @@ export type Session = {
   actual?: number;
   /** Players who already handed over their money. */
   paidIds?: string[];
+  matches?: Match[];
 };
 export type Data = {
-  version: 4;
+  version: 5;
   players: Player[];
   rooms: Room[];
   sessions: Session[];
