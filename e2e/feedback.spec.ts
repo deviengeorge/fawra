@@ -44,7 +44,7 @@ test('match moments sound and buzz', async ({ page }) => {
   await dialog(page).getByRole('button', { name: 'علي' }).click();
   await dialog(page).getByLabel('جوان الكسبان').fill('3');
   await dialog(page).getByLabel('جوان الخسران').fill('1');
-  await button(page, 'احفظ وطلّع الخسران').click();
+  await button(page, 'احفظ النتيجة').click();
   expect(await fx(page)).toEqual(['buzz 40,60,40', 'noise']);
   expect(errors).toEqual([]);
 });

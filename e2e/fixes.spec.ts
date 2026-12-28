@@ -299,7 +299,7 @@ test('a new session offers the last crew in one tap', async ({ page }) => {
   await expect(chip(page, 'علي')).toHaveCount(0);
 });
 
-test('a result is saved and the loser leaves the pitch', async ({ page }) => {
+test('a result is saved and both sides keep playing', async ({ page }) => {
   await startSession(page, ['علي', 'منى']);
   await chip(page, 'علي').click();
   await chip(page, 'منى').click();
@@ -309,8 +309,8 @@ test('a result is saved and the loser leaves the pitch', async ({ page }) => {
   await dialog(page).getByRole('button', { name: 'منى' }).click();
   await dialog(page).getByLabel('جوان الكسبان').fill('3');
   await dialog(page).getByLabel('جوان الخسران').fill('1');
-  await button(page, 'احفظ وطلّع الخسران').click();
-  await expect(page.locator('.pitch .chip')).toHaveCount(1);
+  await button(page, 'احفظ النتيجة').click();
+  await expect(page.locator('.pitch .chip')).toHaveCount(2);
   await expect(page.locator('.match')).toContainText('منى3 - 1علي');
   await expect(page.locator('.kooz')).toContainText('الكوز: علي');
   await page.reload();

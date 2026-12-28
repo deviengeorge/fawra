@@ -49,7 +49,7 @@ export function MatchForm({ players, onSave }: { players: Player[]; onSave: (win
       </div>
       <label>جوان الكسبان<input type="number" inputMode="numeric" min={lost === '' ? 1 : Number(lost) + 1} step={1} required value={won} onChange={(e) => setWon(e.target.value)} /></label>
       <label>جوان الخسران<input type="number" inputMode="numeric" min={0} step={1} required value={lost} onChange={(e) => setLost(e.target.value)} /></label>
-      <button disabled={!winners.length || !losers.length}>احفظ وطلّع الخسران</button>
+      <button disabled={!winners.length || !losers.length}>احفظ النتيجة</button>
     </form>
   );
 }

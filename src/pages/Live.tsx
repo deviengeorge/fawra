@@ -395,8 +395,6 @@ function Board({ session }: { session: Session }) {
               onSave={(winnerIds, loserIds, goals) => {
                 cue('cheer');
                 patch((s) => ({ ...s, matches: [...(s.matches ?? []), { id: uid(), winnerIds, loserIds, goals }] }));
-                // only a pending change: the clock switches when the next lineup is applied
-                setDraft(draft.filter((id) => !loserIds.includes(id)));
                 setScoring(false);
               }}
             />

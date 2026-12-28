@@ -152,8 +152,8 @@ players on screen, more than one running session.
 ## Match results
 
 - A new session offers the last session's players in one tap.
-- A result is winners, losers and the goals of each. Saving it moves the losers to
-  the bench as a pending change; billing changes only when the lineup is applied.
+- A result is winners, losers and the goals of each. Saving it leaves the lineup
+  alone: losers often play again (rematch, 2 against 1). Bench them by hand.
 - الكوز: most goals taken in lost matches in this session; ties share it.
 - Data version 5 adds the optional `matches` list on a session.
 
