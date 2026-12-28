@@ -126,9 +126,9 @@ export function Home() {
 }
 
 function LiveWidget({ session }: { session: Session }) {
-  const now = useNow();
-  const bill = computeBill(session, now);
   const ids = running(session.periods)?.playerIds ?? [];
+  const now = useNow(ids.length > 0);
+  const bill = computeBill(session, now);
   return (
     <Link className="card big widget" to="/session">
       <span className={`badge ${ids.length ? modeOf(ids.length) : ''}`}>

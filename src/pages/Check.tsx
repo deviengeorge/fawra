@@ -29,13 +29,13 @@ export function Check() {
   const [copied, setCopied] = useState(false);
   const [staff, setStaff] = useState('');
   const [beforeStop, setBeforeStop] = useState<Period[] | null>(null);
-  const now = useNow();
   const session = data.sessions.find((s) => s.id === id);
+  const live = !!session && !!running(session.periods);
+  const now = useNow(live);
 
   if (!session) return <Leave to="/history" />; // unknown or just deleted
 
   const paid = session.status === 'paid';
-  const live = !!running(session.periods);
   const bill = computeBill(session, now);
   const took = (l: BillLine) => l.singleMs + l.multiMs > 0 || l.items.length > 0;
   const out = bill.lines.filter((l) => !took(l)).map((l) => l.name);

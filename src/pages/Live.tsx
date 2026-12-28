@@ -39,8 +39,8 @@ export function Live() {
 function Board({ session }: { session: Session }) {
   const { data, update, updateSession } = useStore();
   const navigate = useNavigate();
-  const now = useNow();
   const current = running(session.periods)?.playerIds ?? [];
+  const now = useNow(current.length > 0);
   const [draft, setDraft] = useState<string[]>(current);
   const [shake, setShake] = useState({ id: '', n: 0 });
   const [alert, setAlert] = useState<StaffAlertInfo | null>(null);

@@ -337,3 +337,24 @@ test('undoing a stop on the check drops the typed number', async ({ page }) => {
   await at(page, 120);
   await expect(page.locator('.totals b').first()).toHaveText('120 ج');
 });
+
+test('a stopped check does not keep ticking', async ({ page }) => {
+  await page.addInitScript(() => {
+    const live = new Set<number>();
+    (window as unknown as { seconds: Set<number> }).seconds = live;
+    const set = window.setInterval.bind(window);
+    const clear = window.clearInterval.bind(window);
+    window.setInterval = ((fn: () => void, ms: number) => {
+      const id = set(fn, ms);
+      if (ms === 1000) live.add(id);
+      return id;
+    }) as typeof window.setInterval;
+    window.clearInterval = (id) => {
+      live.delete(id as number);
+      clear(id);
+    };
+  });
+  await page.reload();
+  await oneHour(page);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { seconds: Set<number> }).seconds.size)).toBe(0);
+});
