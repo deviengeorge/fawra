@@ -47,7 +47,7 @@ export function Dialog({ title, onClose, alert = !onClose, x = true, children }:
           onCloseAutoFocus={(e) => { e.preventDefault(); opener?.focus(); }}
         >
           <motion.div
-            className="sheet" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
+            className={onClose ? 'sheet' : 'sheet urgent'} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
             transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
           >
           <div className="sheet-head">

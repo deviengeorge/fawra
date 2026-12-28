@@ -39,7 +39,7 @@ export function OrderLog({ players, orders, hold, onAdd, onRemove }: Props) {
                       key={key} className="flex items-center gap-2 border-t border-line/60 py-1.5 ps-1" {...hold(() => onAdd(last))}
                       layout initial={{ x: 40 }} animate={{ x: 0 }} exit={{ opacity: 0, x: -40 }}
                     >
-                      <span className="flex min-w-0 flex-1 items-center gap-2">{last.name}{list.length > 1 && <bdi className="rounded-full bg-clock px-2 font-bold text-ink">×{list.length}</bdi>}</span>
+                      <span className="flex min-w-0 flex-1 items-center gap-2">{last.name}{list.length > 1 && <bdi key={list.length} className="bump rounded-full bg-clock px-2 font-bold text-ink">×{list.length}</bdi>}</span>
                       <span className="text-soft">{list.length * last.price} ج</span>
                       <button className="icon" aria-label="امسح الطلب" onClick={() => onRemove(last)}>{list.length > 1 ? '−' : <Icon name="trash" />}</button>
                       <button className="icon" aria-label="زود واحد" onClick={() => onAdd(last)}>+</button>

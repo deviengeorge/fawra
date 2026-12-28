@@ -156,3 +156,21 @@ players on screen, more than one running session.
   the bench as a pending change; billing changes only when the lineup is applied.
 - الكوز: most goals taken in lost matches in this session; ties share it.
 - Data version 5 adds the optional `matches` list on a session.
+
+## Sounds, vibration, effects (2026-12-28)
+
+Football broadcast sounds, made with Web Audio (`src/lib/feedback.ts`): no audio files.
+
+| Moment | Sound | Effect |
+|---|---|---|
+| Kick-off, substitution, زبون joins the room | short whistle | chip pops in |
+| Mode switch, stop undone | two beeps | staff alert shakes |
+| Clock stopped | three whistles | yellow flash |
+| Order added | click | count bumps |
+| Match result saved | crowd cheer | winner bounces |
+| Marked paid | coin | tick stamps |
+
+- Each moment also vibrates. iPhone Safari cannot vibrate
+- Ordinary buttons stay silent
+- The home speaker button turns sound and vibration off; kept per phone (`ps-room-muted`), not in the backup
+- Reduced motion turns the effects off, not the sounds

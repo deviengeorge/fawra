@@ -1,4 +1,6 @@
 const PATHS = {
+  sound: 'M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11',
+  mute: 'M4 10v4h4l5 4V6L8 10zM17 9.500l5 5M22 9.500l-5 5',
   cup: 'M6 8h12l-1.5 12h-9zM5 8h14M9 8l2-5h3',
   send: 'M20 4 3 11l7 3 3 7zM10 14l10-10',
   receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',

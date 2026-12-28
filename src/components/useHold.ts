@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react';
+import { buzz } from '../lib/feedback';
 
 const HOLD_MS = 500;
 
@@ -18,7 +19,7 @@ export function useHold() {
       cancel();
       if (fired.current) return;
       fired.current = true;
-      navigator.vibrate?.(15);
+      buzz(15);
       fn();
     };
     return {

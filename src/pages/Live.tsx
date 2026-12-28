@@ -10,6 +10,7 @@ import { MatchForm, MatchList } from '../components/Matches';
 import { OrderLog } from '../components/OrderLog';
 import { PlayerChip } from '../components/PlayerChip';
 import { useHold } from '../components/useHold';
+import { cue } from '../lib/feedback';
 import { duration, MODE } from '../lib/format';
 import { waLink } from '../lib/share';
 import { playerText } from '../lib/summary';
@@ -73,10 +74,15 @@ function Board({ session }: { session: Session }) {
     const kind = switchAlert(current.length, ids.length);
     const names = (list: string[], not: string[]) =>
       session.players.filter((p) => list.includes(p.id) && !not.includes(p.id)).map((p) => p.name);
+    // full time, a mode switch mid-match, else a whistle for kick-off and substitutions
+    cue(!ids.length ? 'fulltime' : kind && current.length ? 'alarm' : 'kickoff');
     if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(ids, current), out: names(current, ids) } });
   };
 
-  const join = (player: Player) => patch((s) => ({ ...s, players: [...s.players, { ...player }] }));
+  const join = (...players: Player[]) => {
+    cue('kickoff');
+    patch((s) => ({ ...s, players: [...s.players, ...players.map((p) => ({ ...p }))] }));
+  };
 
   const createAndJoin = (e: FormEvent) => {
     e.preventDefault();
@@ -109,18 +115,23 @@ function Board({ session }: { session: Session }) {
     patch((s) => ({ ...s, periods: before }));
     setDraft(ids);
     setBeforeStop(null);
+    cue('alarm');
     setAlert({ text: ALERTS[modeOf(ids.length)], subs: { in: [], out: [] } });
   };
 
-  const addOrder = (playerId: string, item: { name: string; price: number }, id = uid()) =>
-    patch((s) => ({ ...s, orders: [...s.orders, { id, playerId, name: item.name, price: item.price }] }));
+  const addOrders = (...orders: Order[]) => {
+    cue('click');
+    patch((s) => ({ ...s, orders: [...s.orders, ...orders] }));
+  };
+  const newOrder = (playerId: string, item: { name: string; price: number }) => ({ id: uid(), playerId, name: item.name, price: item.price });
+  const addOrder = (playerId: string, item: { name: string; price: number }) => addOrders(newOrder(playerId, item));
 
   // one of this for everyone playing
   const buyRound = (item: Item) => {
-    const on = current.length ? current : draft;
-    const ids = on.map(() => uid());
-    on.forEach((playerId, i) => addOrder(playerId, item, ids[i]));
-    if (on.length) setRound({ name: item.name, ids });
+    const orders = (current.length ? current : draft).map((playerId) => newOrder(playerId, item));
+    if (!orders.length) return;
+    addOrders(...orders);
+    setRound({ name: item.name, ids: orders.map((o) => o.id) });
   };
 
   const menuLine = bill.lines.find((l) => l.id === menu);
@@ -181,7 +192,7 @@ function Board({ session }: { session: Session }) {
         <Empty icon="players" title="الروم فاضية">
           <p className="muted">ضيف اللي معاك، وبعدين نزّلهم الملعب.</p>
           {crew.length > 0 && (
-            <button className="go w-full" onClick={() => crew.forEach(join)}>نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}</button>
+            <button className="go w-full" onClick={() => join(...crew)}>نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}</button>
           )}
           <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => setAdding(true)}>+ ضيف للروم</button>
         </Empty>
@@ -189,7 +200,7 @@ function Board({ session }: { session: Session }) {
         <>
           <div className="tabs">
             <button aria-pressed={tab === 'match'} onClick={() => setTab('match')}>الماتش <bdi>{pitch.length}</bdi></button>
-            <button aria-pressed={tab === 'orders'} onClick={() => setTab('orders')}>الطلبات <bdi>{session.orders.length}</bdi></button>
+            <button aria-pressed={tab === 'orders'} onClick={() => setTab('orders')}>الطلبات <bdi key={session.orders.length} className="bump">{session.orders.length}</bdi></button>
           </div>
 
           {tab === 'match' ? (
@@ -330,9 +341,9 @@ function Board({ session }: { session: Session }) {
                 const count = taken.length;
                 return (
                   <span className="flex gap-1" role="group" aria-label={p.name} key={p.id}>
-                    <button className={count ? 'toggle on' : 'ghost'} onClick={() =>
-                      patch((s) => ({ ...s, orders: [...s.orders, { id: uid(), playerId: p.id, name: ordering.name, price: ordering.price }] }))
-                    }><Avatar id={p.id} />{p.name}{count > 0 && ` ×${count}`}</button>
+                    <button className={count ? 'toggle on' : 'ghost'} onClick={() => addOrder(p.id, ordering)}>
+                      <Avatar id={p.id} />{p.name}{count > 0 && <bdi key={count} className="bump">×{count}</bdi>}
+                    </button>
                     {count > 0 && (
                       <button className="ghost w-tap px-0" aria-label="شيل واحد" onClick={() =>
                         patch((s) => ({ ...s, orders: s.orders.filter((o) => o.id !== taken[count - 1].id) }))
@@ -367,7 +378,7 @@ function Board({ session }: { session: Session }) {
                 const n = menuLine.items.filter((o) => o.name === item.name).length;
                 return (
                   <button key={item.id} className={n ? 'toggle on' : 'ghost'} onClick={() => addOrder(menuLine.id, item)}>
-                    {item.name}{n > 0 && ` ×${n}`}
+                    {item.name}{n > 0 && <bdi key={n} className="bump">×{n}</bdi>}
                   </button>
                 );
               })}
@@ -382,6 +393,7 @@ function Board({ session }: { session: Session }) {
             <MatchForm
               players={session.players.filter((p) => current.includes(p.id))}
               onSave={(winnerIds, loserIds, goals) => {
+                cue('cheer');
                 patch((s) => ({ ...s, matches: [...(s.matches ?? []), { id: uid(), winnerIds, loserIds, goals }] }));
                 // only a pending change: the clock switches when the next lineup is applied
                 setDraft(draft.filter((id) => !loserIds.includes(id)));

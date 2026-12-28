@@ -9,6 +9,7 @@ import { Count } from '../components/Count';
 import { MatchList } from '../components/Matches';
 import { PeriodEditor } from '../components/PeriodEditor';
 import { Receipt } from '../components/Receipt';
+import { cue } from '../lib/feedback';
 import { date, MODE } from '../lib/format';
 import { computeBill, modeOf, type BillLine } from '../lib/money';
 import { apply, running } from '../lib/session';
@@ -39,23 +40,27 @@ export function Check() {
   const bill = computeBill(session, now);
   const took = (l: BillLine) => l.singleMs + l.multiMs > 0 || l.items.length > 0;
   const out = bill.lines.filter((l) => !took(l)).map((l) => l.name);
-  const togglePaid = (pid: string) =>
+  const togglePaid = (pid: string) => {
+    if (!session.paidIds?.includes(pid)) cue('paid');
     updateSession(session.id, (s) => {
       const ids = s.paidIds ?? [];
       return { ...s, paidIds: ids.includes(pid) ? ids.filter((x) => x !== pid) : [...ids, pid] };
     });
+  };
   const owed = bill.lines.filter((l) => !session.paidIds?.includes(l.id)).reduce((sum, l) => sum + l.total, 0);
   const stop = () => {
     const at = Math.floor(Date.now() / 1000) * 1000;
     setBeforeStop(session.periods);
     updateSession(session.id, (s) => ({ ...s, periods: apply(s.periods, [], at) }));
     setStaff('قول للستاف يوقف العداد');
+    cue('fulltime');
   };
   // as if stop was never pressed
   const undoStop = () => {
     updateSession(session.id, (s) => ({ ...s, periods: beforeStop! }));
     setStaff(`قول للستاف يشغّل ${MODE[modeOf(running(beforeStop!)!.playerIds.length)]}`);
     setBeforeStop(null);
+    cue('alarm');
   };
 
   return (
@@ -84,7 +89,7 @@ export function Check() {
             <details>
               <summary className="row">
                 <span className="flex min-w-0 items-center gap-3"><Avatar id={line.id} /><strong>{line.name}</strong></span>
-                <span className="flex items-center gap-2">{done && <span aria-hidden>✓</span>}<b className="money">{line.total} ج</b><Icon name="next" /></span>
+                <span className="flex items-center gap-2">{done && <span className="stamp" aria-hidden>✓</span>}<b className="money">{line.total} ج</b><Icon name="next" /></span>
               </summary>
               <div className="flex flex-col gap-2 pt-2">
               <div className="chips">
@@ -199,7 +204,7 @@ export function Check() {
         {paying && (
           <Confirm
             title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده" yes="أيوه، اتدفع" tone="go" onClose={() => setPaying(false)}
-            onYes={() => updateSession(session.id, (s) => ({ ...s, status: 'paid' }))}
+            onYes={() => { cue('paid'); updateSession(session.id, (s) => ({ ...s, status: 'paid' })); }}
           />
         )}
       </Sheets>

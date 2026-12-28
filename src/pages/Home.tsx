@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { Clock, useNow } from '../components/Clock';
@@ -5,6 +6,7 @@ import { Icon } from '../components/Icon';
 import { useHold } from '../components/useHold';
 import { MODE } from '../lib/format';
 import { debts } from '../lib/debts';
+import { cue, isMuted, setMuted } from '../lib/feedback';
 import { computeBill, modeOf } from '../lib/money';
 import { forgotten, running } from '../lib/session';
 import { BACKUP_KEY, homeStats, needsBackup } from '../lib/stats';
@@ -16,6 +18,12 @@ export function Home() {
   const { data, update } = useStore();
   const navigate = useNavigate();
   const hold = useHold();
+  const [muted, showMuted] = useState(isMuted);
+  const toggleSound = () => {
+    setMuted(!muted);
+    showMuted(!muted);
+    if (muted) cue('click'); // hear that it is back
+  };
   const open = data.sessions.find((s) => s.status === 'open');
   const stats = homeStats(data.sessions, Date.now());
   const owed = debts(data.sessions).reduce((sum, d) => sum + d.total, 0);
@@ -33,7 +41,10 @@ export function Home() {
     <>
       <header className="appbar">
         <h1 className="flex items-center gap-3"><img className="size-12 rounded-btn ring-1 ring-line" src="/icon.svg" alt="" />فورة</h1>
-        <Link to="/backup" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
+        <div className="flex gap-2">
+          <button aria-label="الصوت والاهتزاز" aria-pressed={!muted} onClick={toggleSound}><Icon name={muted ? 'mute' : 'sound'} /></button>
+          <Link to="/backup" aria-label="احفظ نسخة"><Icon name="backup" /></Link>
+        </div>
       </header>
       <p className="muted">كل واحد يدفع على قد ما لعب.</p>
       {open ? (
