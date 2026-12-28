@@ -313,6 +313,11 @@ test('a result is saved and both sides keep playing', async ({ page }) => {
   await expect(page.locator('.pitch .chip')).toHaveCount(2);
   await expect(page.locator('.match')).toContainText('منى3 - 1علي');
   await expect(page.locator('.kooz')).toContainText('الكوز: علي');
+  await page.locator('.kooz').click();
+  await expect(page).toHaveURL(/#kooz$/);
+  await expect(dialog(page)).toContainText('علي');
+  await page.goBack();
+  await expect(dialog(page)).toHaveCount(0);
   await page.reload();
   await expect(page.locator('.match')).toContainText('منى');
 });

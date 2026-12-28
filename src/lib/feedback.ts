@@ -70,6 +70,8 @@ const CUES = {
   click: { buzz: 15, play: (ac, at) => tone(ac, at, 900, 0.05, { fade: 40 }) },
   cheer: { buzz: [40, 60, 40], play: (ac, at) => crowd(ac, at, 1.6) },
   paid: { buzz: [30, 40, 30], play: (ac, at) => { tone(ac, at, 988, 0.08); tone(ac, at + 0.08, 1319, 0.35, { fade: 8 }); } },
+  // sad trombone: three falling notes, then a long wobbling one
+  kooz: { buzz: [100, 80, 100, 80, 100, 80, 500], play: (ac, at) => { [392, 370, 349].forEach((f, i) => tone(ac, at + i * 0.4, f, 0.35)); tone(ac, at + 1.2, 330, 1.2, { trill: 14 }); } },
 } satisfies Record<string, Cue>;
 
 function flash() {

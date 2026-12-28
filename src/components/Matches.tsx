@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router';
+import { cue } from '../lib/feedback';
 import { kooz } from '../lib/kooz';
 import type { Match, Player } from '../lib/types';
+import { Dialog, Sheets } from './Dialog';
 import { Icon } from './Icon';
 
 const names = (players: Player[], ids: string[]) =>
@@ -8,15 +11,29 @@ const names = (players: Player[], ids: string[]) =>
 
 export function MatchList({ players, matches, onRemove }: { players: Player[]; matches: Match[]; onRemove?: (id: string) => void }) {
   const worst = kooz(matches);
+  // the sheet lives in the URL (#kooz), so the phone's back button closes it
+  const { hash } = useLocation();
+  const navigate = useNavigate();
   return (
     <>
       {worst.ids.length > 0 && (
         // the key replays the animation after every result
-        <div className="kooz" key={`${matches.length} ${worst.ids}`}>
+        <button type="button" className="kooz" key={`${matches.length} ${worst.ids}`} onClick={() => { cue('kooz'); navigate({ hash: 'kooz' }); }}>
           <span className="mug"><Icon name="cup" /></span>
-          <p>الكوز: <b>{names(players, worst.ids)}</b><small>لبس {worst.goals} جوان</small></p>
-        </div>
+          <span>الكوز: <b>{names(players, worst.ids)}</b><small>لبس {worst.goals} جوان</small></span>
+        </button>
       )}
+      <Sheets>
+        {hash === '#kooz' && worst.ids.length > 0 && (
+          <Dialog title="الكوز" onClose={() => navigate(-1)}>
+            <div className="kooz-stage">
+              <span className="mug"><Icon name="cup" /></span>
+              <b>{names(players, worst.ids)}</b>
+              <p>لبس {worst.goals} جوان</p>
+            </div>
+          </Dialog>
+        )}
+      </Sheets>
       {matches.map((m) => (
     <div className="card row match" key={m.id}>
       <strong className="min-w-0 flex-1">{names(players, m.winnerIds)}</strong>
