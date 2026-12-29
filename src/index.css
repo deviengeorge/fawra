@@ -21,7 +21,7 @@
   --color-current: currentColor;
 
   --font-display: var(--display);
-  --font-sans: 'Num', 'Alexandria Variable', sans-serif;
+  --font-sans: var(--num), 'Alexandria Variable', sans-serif;
 
   --text-label: 0.875rem;
   --text-title: 1.35rem;

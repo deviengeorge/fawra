@@ -11,6 +11,16 @@
   unicode-range: U+0030-003A;
 }
 
+/* English prose needs its own narrow colon: the same digits without it */
+@font-face {
+  font-family: 'Digits';
+  src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
 :root {
   --field: #10261c;
   --field-deep: #0a1a13;
@@ -24,7 +34,8 @@
   --live: #d4281c;
   --alert: #ff8a7f;
   --warn: #f2c71b;
-  --display: 'Num', 'Changa Variable', sans-serif;
+  --num: 'Num';
+  --display: var(--num), 'Changa Variable', sans-serif;
   --cut: polygon(0 0, 100% 0, 100% 100%, 14px 100%);
   --rule: #cbd6cc;
   --radius: 24px;
@@ -32,9 +43,12 @@
   color-scheme: dark;
   background: var(--field);
   color: var(--text);
-  font-family: 'Num', 'Alexandria Variable', sans-serif;
+  font-family: var(--num), 'Alexandria Variable', sans-serif;
   font-size: 16px;
   line-height: 1.6;
+}
+:root:lang(en) {
+  --num: 'Digits';
 }
 * {
   box-sizing: border-box;
