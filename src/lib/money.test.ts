@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeBill } from './money';
+import { computeBill, hasCharges, unpaidTotal } from './money';
 import type { Session } from './types';
 
 const min = 60_000;
@@ -58,5 +58,18 @@ describe('computeBill', () => {
   it('counts a running period up to now; idle members pay 0', () => {
     const s = session({ periods: [p(0, null, 'ali')] });
     expect(totals(s, 30 * min)).toEqual({ ali: 30, omar: 0, sara: 0, mo: 0, hany: 0 });
+  });
+});
+
+describe('bill helpers', () => {
+  const { lines } = computeBill(session({ periods: [p(0, 60, 'ali', 'omar')] }), 0);
+
+  it('keeps only players who played or ordered', () => {
+    expect(lines.filter(hasCharges).map((l) => l.name)).toEqual(['ali', 'omar']);
+  });
+
+  it('counts only unpaid totals', () => {
+    expect(unpaidTotal(lines, ['ali'])).toBe(30);
+    expect(unpaidTotal(lines)).toBe(60);
   });
 });
