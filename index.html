@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10261c" />
+    <meta name="theme-color" content="#f7efdc" />
     <title>فورة (Fowra) | تقسيم حساب روم البلايستيشن على كل واحد بالدقيقة</title>
     <meta name="description" content="تطبيق مجاني بيقسم حساب روم البلايستيشن على صحابك حسب وقت لعب كل واحد: سنجل ومالتي وطلبات وإيصال على واتساب. من غير نت ومن غير تسجيل." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -109,6 +109,21 @@
           </div>
         </section>
       </div>
+
+      <section class="story" aria-labelledby="story-title">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="player" viewBox="0 0 64 80"><circle cx="32" cy="18" r="15" fill="#c98e65"/><path d="M17 17a15 15 0 0 1 30 0c-6-7-24-7-30 0z" fill="#2b1d14"/><path d="M8 80V56c0-13 10-20 24-20s24 7 24 20v24z" fill="currentColor"/><rect x="17" y="54" width="30" height="16" rx="8" fill="#14261c"/><circle cx="25" cy="62" r="3" fill="#fbf4e4"/><circle cx="39" cy="62" r="3" fill="#f2c71b"/></symbol>
+        <symbol id="can" viewBox="0 0 40 64"><rect x="6" y="6" width="28" height="54" rx="7" fill="#c8321f"/><rect x="11" y="2" width="18" height="6" rx="2" fill="#8d9a92"/><path d="M6 30c9-7 19 7 28 0v10c-9 7-19-7-28 0z" fill="#fbf4e4"/></symbol>
+      </svg>
+        <h2 id="story-title">حكاية قعدة واحدة</h2>
+        <p class="note">مثال: السنجل بـ 60 ج في الساعة، والمالتي بـ 80 ج.</p>
+        <ol>
+        <li class="kickoff"><div><bdi class="time">9:00</bdi><h3>علي وعمر بدأوا</h3><p>اتنين بس، يعني سنجل. العداد بيعد لكل واحد فيهم.</p></div><div class="scene"><figure style="color:#1f7a4d"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>علي</figcaption></figure><figure style="color:#e8603c"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>عمر</figcaption></figure></div><p class="sum">نص ساعة سنجل: <b>15 ج</b> على كل واحد</p></li>
+        <li class="subs"><div><bdi class="time">9:30</bdi><h3>يوسف وكريم وصلوا</h3><p>بقوا أربعة. فورة يقولك: قول للستاف يحوّل مالتي.</p></div><div class="scene"><figure style="color:#1f7a4d"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>علي</figcaption></figure><figure style="color:#e8603c"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>عمر</figcaption></figure><figure style="color:#7b4bb3"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>يوسف</figcaption></figure><figure style="color:#b8860b"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>كريم</figcaption></figure></div><p class="sum">نص ساعة مالتي: <b>10 ج</b> على كل واحد</p></li>
+        <li class="pepsi"><div><bdi class="time">9:45</bdi><h3>عمر طلب بيبسي</h3><p>دوسة واحدة، والبيبسي اتسجل عليه هو بس.</p></div><div class="scene"><figure style="color:#e8603c"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>عمر</figcaption></figure><svg class="can" viewBox="0 0 40 64" aria-hidden="true"><use href="#can"/></svg></div><p class="sum">بيبسي: <b>15 ج</b> على عمر</p></li>
+        <li class="whistle"><div><bdi class="time">10:00</bdi><h3>صفارة النهاية</h3><p>كل واحد شايف وقته ورقمه. مفيش خناقة.</p></div><ul class="bill"><li style="--c:#1f7a4d;--from:0;--len:100"><b>علي</b><span><i></i></span><em>25 ج</em></li><li style="--c:#e8603c;--from:0;--len:100"><b>عمر</b><span><i></i></span><em>40 ج</em></li><li style="--c:#7b4bb3;--from:50;--len:50"><b>يوسف</b><span><i></i></span><em>10 ج</em></li><li style="--c:#b8860b;--from:50;--len:50"><b>كريم</b><span><i></i></span><em>10 ج</em></li></ul><p class="sum">التشيك كله: <b>85 ج</b></p></li>
+        </ol>
+      </section>
 
       <section aria-labelledby="pains">
         <h2 id="pains">الخناقة دي حصلت قبل كده؟</h2>
@@ -220,6 +235,7 @@
         <a class="cta" href="/app/">افتح التطبيق وضيف الشلة</a>
       </section>
     </main>
+    <a class="cta dock" href="/app/">افتح فورة ببلاش</a>
     <footer>تطبيق مستقل، ومش تابع لشركة Sony أو PlayStation.</footer>
   </body>
 </html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10261c" />
+    <meta name="theme-color" content="#f7efdc" />
     <title>Fowra | Split a PlayStation room check by the minute</title>
     <meta name="description" content="Free app that splits a PlayStation room check among friends by each one's playing time: Single, Multi, orders and a WhatsApp receipt. Works offline, no account." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -106,6 +106,21 @@
           </div>
         </section>
       </div>
+
+      <section class="story" aria-labelledby="story-title">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="player" viewBox="0 0 64 80"><circle cx="32" cy="18" r="15" fill="#c98e65"/><path d="M17 17a15 15 0 0 1 30 0c-6-7-24-7-30 0z" fill="#2b1d14"/><path d="M8 80V56c0-13 10-20 24-20s24 7 24 20v24z" fill="currentColor"/><rect x="17" y="54" width="30" height="16" rx="8" fill="#14261c"/><circle cx="25" cy="62" r="3" fill="#fbf4e4"/><circle cx="39" cy="62" r="3" fill="#f2c71b"/></symbol>
+        <symbol id="can" viewBox="0 0 40 64"><rect x="6" y="6" width="28" height="54" rx="7" fill="#c8321f"/><rect x="11" y="2" width="18" height="6" rx="2" fill="#8d9a92"/><path d="M6 30c9-7 19 7 28 0v10c-9 7-19-7-28 0z" fill="#fbf4e4"/></symbol>
+      </svg>
+        <h2 id="story-title">One night, start to finish</h2>
+        <p class="note">Example: Single is 60 EGP an hour, Multi is 80.</p>
+        <ol>
+        <li class="kickoff"><div><bdi class="time">9:00</bdi><h3>Ali and Omar kick off</h3><p>Just two, so it is Single. A clock runs for each.</p></div><div class="scene"><figure style="color:#1f7a4d"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Ali</figcaption></figure><figure style="color:#e8603c"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Omar</figcaption></figure></div><p class="sum">Half an hour of Single: <b>15 EGP</b> each</p></li>
+        <li class="subs"><div><bdi class="time">9:30</bdi><h3>Youssef and Karim show up</h3><p>Now four. Fowra tells you: ask the staff to switch to Multi.</p></div><div class="scene"><figure style="color:#1f7a4d"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Ali</figcaption></figure><figure style="color:#e8603c"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Omar</figcaption></figure><figure style="color:#7b4bb3"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Youssef</figcaption></figure><figure style="color:#b8860b"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Karim</figcaption></figure></div><p class="sum">Half an hour of Multi: <b>10 EGP</b> each</p></li>
+        <li class="pepsi"><div><bdi class="time">9:45</bdi><h3>Omar orders a Pepsi</h3><p>One tap, and the Pepsi is on Omar only.</p></div><div class="scene"><figure style="color:#e8603c"><svg viewBox="0 0 64 80" aria-hidden="true"><use href="#player"/></svg><figcaption>Omar</figcaption></figure><svg class="can" viewBox="0 0 40 64" aria-hidden="true"><use href="#can"/></svg></div><p class="sum">Pepsi: <b>15 EGP</b> on Omar</p></li>
+        <li class="whistle"><div><bdi class="time">10:00</bdi><h3>Full time</h3><p>Everyone sees their time and their number. No argument.</p></div><ul class="bill"><li style="--c:#1f7a4d;--from:0;--len:100"><b>Ali</b><span><i></i></span><em>25 EGP</em></li><li style="--c:#e8603c;--from:0;--len:100"><b>Omar</b><span><i></i></span><em>40 EGP</em></li><li style="--c:#7b4bb3;--from:50;--len:50"><b>Youssef</b><span><i></i></span><em>10 EGP</em></li><li style="--c:#b8860b;--from:50;--len:50"><b>Karim</b><span><i></i></span><em>10 EGP</em></li></ul><p class="sum">The whole check: <b>85 EGP</b></p></li>
+        </ol>
+      </section>
 
       <section aria-labelledby="pains">
         <h2 id="pains">Had this argument before?</h2>
@@ -217,6 +232,7 @@
         <a class="cta" href="/app/?lang=en">Open the app and add your friends</a>
       </section>
     </main>
+    <a class="cta dock" href="/app/?lang=en">Open Fowra, free</a>
     <footer>An independent app, not affiliated with Sony or PlayStation.</footer>
   </body>
 </html>

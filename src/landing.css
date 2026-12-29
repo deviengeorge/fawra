@@ -1,5 +1,21 @@
 @import './styles/theme.css';
 
+/* the landing is the daytime pitch: cream and grass; the app stays night */
+:root {
+  --field: #f7efdc;
+  --field-deep: #ece0c3;
+  --field-line: #c9b994;
+  --strap: #fdf8ea;
+  --soft: #48604f;
+  --text: #14261c;
+  --grass: #1f7a4d;
+  --coral: #b93f20;
+  color-scheme: light;
+}
+:focus-visible {
+  outline-color: var(--ink);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-block-start: 1rem;
@@ -62,7 +78,8 @@ p {
   color: var(--text);
 }
 .top nav a.open {
-  color: var(--clock);
+  color: var(--grass);
+  font-weight: 700;
 }
 
 .hero {
@@ -78,7 +95,7 @@ p {
   gap: 1rem;
 }
 .hero h1 span {
-  color: var(--clock);
+  color: var(--coral);
   display: block;
 }
 .lead {
@@ -157,7 +174,7 @@ p {
 .phone {
   position: relative;
   width: min(280px, 74vw, max(210px, (100svh - 390px) / 2));
-  border: 8px solid var(--field-deep);
+  border: 8px solid var(--ink);
   outline: 2px solid var(--field-line);
   border-radius: 34px;
   overflow: hidden;
@@ -261,6 +278,113 @@ main > section {
   margin-block: 4.5rem;
 }
 
+/* one night, told in four chapters */
+.story ol,
+.bill {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.story ol {
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+.story ol > li {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.kickoff {
+  background: #bfdcc4;
+}
+.subs {
+  background: #f6c3ac;
+}
+.pepsi {
+  background: #f8e3a1;
+}
+.whistle {
+  background: var(--strap);
+  border: 3px solid var(--ink);
+}
+.time {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--clock);
+  font: 700 1.3rem var(--display);
+  padding-inline: 0.7rem;
+  margin-block-end: 0.5rem;
+}
+.scene {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.scene figure {
+  margin: 0;
+  width: 4.5rem;
+  text-align: center;
+  font: 800 1.1rem var(--display);
+}
+.scene figcaption {
+  color: var(--ink);
+}
+.scene svg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+.scene .can {
+  width: 2.5rem;
+  aspect-ratio: 5 / 8;
+  margin-block-end: 1.8rem;
+}
+.sum {
+  text-align: center;
+}
+.sum b {
+  font: 800 1.5rem var(--display);
+}
+.bill {
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.bill li {
+  display: grid;
+  grid-template-columns: 4rem 1fr 4rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.bill span {
+  height: 1rem;
+  background: var(--field-deep);
+}
+/* when each one played: offset is arrival, width is time on */
+.bill i {
+  display: block;
+  height: 100%;
+  width: calc(var(--len) * 1%);
+  margin-inline-start: calc(var(--from) * 1%);
+  background: var(--c);
+}
+.bill em {
+  font: 800 1.2rem var(--display);
+  font-style: normal;
+  text-align: end;
+}
+
+.dock {
+  position: fixed;
+  inset-inline: 1rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 2;
+  text-align: center;
+  border: 2px solid var(--ink);
+}
 /* the arguments everyone knows, each answered */
 .pains {
   list-style: none;
@@ -281,8 +405,20 @@ main > section {
 .pains li:nth-child(even) {
   rotate: 0.6deg;
 }
-.pains li:first-child {
+.pains li:nth-child(1) {
   background: var(--clock);
+}
+.pains li:nth-child(2) {
+  background: #f6c3ac;
+}
+.pains li:nth-child(3) {
+  background: #bfdcc4;
+}
+.pains li:nth-child(4) {
+  background: #d9cbee;
+}
+.pains li:nth-child(5) {
+  background: #f8e3a1;
 }
 .pains h3 {
   font-size: 1.6rem;
@@ -330,8 +466,8 @@ main > section {
 .lineup em {
   font-style: normal;
   font: 800 1.4rem var(--display);
-  background: var(--field-deep);
-  color: #fff;
+  background: var(--ink);
+  color: var(--strap);
   align-self: stretch;
   display: grid;
   place-items: center;
@@ -356,11 +492,11 @@ main > section {
   gap: 0 2rem;
 }
 .features li {
-  border-block-start: 2px solid var(--field-line);
+  border-block-start: 4px solid var(--grass);
   padding-block: 1.1rem 1.4rem;
 }
 .features h3 {
-  color: var(--clock);
+  color: var(--grass);
   margin-block-end: 0.25rem;
 }
 .features p {
@@ -394,7 +530,7 @@ summary::after {
   flex: none;
   width: 0.6rem;
   height: 0.6rem;
-  border: solid var(--clock);
+  border: solid var(--coral);
   border-width: 0 3px 3px 0;
   rotate: 45deg;
   transition: rotate 0.2s;
@@ -426,7 +562,7 @@ details ol {
 footer {
   color: var(--soft);
   font-size: 0.75rem;
-  padding-block: 1.5rem;
+  padding-block: 1.5rem 6rem;
 }
 
 @media (min-width: 30rem) {
@@ -441,6 +577,10 @@ footer {
     gap: 4rem;
     padding-block: 2rem;
   }
+  .dock {
+    display: none;
+  }
+  .story ol,
   .compare,
   .pains {
     grid-template-columns: repeat(2, minmax(0, 1fr));

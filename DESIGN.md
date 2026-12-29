@@ -131,3 +131,7 @@ Do:
 - Do label example names and amounts as examples.
 Components (14): Buttons, Inputs, Name Strap, Home, Scorebug (signature), Navigation, Bottom Sheet, Primary Button, Go Button, Danger Button, Ghost Button, Input, Scorebug, Bottom Nav
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Landing exception
+
+The landing (`/`, `/en/`) is light: cream, grass, coral, one color per story chapter (`src/landing.css`). The app stays night green.
