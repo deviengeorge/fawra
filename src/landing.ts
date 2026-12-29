@@ -16,7 +16,9 @@ function show(next: number) {
 function run(on: boolean) {
   clearInterval(timer);
   timer = on ? setInterval(() => show(step + 1), 3500) : undefined;
-  play.textContent = on ? 'إيقاف العرض' : 'شغّل العرض';
+  const [stop, start] =
+    document.documentElement.lang === 'en' ? ['Pause tour', 'Play tour'] : ['إيقاف العرض', 'شغّل العرض'];
+  play.textContent = on ? stop : start;
 }
 
 demo.classList.add('tour');

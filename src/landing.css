@@ -204,6 +204,15 @@ p {
 .tour .slide.on .phone img {
   animation: screen 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
+[dir='ltr'] .tour .slide.on .phone img {
+  animation-name: screen-ltr;
+}
+@keyframes screen-ltr {
+  from {
+    transform: translateX(24px);
+    opacity: 0.4;
+  }
+}
 @keyframes screen {
   from {
     transform: translateX(-24px);

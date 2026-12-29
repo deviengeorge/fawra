@@ -1,9 +1,10 @@
 # فورة (Fowra)
 
-> Free Egyptian Arabic web app that splits a PlayStation room bill among friends by each person's actual playing time, plus their own orders. Works offline, no account, data stays on the phone. Not affiliated with Sony.
+> Free web app, Egyptian Arabic or English, that splits a PlayStation room bill among friends by each person's actual playing time, plus their own orders. Works offline, no account, data stays on the phone. Not affiliated with Sony.
 
 - Site: https://fowra.vercel.app/
 - App: https://fowra.vercel.app/app/
+- English: https://fowra.vercel.app/en/ (app: https://fowra.vercel.app/app/?lang=en)
 - Price: free, no ads, no account
 - Platforms: any modern browser on Android, iPhone, iPad, Windows, macOS, Linux; installable as a PWA
 - Modes: 1-2 players = single price, 3-4 players = multi price, per room per hour

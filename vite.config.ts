@@ -18,7 +18,7 @@ const appRoutes: Plugin = {
 
 export default defineConfig({
   appType: 'mpa',
-  build: { rolldownOptions: { input: { landing: 'index.html', app: 'app/index.html' } } },
+  build: { rolldownOptions: { input: { landing: 'index.html', landingEn: 'en/index.html', app: 'app/index.html' } } },
   test: { include: ['src/**/*.test.ts'] },
   plugins: [
     appRoutes,

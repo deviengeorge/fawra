@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10261c" />
+    <title>Fowra | Split a PlayStation room check by the minute</title>
+    <meta name="description" content="Free app that splits a PlayStation room check among friends by each one's playing time: Single, Multi, orders and a WhatsApp receipt. Works offline, no account." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://fowra.vercel.app/en/" />
+    <link rel="alternate" hreflang="ar-EG" href="https://fowra.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://fowra.vercel.app/en/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/pwa-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Fowra" />
+    <meta property="og:url" content="https://fowra.vercel.app/en/" />
+    <meta property="og:title" content="Fowra | Split a PlayStation room check by the minute" />
+    <meta property="og:description" content="Free app that splits a PlayStation room check among friends by each one's playing time: Single, Multi, orders and a WhatsApp receipt. Works offline, no account." />
+    <meta property="og:image" content="https://fowra.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/landing.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Fowra", "alternateName": "فورة", "url": "https://fowra.vercel.app/app/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "description": "Free app that splits a PlayStation room check among friends by each one's playing time: Single, Multi, orders and a WhatsApp receipt. Works offline, no account.", "isAccessibleForFree": true, "image": "https://fowra.vercel.app/og.png", "screenshot": ["https://fowra.vercel.app/guide/en/1.webp", "https://fowra.vercel.app/guide/en/2.webp", "https://fowra.vercel.app/guide/en/3.webp", "https://fowra.vercel.app/guide/en/4.webp", "https://fowra.vercel.app/guide/en/5.webp", "https://fowra.vercel.app/guide/en/6.webp"], "featureList": ["A clock for each player", "Staff alert", "Orders on their owner", "Draws and matches", "Receipt on WhatsApp", "History and backup"], "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EGP"}}, {"@type": "HowTo", "name": "How to split a PlayStation room check", "step": [{"@type": "HowToStep", "position": 1, "name": "Add the room", "text": "Type the Single and Multi price per hour and the drink prices, only once.", "image": "https://fowra.vercel.app/guide/en/1.webp"}, {"@type": "HowToStep", "position": 2, "name": "Tap who is playing", "text": "Add your friends and bring whoever holds a controller from the bench to the pitch.", "image": "https://fowra.vercel.app/guide/en/2.webp"}, {"@type": "HowToStep", "position": 3, "name": "Tell the staff to start", "text": "The app says when it is Single, when to switch to Multi, and who came in or out.", "image": "https://fowra.vercel.app/guide/en/3.webp"}, {"@type": "HowToStep", "position": 4, "name": "Log the orders", "text": "Every Pepsi and tea goes to whoever took it, while the clock runs.", "image": "https://fowra.vercel.app/guide/en/4.webp"}, {"@type": "HowToStep", "position": 5, "name": "Full time", "text": "The check is ready: what each one owes, and who got Al Kooz.", "image": "https://fowra.vercel.app/guide/en/5.webp"}, {"@type": "HowToStep", "position": 6, "name": "Send the receipt", "text": "Image or message on WhatsApp, with details if someone objects.", "image": "https://fowra.vercel.app/guide/en/6.webp"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a PlayStation room check split?", "acceptedAnswer": {"@type": "Answer", "text": "Each stretch of play is counted on its own: its cost at the Single or Multi price is split among only the players who were on, then each one's orders are added. Each share is rounded up to a whole pound."}}, {"@type": "Question", "name": "Does someone who only watched pay?", "acceptedAnswer": {"@type": "Answer", "text": "No. Whoever did not play pays nothing for play, only for a drink or food they ordered."}}, {"@type": "Question", "name": "When is it Single and when Multi?", "acceptedAnswer": {"@type": "Answer", "text": "One or two players is Single, three or four is Multi. The app switches by itself and reminds you to tell the staff to switch the meter."}}, {"@type": "Question", "name": "Is the app free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, free, with no sign-up and no ads."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After the first visit it works without internet, and you can add it to your home screen like any app."}}, {"@type": "Question", "name": "Where does our data go?", "acceptedAnswer": {"@type": "Answer", "text": "It stays on your phone only. No server, no account. You can save a backup file."}}, {"@type": "Question", "name": "Can I use it on a computer or tablet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in any modern browser on phone, tablet and computer, and you can install it as an app."}}, {"@type": "Question", "name": "Is it for a PlayStation café too?", "acceptedAnswer": {"@type": "Answer", "text": "It is made for friends splitting their own check, but you can enter any room's or café's prices and menu."}}]}]}</script>
+    <script type="module" src="/src/landing.ts"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/en/"><img src="/icon.svg" alt="" width="40" height="40" /> Fowra</a>
+      <nav aria-label="Page sections">
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="/" lang="ar" hreflang="ar-EG">عربي</a>
+        <a class="open" href="/app/?lang=en">Open the app</a>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="pitch">
+          <h1>Everyone pays <span>for what they played</span></h1>
+          <p class="lead">Fowra is a free app that splits a PlayStation room check among friends: it counts each one's time and orders, and splits the bill by the minute.</p>
+          <div class="actions">
+            <a class="cta" href="/app/?lang=en">Start a session, free</a>
+            <a class="more" href="#install">Install on your phone</a>
+          </div>
+          <p class="note">No sign-up, works offline</p>
+        </div>
+        <section class="demo" id="how" aria-labelledby="how-title">
+          <h2 id="how-title">How to split a PlayStation room check</h2>
+          <ol class="slides">
+            <li class="slide" id="step-1">
+              <div class="phone">
+                <img src="/guide/en/1.webp" width="600" height="1221" alt="Fowra app screen: Add the room" fetchpriority="high" />
+                <span class="tap" style="left: 50%; top: 94%" aria-hidden="true"></span>
+              </div>
+              <h3><span class="num">1</span> Add the room</h3>
+              <p>Type the Single and Multi price per hour and the drink prices, only once.</p>
+            </li>
+            <li class="slide" id="step-2">
+              <div class="phone">
+                <img src="/guide/en/2.webp" width="600" height="1221" alt="Fowra app screen: Tap who is playing" loading="lazy" />
+                <span class="tap" style="left: 18%; top: 69%" aria-hidden="true"></span>
+              </div>
+              <h3><span class="num">2</span> Tap who is playing</h3>
+              <p>Add your friends and bring whoever holds a controller from the bench to the pitch.</p>
+            </li>
+            <li class="slide" id="step-3">
+              <div class="phone">
+                <img src="/guide/en/3.webp" width="600" height="1221" alt="Fowra app screen: Tell the staff to start" loading="lazy" />
+                <span class="tap" style="left: 50%; top: 94%" aria-hidden="true"></span>
+              </div>
+              <h3><span class="num">3</span> Tell the staff to start</h3>
+              <p>The app says when it is Single, when to switch to Multi, and who came in or out.</p>
+            </li>
+            <li class="slide" id="step-4">
+              <div class="phone">
+                <img src="/guide/en/4.webp" width="600" height="1221" alt="Fowra app screen: Log the orders" loading="lazy" />
+                <span class="tap" style="left: 20%; top: 37%" aria-hidden="true"></span>
+              </div>
+              <h3><span class="num">4</span> Log the orders</h3>
+              <p>Every Pepsi and tea goes to whoever took it, while the clock runs.</p>
+            </li>
+            <li class="slide" id="step-5">
+              <div class="phone">
+                <img src="/guide/en/5.webp" width="600" height="1221" alt="Fowra app screen: Full time" loading="lazy" />
+                <span class="tap" style="left: 50%; top: 29%" aria-hidden="true"></span>
+              </div>
+              <h3><span class="num">5</span> Full time</h3>
+              <p>The check is ready: what each one owes, and who got Al Kooz.</p>
+            </li>
+            <li class="slide" id="step-6">
+              <div class="phone">
+                <img src="/guide/en/6.webp" width="600" height="1221" alt="Fowra app screen: Send the receipt" loading="lazy" />
+                <span class="tap" style="left: 50%; top: 88%" aria-hidden="true"></span>
+              </div>
+              <h3><span class="num">6</span> Send the receipt</h3>
+              <p>Image or message on WhatsApp, with details if someone objects.</p>
+            </li>
+          </ol>
+          <div class="controls" hidden>
+            <button type="button" data-go="-1" aria-label="Previous step">‹</button>
+            <div class="dots"><button type="button" data-step="0" aria-label="Step 1: Add the room">1</button><button type="button" data-step="1" aria-label="Step 2: Tap who is playing">2</button><button type="button" data-step="2" aria-label="Step 3: Tell the staff to start">3</button><button type="button" data-step="3" aria-label="Step 4: Log the orders">4</button><button type="button" data-step="4" aria-label="Step 5: Full time">5</button><button type="button" data-step="5" aria-label="Step 6: Send the receipt">6</button></div>
+            <button type="button" data-go="1" aria-label="Next step">›</button>
+            <button type="button" class="play">Pause tour</button>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="pains">
+        <h2 id="pains">Had this argument before?</h2>
+        <ul class="pains">
+          <li><h3>"Just split it four ways"</h3><p>And you played one match. Here everyone has a clock and pays for their own time.</p></li>
+          <li><h3>"I did not play that much"</h3><p>The detailed receipt says who you played with, from what time to what time.</p></li>
+          <li><h3>"We forgot to switch the meter"</h3><p>As soon as there are three players, the app says: tell the staff to switch to Multi.</p></li>
+          <li><h3>"That Pepsi is not mine"</h3><p>Every order is logged to whoever took it. Nobody pays for someone else's.</p></li>
+          <li><h3>"I'll send it tomorrow"</h3><p>Mark who paid, and send the rest their share on WhatsApp.</p></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="example">
+        <h2 id="example">Why not split it equally?</h2>
+        <p class="note">Example: a room where Single is 60 EGP an hour. Ali played half an hour, and Omar was on for a quarter of an hour of it.</p>
+        <div class="compare">
+          <div class="split flat"><h3>Equally: both the same</h3><ul class="lineup"><li><b>Ali</b><bdi>30:00</bdi><em>15 EGP</em></li><li><b>Omar</b><bdi>15:00</bdi><em>15 EGP</em></li></ul></div>
+          <div class="split"><h3>With Fowra: each one's time</h3><ul class="lineup"><li><b>Ali</b><bdi>30:00</bdi><em>20 EGP</em></li><li><b>Omar</b><bdi>15:00</bdi><em>10 EGP</em></li></ul></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="features">
+        <h2 id="features">What is in Fowra?</h2>
+        <ul class="features">
+          <li><h3>A clock for each player</h3><p>Every player's time logged by the minute, Single and Multi at their own prices.</p></li>
+          <li><h3>Staff alert</h3><p>When the count moves between Single and Multi, the app stops you and tells you.</p></li>
+          <li><h3>Orders on their owner</h3><p>Drinks and food from the room menu, nobody pays for someone else's.</p></li>
+          <li><h3>Draws and matches</h3><p>Draw who plays, log the result and see who got Al Kooz.</p></li>
+          <li><h3>Receipt on WhatsApp</h3><p>Image or message for each player, with the transfer number if you added one.</p></li>
+          <li><h3>History and backup</h3><p>Past sessions and unpaid money, and you can save everything to a file.</p></li>
+        </ul>
+      </section>
+
+      <section id="install" aria-labelledby="install-title">
+        <h2 id="install-title">How to install Fowra on any device</h2>
+        <p class="note">No app store and no downloads. If you opened the link inside Facebook, Instagram or WhatsApp, open it in Chrome or Safari first.</p>
+        <div class="list">
+          <details data-os="android">
+            <summary><h3>Android: Google Chrome</h3></summary>
+            <ol><li>Open the app with the "Open the app" button.</li><li>Tap the ⋮ menu at the top.</li><li>Choose "Install app" or "Add to Home screen".</li></ol>
+          </details>
+          <details data-os="samsung">
+            <summary><h3>Android: Samsung Internet</h3></summary>
+            <ol><li>Open the app.</li><li>Tap the ☰ menu at the bottom.</li><li>Choose "Add page to", then "Home screen".</li></ol>
+          </details>
+          <details data-os="android-other">
+            <summary><h3>Android: Firefox or Edge</h3></summary>
+            <ol><li>Open the app.</li><li>Tap the browser menu (⋮ or ⋯).</li><li>Choose "Install", "Add to Home screen" or "Add to phone".</li></ol>
+          </details>
+          <details data-os="ios">
+            <summary><h3>iPhone and iPad: Safari, Chrome or Edge</h3></summary>
+            <ol><li>Open the app.</li><li>Tap the Share button (the square with an arrow pointing up).</li><li>Choose "Add to Home Screen", then "Add".</li><li>Enter your data from the new icon: iPhone keeps it apart from the browser. If it opens in Arabic, switch language in the last tab (Settings).</li></ol>
+          </details>
+          <details data-os="desktop">
+            <summary><h3>Computer: Chrome or Edge</h3></summary>
+            <ol><li>Open the app.</li><li>Click the install sign in the address bar.</li><li>If it is not there: in Chrome use the ⋮ menu, "Install page as app"; in Edge use ⋯, then "Apps".</li></ol>
+          </details>
+          <details data-os="mac">
+            <summary><h3>Mac: Safari</h3></summary>
+            <ol><li>Open the app.</li><li>From the File menu choose "Add to Dock".</li></ol>
+          </details>
+          <details data-os="other">
+            <summary><h3>Firefox on a computer, or another browser</h3></summary>
+            <ol><li>Open the app and use it in the browser. It works offline after the first visit.</li><li>For its own icon use Chrome or Edge.</li></ol>
+          </details>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-title" id="faq">
+        <h2 id="faq-title">Questions people ask</h2>
+        <div class="list">
+          <details open>
+            <summary><h3>How is a PlayStation room check split?</h3></summary>
+            <p>Each stretch of play is counted on its own: its cost at the Single or Multi price is split among only the players who were on, then each one's orders are added. Each share is rounded up to a whole pound.</p>
+          </details>
+          <details>
+            <summary><h3>Does someone who only watched pay?</h3></summary>
+            <p>No. Whoever did not play pays nothing for play, only for a drink or food they ordered.</p>
+          </details>
+          <details>
+            <summary><h3>When is it Single and when Multi?</h3></summary>
+            <p>One or two players is Single, three or four is Multi. The app switches by itself and reminds you to tell the staff to switch the meter.</p>
+          </details>
+          <details>
+            <summary><h3>Is the app free?</h3></summary>
+            <p>Yes, free, with no sign-up and no ads.</p>
+          </details>
+          <details>
+            <summary><h3>Does it work offline?</h3></summary>
+            <p>Yes. After the first visit it works without internet, and you can add it to your home screen like any app.</p>
+          </details>
+          <details>
+            <summary><h3>Where does our data go?</h3></summary>
+            <p>It stays on your phone only. No server, no account. You can save a backup file.</p>
+          </details>
+          <details>
+            <summary><h3>Can I use it on a computer or tablet?</h3></summary>
+            <p>Yes, in any modern browser on phone, tablet and computer, and you can install it as an app.</p>
+          </details>
+          <details>
+            <summary><h3>Is it for a PlayStation café too?</h3></summary>
+            <p>It is made for friends splitting their own check, but you can enter any room's or café's prices and menu.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="end">
+        <h2>Next match, no fight over the check</h2>
+        <a class="cta" href="/app/?lang=en">Open the app and add your friends</a>
+      </section>
+    </main>
+    <footer>An independent app, not affiliated with Sony or PlayStation.</footer>
+  </body>
+</html>

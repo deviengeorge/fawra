@@ -40,6 +40,7 @@ SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, afte
 - `src/index.css`: app styles. Tailwind v4: tokens in `@theme`, shared shapes in `@layer components`, one-off layout as utilities on the 4px scale
 - `index.html` + `src/landing.css` + `src/landing.ts`: static landing, no React. Tour screens in `public/guide`
 - Landing FAQ, steps and install text repeat in its JSON-LD and `public/llms.txt`: change together
+- `en/index.html` is the English landing (screens in `public/guide/en`): same sections, change both
 - `hesab-elroom.vercel.app` (old address) still serves `/app`, where old data lives: do not redirect it
 - `src/styles/theme.css`: color tokens shared by app and landing
 
