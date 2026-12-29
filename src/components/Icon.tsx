@@ -31,6 +31,8 @@ export const Icon = ({ name }: { name: IconName }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden
+    // the arrow is drawn for right-to-left reading
+    className={name === 'next' ? 'ltr:-scale-x-100' : undefined}
   >
     <path d={PATHS[name]} />
   </svg>

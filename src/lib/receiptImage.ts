@@ -1,4 +1,4 @@
-import { t } from '../i18n';
+import { dir, t } from '../i18n';
 import { date, duration } from './format';
 import type { BillLine } from './money';
 import { company, pounds, span, timeline } from './summary';
@@ -56,7 +56,7 @@ export async function receiptImage(
   canvas.height = height * SCALE;
   const ctx = canvas.getContext('2d')!;
   ctx.scale(SCALE, SCALE);
-  ctx.direction = 'rtl';
+  ctx.direction = dir;
   ctx.textBaseline = 'middle';
   const css = getComputedStyle(document.documentElement);
   const color = (name: string) => css.getPropertyValue(`--${name}`).trim();
@@ -64,20 +64,21 @@ export async function receiptImage(
     ctx.fillStyle = color(fill);
     ctx.fillRect(0, y, W, h);
   };
-  // 'right' is the reading start in Arabic
+  // distance from the reading start or end, whichever side that is in this language
+  const at = (side: 'start' | 'end', inset: number) => ((side === 'start') === (dir === 'rtl') ? W - inset : inset);
   const text = (
     value: string,
     y: number,
     font: string,
     fill: string,
-    side: 'right' | 'left' = 'right',
+    side: 'start' | 'end' = 'start',
     inset = 20,
     max = W - 40,
   ) => {
     ctx.font = font;
     ctx.fillStyle = color(fill);
     ctx.textAlign = side;
-    ctx.fillText(value, side === 'right' ? W - inset : inset, y, max);
+    ctx.fillText(value, at(side, inset), y, max);
   };
 
   box(0, height, 'strap');
@@ -86,22 +87,22 @@ export async function receiptImage(
   text(session.room.name, 53, display(24), 'text');
   text(date(session.createdAt), 80, body(13), 'soft');
 
-  ctx.drawImage(robot, W - 68, HEAD + 16, 48, 48);
-  text(line.name, HEAD + 42, display(36), 'ink', 'right', 80, W - 100);
+  ctx.drawImage(robot, dir === 'rtl' ? W - 68 : 20, HEAD + 16, 48, 48);
+  text(line.name, HEAD + 42, display(36), 'ink', 'start', 80, W - 100);
 
   let y = HEAD + WHO;
   for (const [label, value, under] of rows) {
     const h = under ? TALL : ROW;
-    text(label, y + ROW / 2, body(15), 'ink', 'right', 20, 220);
+    text(label, y + ROW / 2, body(15), 'ink', 'start', 20, 220);
     if (under) text(under, y + 40, body(12), 'ink-soft');
-    text(value, y + ROW / 2, body(15, 700), 'ink', 'left');
+    text(value, y + ROW / 2, body(15, 700), 'ink', 'end');
     box(y + h - 1, 1, 'rule');
     y += h;
   }
 
   box(height - SUM, SUM, 'field');
   text(t('receipt.total'), height - SUM / 2, body(16, 700), 'text');
-  text(t('money', { n: line.total }), height - SUM / 2 + 5, display(40), 'text', 'left');
+  text(t('money', { n: line.total }), height - SUM / 2 + 5, display(40), 'text', 'end');
 
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
   if (!blob) throw new Error('render failed');

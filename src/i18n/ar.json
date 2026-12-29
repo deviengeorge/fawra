@@ -221,5 +221,6 @@
   "message.soFar": " لحد دلوقتي",
   "message.orders": "طلبات: {items}",
   "message.stretch": "من {span}: {time} {mode} {company} = {price}",
-  "message.debt": "يا {name}، لسه عليك {total} ج"
+  "message.debt": "يا {name}، لسه عليك {total} ج",
+  "settings.language": "English"
 }

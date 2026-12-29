@@ -1,5 +1,5 @@
 import type { Debt } from './debts';
-import { t } from '../i18n';
+import { dir, t } from '../i18n';
 import { date, duration, time } from './format';
 import { computeBill, modeOf, type Bill, type BillLine } from './money';
 import type { Mode, Session } from './types';
@@ -54,7 +54,7 @@ const detail = (l: BillLine, time = true) => {
 const rtl = (lines: string[]) =>
   lines
     .filter(Boolean)
-    .map((l) => `\u200F${l}`)
+    .map((l) => (dir === 'rtl' ? `\u200F${l}` : l))
     .join('\n');
 
 const transfer = (payTo?: string) => (payTo ? t('message.payTo', { payTo }) : '');

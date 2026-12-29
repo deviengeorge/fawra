@@ -19,7 +19,7 @@ Each player has their own clock, and the app says when to tell the staff to swit
 In the room, between matches, taps must take seconds. Staff are friends and switch the room meter when asked.
 
 ## Capabilities and Constraints
-Offline PWA, data only on the phone, Egyptian Arabic RTL, whole Egyptian pounds. Not affiliated with Sony or PlayStation.
+Offline PWA, data only on the phone, Egyptian Arabic RTL (English optional), whole Egyptian pounds. Not affiliated with Sony or PlayStation.
 
 ## Brand Commitments
 Name: فورة. Voice: Egyptian colloquial, short, how friends talk. World chosen by the user: football match broadcast.

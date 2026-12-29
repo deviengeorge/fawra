@@ -460,10 +460,10 @@
     display: none;
   }
   .stat summary svg {
-    @apply size-5 shrink-0 -rotate-90;
+    @apply size-5 shrink-0 -rotate-90 ltr:rotate-90;
   }
   .stat details[open] summary svg {
-    @apply rotate-90;
+    @apply rotate-90 ltr:-rotate-90;
   }
   .acts {
     @apply flex gap-2;

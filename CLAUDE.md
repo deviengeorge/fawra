@@ -45,8 +45,8 @@ SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, afte
 
 ## Rules
 
-- App text lives in `src/i18n/ar.json`, read with `t()`: no Arabic literals in components or `lib`
-- UI text is Egyptian Arabic, RTL, Western digits, CSS logical properties
+- App text lives in `src/i18n/ar.json` and `en.json` (same keys), read with `t()`: no literals in components or `lib`
+- Arabic (Egyptian, RTL) is the default, English the switch in settings or `?lang=en`; Western digits, CSS logical properties
 - Money: whole pounds; per player, both modes summed then rounded up once
 - 1-2 players = Single, 3-4 = Multi; max 4 per period
 - A session copies room prices and menu at start; edits never change old sessions

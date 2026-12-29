@@ -1,4 +1,4 @@
-import { t } from '../i18n';
+import { lang, switchLanguage, t } from '../i18n';
 import { useState, type ChangeEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
@@ -62,6 +62,10 @@ export function Settings() {
       <button className="ghost" aria-pressed={!muted} onClick={toggleSound}>
         <Icon name={muted ? 'mute' : 'sound'} />
         {t(muted ? 'settings.soundOff' : 'settings.soundOn')}
+      </button>
+
+      <button className="ghost" lang={lang === 'ar' ? 'en' : 'ar'} onClick={switchLanguage}>
+        {t('settings.language')}
       </button>
 
       <h2>{t('settings.transfer')}</h2>
