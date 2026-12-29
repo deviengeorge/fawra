@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useState } from 'react';
 import type { Session } from '../lib/types';
 import { Dialog } from './Dialog';
@@ -15,7 +16,7 @@ export function ActualDialog({
 }) {
   const [actual, setActual] = useState(String(session.actual ?? ''));
   return (
-    <Dialog title="المحل حسب كام؟" onClose={onClose}>
+    <Dialog title={t('check.actualTitle')} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -23,7 +24,7 @@ export function ActualDialog({
         }}
       >
         <label>
-          التشيك كله بالطلبات (سيبه فاضي لحساب العداد)
+          {t('check.actualLabel')}
           <input
             type="number"
             inputMode="numeric"
@@ -33,7 +34,7 @@ export function ActualDialog({
             onChange={(e) => setActual(e.target.value)}
           />
         </label>
-        <button>احفظ</button>
+        <button>{t('common.save')}</button>
       </form>
     </Dialog>
   );
@@ -50,7 +51,7 @@ export function PayToDialog({
 }) {
   const [payTo, setPayTo] = useState(current);
   return (
-    <Dialog title="التحويل على إيه؟" onClose={onClose}>
+    <Dialog title={t('payto.title')} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -58,7 +59,7 @@ export function PayToDialog({
         }}
       >
         <label>
-          إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)
+          {t('payto.label')}
           <input
             dir="ltr"
             autoCapitalize="none"
@@ -67,7 +68,7 @@ export function PayToDialog({
             onChange={(e) => setPayTo(e.target.value)}
           />
         </label>
-        <button>احفظ</button>
+        <button>{t('common.save')}</button>
       </form>
     </Dialog>
   );

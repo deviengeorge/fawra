@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { revise } from './lib/session';
 import { load, parseBackup, save, KEY } from './lib/storage';
@@ -33,7 +34,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     <Ctx value={{ data, update: setData, updateSession }}>
       {unsaved && (
         <p className="error" role="alert">
-          التغييرات مش بتتحفظ، مساحة الموبايل ممكن تكون مليانة
+          {t('store.unsaved')}
         </p>
       )}
       {children}

@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
@@ -42,10 +43,10 @@ export function Rooms() {
 
   return (
     <>
-      <h1>الرومات</h1>
+      <h1>{t('rooms.title')}</h1>
       {data.rooms.length === 0 && (
-        <Empty icon="rooms" title="لسه مفيش رومات">
-          <p className="muted">ضيف الروم اللي بتروحوها بأسعارها، وبعدين ابدأ من الرئيسية.</p>
+        <Empty icon="rooms" title={t('rooms.empty')}>
+          <p className="muted">{t('rooms.emptyHint')}</p>
         </Empty>
       )}
       <AnimatePresence>
@@ -62,36 +63,36 @@ export function Rooms() {
           >
             <div className="row">
               <strong>{r.name}</strong>
-              <span className="meta">{r.items.length} صنف</span>
+              <span className="meta">{t('rooms.itemCount', { n: r.items.length })}</span>
             </div>
             <div className="chips">
               <span>
-                سنجل <b>{r.singlePrice} ج</b>
+                {t('mode.single')} <b>{t('money', { n: r.singlePrice })}</b>
               </span>
               <span>
-                مالتي <b>{r.multiPrice} ج</b>
+                {t('mode.multi')} <b>{t('money', { n: r.multiPrice })}</b>
               </span>
             </div>
             <div className="acts">
               <button className="ghost" onClick={() => open('room', { of: r.id })}>
                 <Icon name="edit" />
-                عدّل
+                {t('common.edit')}
               </button>
               <button className="ghost danger" onClick={() => open('remove', { of: r.id })}>
                 <Icon name="trash" />
-                امسح
+                {t('common.delete')}
               </button>
             </div>
           </motion.div>
         ))}
       </AnimatePresence>
-      <button onClick={() => open('room')}>+ روم جديدة</button>
+      <button onClick={() => open('room')}>{t('rooms.new')}</button>
       <Sheets>{sheet === 'room' && <RoomDialog room={chosen} onSave={save} onClose={close} />}</Sheets>
       <Sheets>
         {sheet === 'remove' && chosen && (
           <Confirm
-            title={`تمسح ${chosen.name}؟`}
-            yes="امسح"
+            title={t('rooms.deleteAsk', { name: chosen.name })}
+            yes={t('common.delete')}
             onClose={close}
             onYes={() => update(deleteRoom(chosen.id))}
           />
@@ -119,10 +120,10 @@ function RoomDialog({ room, onSave, onClose }: { room?: Room; onSave: (room: Roo
     setDraft({ ...draft, items: draft.items.map((i) => (i.id === id ? { ...i, ...patch } : i)) });
 
   return (
-    <Dialog title="الروم" onClose={onClose}>
+    <Dialog title={t('rooms.room')} onClose={onClose}>
       <form onSubmit={submit}>
         <label>
-          الاسم
+          {t('common.name')}
           <input
             required
             pattern=".*\S.*"
@@ -131,7 +132,7 @@ function RoomDialog({ room, onSave, onClose }: { room?: Room; onSave: (room: Roo
           />
         </label>
         <label>
-          سعر السنجل في الساعة
+          {t('rooms.singlePrice')}
           <input
             {...price}
             value={draft.singlePrice}
@@ -139,37 +140,37 @@ function RoomDialog({ room, onSave, onClose }: { room?: Room; onSave: (room: Roo
           />
         </label>
         <label>
-          سعر المالتي في الساعة
+          {t('rooms.multiPrice')}
           <input
             {...price}
             value={draft.multiPrice}
             onChange={(e) => setDraft({ ...draft, multiPrice: e.target.value })}
           />
         </label>
-        <h3>المنيو</h3>
+        <h3>{t('rooms.menu')}</h3>
         {draft.items.map((i) => (
           <div className="row" key={i.id}>
             <input
               className="flex-1"
               required
               pattern=".*\S.*"
-              placeholder="الصنف"
-              aria-label="الصنف"
+              placeholder={t('rooms.item')}
+              aria-label={t('rooms.item')}
               value={i.name}
               onChange={(e) => setItem(i.id, { name: e.target.value })}
             />
             <input
               {...price}
               className="w-24 flex-none"
-              placeholder="السعر"
-              aria-label="السعر"
+              placeholder={t('rooms.price')}
+              aria-label={t('rooms.price')}
               value={i.price}
               onChange={(e) => setItem(i.id, { price: e.target.value })}
             />
             <button
               type="button"
               className="icon"
-              aria-label="امسح الصنف"
+              aria-label={t('rooms.deleteItem')}
               onClick={() => setDraft({ ...draft, items: draft.items.filter((x) => x.id !== i.id) })}
             >
               <Icon name="close" />
@@ -181,9 +182,9 @@ function RoomDialog({ room, onSave, onClose }: { room?: Room; onSave: (room: Roo
           className="ghost"
           onClick={() => setDraft({ ...draft, items: [...draft.items, { id: uid(), name: '', price: '' }] })}
         >
-          + صنف
+          {t('rooms.addItem')}
         </button>
-        <button>احفظ</button>
+        <button>{t('common.save')}</button>
       </form>
     </Dialog>
   );

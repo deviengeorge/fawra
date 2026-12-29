@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState, type FormEvent } from 'react';
@@ -33,21 +34,21 @@ export function Players() {
 
   return (
     <>
-      <h1>الزباين</h1>
+      <h1>{t('players.title')}</h1>
       <form className="row" onSubmit={add}>
         <input
           className="flex-1"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="اسم جديد"
-          aria-label="اسم جديد"
+          placeholder={t('common.newName')}
+          aria-label={t('common.newName')}
         />
-        <button>ضيف</button>
+        <button>{t('common.add')}</button>
       </form>
-      {taken(name) && <p className="error">الاسم موجود</p>}
+      {taken(name) && <p className="error">{t('common.nameTaken')}</p>}
       {data.players.length === 0 && (
-        <Empty icon="players" title="لسه مفيش زباين">
-          <p className="muted">ضيف أسماء صحابك مرة واحدة، وهتلاقيهم في كل قعدة.</p>
+        <Empty icon="players" title={t('players.empty')}>
+          <p className="muted">{t('players.emptyHint')}</p>
         </Empty>
       )}
       <ul>
@@ -64,10 +65,14 @@ export function Players() {
             >
               <Avatar id={p.id} />
               <span className="min-w-0 flex-1 font-display text-title font-bold wrap-anywhere">{p.name}</span>
-              <button className="icon" aria-label="عدّل" onClick={() => open('edit', { of: p.id })}>
+              <button className="icon" aria-label={t('common.edit')} onClick={() => open('edit', { of: p.id })}>
                 <Icon name="edit" />
               </button>
-              <button className="icon trash" aria-label="امسح" onClick={() => open('remove', { of: p.id })}>
+              <button
+                className="icon trash"
+                aria-label={t('common.delete')}
+                onClick={() => open('remove', { of: p.id })}
+              >
                 <Icon name="trash" />
               </button>
             </motion.li>
@@ -82,8 +87,8 @@ export function Players() {
       <Sheets>
         {sheet === 'remove' && chosen && (
           <Confirm
-            title={`تمسح ${chosen.name}؟`}
-            yes="امسح"
+            title={t('rooms.deleteAsk', { name: chosen.name })}
+            yes={t('common.delete')}
             onClose={close}
             onYes={() => update(deletePlayer(chosen.id))}
           />
@@ -107,7 +112,7 @@ function EditDialog({
   const [name, setName] = useState(player.name);
   const [phone, setPhone] = useState(player.phone ?? '');
   return (
-    <Dialog title="تعديل الزبون" onClose={onClose}>
+    <Dialog title={t('players.editTitle')} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -115,13 +120,13 @@ function EditDialog({
           onSave({ ...player, name: name.trim(), phone: phone.trim() || undefined });
         }}
       >
-        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} aria-label="الاسم" />
-        {taken(name) && <p className="error">الاسم موجود</p>}
+        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} aria-label={t('common.name')} />
+        {taken(name) && <p className="error">{t('common.nameTaken')}</p>}
         <label>
-          رقم الواتساب (اختياري)
+          {t('players.phone')}
           <input type="tel" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} />
         </label>
-        <button>احفظ</button>
+        <button>{t('common.save')}</button>
       </form>
     </Dialog>
   );

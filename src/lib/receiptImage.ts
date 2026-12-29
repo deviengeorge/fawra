@@ -1,4 +1,5 @@
-import { date, duration, MODE } from './format';
+import { t } from '../i18n';
+import { date, duration } from './format';
 import type { BillLine } from './money';
 import { company, pounds, span, timeline } from './summary';
 import type { Session } from './types';
@@ -23,12 +24,12 @@ export function receiptLayout(session: Session, line: BillLine, detailed: boolea
       ? timeline(session, line.id, Date.now()).map((s): Row => [
           company(s),
           pounds(s.price),
-          `${span(s)} · ${duration(s.end - s.start)} ${MODE[s.mode]}`,
+          `${span(s)} · ${duration(s.end - s.start)} ${t(`mode.${s.mode}`)}`,
         ])
       : []),
-    ['حساب اللعب', `${line.play} ج`],
-    ...line.items.map((o): [string, string] => [o.name, `${o.price} ج`]),
-    ...(payTo ? [['حوّل على', payTo] as Row] : []),
+    [t('receipt.play'), t('money', { n: line.play })],
+    ...line.items.map((o): [string, string] => [o.name, t('money', { n: o.price })]),
+    ...(payTo ? [[t('receipt.payTo'), payTo] as Row] : []),
   ];
   const height = HEAD + WHO + rows.reduce((sum, r) => sum + (r[2] ? TALL : ROW), 0) + 16 + SUM;
   return { rows, width: W, height };
@@ -44,7 +45,7 @@ export async function receiptImage(
 ) {
   const { rows, height } = receiptLayout(session, line, detailed, payTo);
   // Arabic and Latin are separate font files, each fetched only when asked for its own text
-  const sample = `فورة صفارة النهاية الإجمالي ${session.room.name} ${line.name} ${rows.join(' ')} 0123456789`;
+  const sample = `${t('receipt.header')} ${t('receipt.total')} ${session.room.name} ${line.name} ${rows.join(' ')} 0123456789`;
   await Promise.all([display(20), body(14), body(14, 700)].map((f) => document.fonts.load(f, sample)));
   const robot = new Image();
   robot.src = avatar;
@@ -81,7 +82,7 @@ export async function receiptImage(
 
   box(0, height, 'strap');
   box(0, HEAD, 'field');
-  text('فورة · صفارة النهاية', 24, body(13), 'soft');
+  text(t('receipt.header'), 24, body(13), 'soft');
   text(session.room.name, 53, display(24), 'text');
   text(date(session.createdAt), 80, body(13), 'soft');
 
@@ -99,8 +100,8 @@ export async function receiptImage(
   }
 
   box(height - SUM, SUM, 'field');
-  text('الإجمالي', height - SUM / 2, body(16, 700), 'text');
-  text(`${line.total} ج`, height - SUM / 2 + 5, display(40), 'text', 'left');
+  text(t('receipt.total'), height - SUM / 2, body(16, 700), 'text');
+  text(t('money', { n: line.total }), height - SUM / 2 + 5, display(40), 'text', 'left');
 
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
   if (!blob) throw new Error('render failed');

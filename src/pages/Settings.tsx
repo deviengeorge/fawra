@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useState, type ChangeEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
@@ -38,7 +39,7 @@ export function Settings() {
       open('restore');
       setMessage('');
     } catch {
-      setMessage('الملف ده مش نسخة سليمة');
+      setMessage(t('settings.badFile'));
     }
     input.value = '';
   };
@@ -49,30 +50,30 @@ export function Settings() {
     localStorage.removeItem('ps-room-broken'); // the copy kept when the data would not load
     setTyped('');
     close();
-    setMessage('كل البيانات اتمسحت');
+    setMessage(t('settings.erased'));
   };
 
   return (
     <>
-      <h1>الإعدادات</h1>
+      <h1>{t('settings.title')}</h1>
       {message && <p role="status">{message}</p>}
 
-      <h2>الصوت</h2>
+      <h2>{t('settings.sound')}</h2>
       <button className="ghost" aria-pressed={!muted} onClick={toggleSound}>
         <Icon name={muted ? 'mute' : 'sound'} />
-        {muted ? 'الصوت والاهتزاز مقفولين' : 'الصوت والاهتزاز شغالين'}
+        {t(muted ? 'settings.soundOff' : 'settings.soundOn')}
       </button>
 
-      <h2>التحويل</h2>
+      <h2>{t('settings.transfer')}</h2>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           update(setPayTo(payTo));
-          setMessage('الرقم اتحفظ');
+          setMessage(t('settings.numberSaved'));
         }}
       >
         <label>
-          إنستاباي أو رقم محفظة (بيتكتب في الرسايل والإيصال)
+          {t('payto.label')}
           <input
             dir="ltr"
             autoCapitalize="none"
@@ -81,47 +82,47 @@ export function Settings() {
             onChange={(e) => setTyped(e.target.value)}
           />
         </label>
-        <button>احفظ الرقم</button>
+        <button>{t('settings.saveNumber')}</button>
       </form>
 
-      <h2>النسخة الاحتياطية</h2>
-      <p className="muted">كل البيانات على الموبايل ده بس. احفظ نسخة كل فترة.</p>
+      <h2>{t('settings.backupTitle')}</h2>
+      <p className="muted">{t('settings.backupNote')}</p>
       {/* .txt: phone share sheets refuse .json */}
-      <button onClick={save}>احفظ نسخة</button>
+      <button onClick={save}>{t('home.backup')}</button>
       <label className="file">
-        استرجع نسخة
+        {t('settings.restoreFile')}
         <input type="file" accept=".txt,.json" onChange={pick} />
       </label>
 
-      <h2>مسح البيانات</h2>
+      <h2>{t('settings.eraseTitle')}</h2>
       <button className="danger" onClick={() => open('erase')}>
         <Icon name="trash" />
-        امسح كل البيانات
+        {t('settings.erase')}
       </button>
 
       <Sheets>
         {sheet === 'restore' && incoming && (
           <Confirm
-            title="ده هيمسح كل البيانات الحالية"
-            yes="استرجع"
+            title={t('settings.restoreAsk')}
+            yes={t('settings.restore')}
             onClose={close}
             onYes={() => {
               update(() => incoming);
               setTyped(incoming.payTo ?? '');
               backedUp();
-              setMessage('البيانات رجعت');
+              setMessage(t('settings.restored'));
             }}
           />
         )}
       </Sheets>
       <Sheets>
         {sheet === 'erase' && (
-          <Dialog title="تمسح كل حاجة؟" onClose={close} alert>
-            <p>الزباين والرومات والسجل هيتمسحوا، ومش هيرجعوا من غير نسخة.</p>
+          <Dialog title={t('settings.eraseAsk')} onClose={close} alert>
+            <p>{t('settings.eraseWarning')}</p>
             <div className="confirm">
-              <button onClick={save}>احفظ نسخة الأول</button>
+              <button onClick={save}>{t('settings.saveFirst')}</button>
               <button className="danger" onClick={erase}>
-                امسح كل حاجة
+                {t('settings.eraseAll')}
               </button>
             </div>
           </Dialog>

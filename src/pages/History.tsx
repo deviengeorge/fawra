@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
@@ -22,8 +23,8 @@ export function History() {
   const owed = debts(data.sessions);
   return (
     <>
-      <h1>السجل</h1>
-      {owed.length > 0 && <h2>لسه عليهم فلوس</h2>}
+      <h1>{t('history.title')}</h1>
+      {owed.length > 0 && <h2>{t('history.owed')}</h2>}
       {owed.map((d) => (
         <div className="card" key={d.id}>
           <div className="row">
@@ -31,14 +32,14 @@ export function History() {
               <Avatar id={d.id} />
               <strong>{d.name}</strong>
             </span>
-            <b className="money">{d.total} ج</b>
+            <b className="money">{t('money', { n: d.total })}</b>
           </div>
           {d.items.map((i) => (
             <Link className="row min-h-tap text-label underline" key={i.sessionId} to={`/check/${i.sessionId}`}>
               <span>
                 {i.room} · {date(i.createdAt)}
               </span>
-              <span>{i.amount} ج</span>
+              <span>{t('money', { n: i.amount })}</span>
             </Link>
           ))}
           <div className="acts">
@@ -49,16 +50,16 @@ export function History() {
               href={waLink(data.players.find((p) => p.id === d.id)?.phone, debtText(d, data.payTo))}
             >
               <Icon name="send" />
-              فكّره على واتساب
+              {t('history.remind')}
             </a>
           </div>
         </div>
       ))}
-      {owed.length > 0 && <h2>القعدات</h2>}
+      {owed.length > 0 && <h2>{t('history.sessions')}</h2>}
       {paid.length === 0 && (
-        <Empty icon="history" title="لسه مفيش قعدات مدفوعة">
+        <Empty icon="history" title={t('history.empty')}>
           <Link className="button go w-full" to="/">
-            ابدأ قعدة
+            {t('history.start')}
           </Link>
         </Empty>
       )}
@@ -70,7 +71,7 @@ export function History() {
             <Link className="card" to={`/check/${s.id}`} {...hold(() => open('delete', { of: s.id }))}>
               <div className="row">
                 <strong>{s.room.name}</strong>
-                <b className="money">{bill.collected} ج</b>
+                <b className="money">{t('money', { n: bill.collected })}</b>
               </div>
               <div className="row">
                 <span className="meta">{date(s.createdAt)}</span>
@@ -83,18 +84,18 @@ export function History() {
                 </span>
               </div>
               {owing && (
-                <span className="self-start rounded-full bg-clock px-3 text-label font-bold">لسه في ناس ما دفعتش</span>
+                <span className="self-start rounded-full bg-clock px-3 text-label font-bold">{t('history.owing')}</span>
               )}
             </Link>
           </motion.div>
         );
       })}
-      {paid.length > 0 && <p className="muted">دوس مطوّل على قعدة علشان تمسحها</p>}
+      {paid.length > 0 && <p className="muted">{t('history.holdHint')}</p>}
       <Sheets>
         {sheet === 'delete' && of && (
           <Confirm
-            title="تمسح القعدة دي خالص؟"
-            yes="امسح القعدة"
+            title={t('session.deleteAsk')}
+            yes={t('session.delete')}
             onClose={close}
             onYes={() => update(deleteSession(of))}
           />

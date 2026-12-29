@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cue } from '../lib/feedback';
-import { MODE } from '../lib/format';
+import { t } from '../i18n';
 import { modeOf } from '../lib/money';
 import { setPeriods, switchPlayers } from '../lib/services/session';
 import { running } from '../lib/session';
@@ -22,7 +22,7 @@ export function useStop(session: Session | undefined) {
       setBefore(session!.periods);
       updateSession(session!.id, switchPlayers([], at));
       cue('fulltime');
-      return 'قول للستاف يوقف العداد';
+      return t('staff.stop');
     },
     /** As if stop was never pressed: the clock also counts the seconds in between. */
     undo: () => {
@@ -30,7 +30,7 @@ export function useStop(session: Session | undefined) {
       updateSession(session!.id, setPeriods(before!));
       setBefore(null);
       cue('alarm');
-      return { playerIds, text: `قول للستاف يشغّل ${MODE[modeOf(playerIds.length)]}` };
+      return { playerIds, text: t('staff.start', { mode: t(`mode.${modeOf(playerIds.length)}`) }) };
     },
   };
 }

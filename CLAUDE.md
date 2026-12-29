@@ -45,6 +45,7 @@ SHOTS=/some/dir python scripts/mockups.py   # README mockups in docs/media, afte
 
 ## Rules
 
+- App text lives in `src/i18n/ar.json`, read with `t()`: no Arabic literals in components or `lib`
 - UI text is Egyptian Arabic, RTL, Western digits, CSS logical properties
 - Money: whole pounds; per player, both modes summed then rounded up once
 - 1-2 players = Single, 3-4 = Multi; max 4 per period

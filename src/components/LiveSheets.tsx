@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { duration, MODE } from '../lib/format';
+import { t } from '../i18n';
+import { duration } from '../lib/format';
 import type { BillLine } from '../lib/money';
 import { waLink } from '../lib/share';
 import { playerText } from '../lib/summary';
@@ -25,7 +26,7 @@ export function PricesDialog({
     multi: String(session.room.multiPrice),
   });
   return (
-    <Dialog title="أسعار القعدة دي" onClose={onClose}>
+    <Dialog title={t('live.prices')} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -34,7 +35,7 @@ export function PricesDialog({
       >
         {(['single', 'multi'] as const).map((mode) => (
           <label key={mode}>
-            سعر ال{MODE[mode]} في الساعة
+            {t(`rooms.${mode}Price`)}
             <input
               type="number"
               inputMode="numeric"
@@ -46,7 +47,7 @@ export function PricesDialog({
             />
           </label>
         ))}
-        <button>احفظ</button>
+        <button>{t('common.save')}</button>
       </form>
     </Dialog>
   );
@@ -65,7 +66,7 @@ export function JoinDialog({
 }) {
   const [name, setName] = useState('');
   return (
-    <Dialog title="مين في الروم؟" onClose={onClose}>
+    <Dialog title={t('live.whoIsIn')} onClose={onClose}>
       <div className="items">
         {outside.map((p) => (
           <button key={p.id} className="ghost" onClick={() => onJoin(p)}>
@@ -86,10 +87,10 @@ export function JoinDialog({
           className="flex-1"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="اسم جديد"
-          aria-label="اسم جديد"
+          placeholder={t('common.newName')}
+          aria-label={t('common.newName')}
         />
-        <button>ضيف</button>
+        <button>{t('common.add')}</button>
       </form>
     </Dialog>
   );
@@ -104,7 +105,7 @@ export function CustomItemDialog({
 }) {
   const [custom, setCustom] = useState({ name: '', price: '' });
   return (
-    <Dialog title="طلب مش في المنيو" onClose={onClose}>
+    <Dialog title={t('live.customTitle')} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -112,7 +113,7 @@ export function CustomItemDialog({
         }}
       >
         <label>
-          الصنف
+          {t('rooms.item')}
           <input
             required
             pattern=".*\S.*"
@@ -121,7 +122,7 @@ export function CustomItemDialog({
           />
         </label>
         <label>
-          السعر
+          {t('rooms.price')}
           <input
             type="number"
             inputMode="numeric"
@@ -132,7 +133,7 @@ export function CustomItemDialog({
             onChange={(e) => setCustom({ ...custom, price: e.target.value })}
           />
         </label>
-        <button>اختار مين أخده</button>
+        <button>{t('live.pickWho')}</button>
       </form>
     </Dialog>
   );
@@ -152,7 +153,7 @@ export function OrderDialog({
   onClose: () => void;
 }) {
   return (
-    <Dialog title={`مين أخد ${item.name}؟`} onClose={onClose}>
+    <Dialog title={t('live.whoTook', { name: item.name })} onClose={onClose}>
       <div className="items">
         {session.players.map((p) => {
           const taken = session.orders.filter((o) => o.playerId === p.id && o.name === item.name);
@@ -171,7 +172,7 @@ export function OrderDialog({
               {count > 0 && (
                 <button
                   className="ghost w-tap px-0"
-                  aria-label="شيل واحد"
+                  aria-label={t('live.removeOne')}
                   onClick={() => onRemove(taken[count - 1].id)}
                 >
                   −
@@ -181,7 +182,7 @@ export function OrderDialog({
           );
         })}
       </div>
-      <button onClick={onClose}>تمام</button>
+      <button onClick={onClose}>{t('common.ok')}</button>
     </Dialog>
   );
 }
@@ -203,7 +204,8 @@ export function PlayerMenu({
   return (
     <Dialog title={line.name} onClose={onClose}>
       <p>
-        {duration(line.singleMs + line.multiMs)} لعب · عليه <b>{line.total} ج</b> لحد دلوقتي
+        {t('live.played', { time: duration(line.singleMs + line.multiMs) })} · {t('live.owes')}{' '}
+        <b>{t('money', { n: line.total })}</b> {t('live.soFar')}
       </p>
       <div className="grid2">
         {session.room.items.map((item) => {
@@ -229,7 +231,7 @@ export function PlayerMenu({
           playerText(session, line, live, false, data.payTo),
         )}
       >
-        ابعتله واتساب
+        {t('whatsapp.send')}
       </a>
     </Dialog>
   );
@@ -246,11 +248,11 @@ export function StaffAlert({ alert, onDone }: { alert: StaffAlertInfo; onDone: (
           alert.subs[way].length > 0 && (
             <p className={`subline ${way}`} key={way}>
               <Icon name={way} />
-              {way === 'in' ? 'داخل' : 'خارج'}: <b>{alert.subs[way].join('، ')}</b>
+              {t(`common.${way}`)}: <b>{alert.subs[way].join(t('list.comma'))}</b>
             </p>
           ),
       )}
-      <button onClick={onDone}>تمام، قولتله</button>
+      <button onClick={onDone}>{t('staff.done')}</button>
     </Dialog>
   );
 }

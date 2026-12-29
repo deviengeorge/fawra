@@ -1,19 +1,21 @@
+import { locale } from '../i18n';
+
 export function clock(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
 }
 
-const dateFormat = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' });
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
 export const date = (ms: number) => dateFormat.format(ms);
 
-const timeFormat = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeStyle: 'short' });
+const timeFormat = new Intl.DateTimeFormat(locale, { timeStyle: 'short' });
 export const time = (ms: number) => timeFormat.format(ms);
 
 const unit = (u: 'hour' | 'minute' | 'second') =>
-  new Intl.NumberFormat('ar-EG-u-nu-latn', { style: 'unit', unit: u, unitDisplay: 'long' });
+  new Intl.NumberFormat(locale, { style: 'unit', unit: u, unitDisplay: 'long' });
 const units = { hour: unit('hour'), minute: unit('minute'), second: unit('second') };
-const list = new Intl.ListFormat('ar-EG', { type: 'conjunction' });
+const list = new Intl.ListFormat(locale, { type: 'conjunction' });
 
 /** "ساعة و10 دقائق", with Arabic plural forms; seconds only under a minute. */
 export function duration(ms: number) {
@@ -23,5 +25,3 @@ export function duration(ms: number) {
   const m = minutes % 60;
   return list.format([...(h ? [units.hour.format(h)] : []), ...(m ? [units.minute.format(m)] : [])]);
 }
-
-export const MODE = { single: 'سنجل', multi: 'مالتي' } as const;

@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useEffect, useState } from 'react';
 import type { BillLine } from '../lib/money';
 import { receiptImage, receiptLayout } from '../lib/receiptImage';
@@ -47,13 +48,13 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
   const tallest = receiptLayout(session, line, true, data.payTo); // the session cannot change while this dialog is open
 
   return (
-    <Dialog title="الإيصال" onClose={onClose}>
+    <Dialog title={t('receipt.title')} onClose={onClose}>
       <button
         className={detailed ? 'toggle on' : 'toggle'}
         aria-pressed={detailed}
         onClick={() => setDetailed(!detailed)}
       >
-        بالتفاصيل: لعب مع مين وإمتى
+        {t('receipt.detailed')}
       </button>
       {/* frame sized for the detailed version, so switching moves nothing below it */}
       <div className="receipt-frame" style={{ aspectRatio: `${tallest.width} / ${tallest.height}` }}>
@@ -64,12 +65,12 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
             width: `min(100cqw, 100cqh * ${shown.width / shown.height})`,
           }}
         >
-          {image && <img src={image.url} alt={`إيصال ${line.name}: ${line.total} ج`} />}
+          {image && <img src={image.url} alt={t('receipt.alt', { name: line.name, total: line.total })} />}
         </div>
       </div>
-      {failed && <p className="error">معرفناش نعمل الصورة. ابعتها رسالة.</p>}
+      {failed && <p className="error">{t('receipt.failed')}</p>}
       <button className={image ? 'disabled:opacity-100' : ''} disabled={!ready} onClick={() => shareFile(image!.file)}>
-        {image || failed ? 'ابعت صورة' : 'بيتجهز…'}
+        {t(image || failed ? 'receipt.sendImage' : 'receipt.preparing')}
       </button>
       <a
         className="button"
@@ -80,7 +81,7 @@ export function Receipt({ session, line, onClose }: { session: Session; line: Bi
           playerText(session, line, false, detailed, data.payTo),
         )}
       >
-        ابعت رسالة
+        {t('receipt.sendText')}
       </a>
     </Dialog>
   );

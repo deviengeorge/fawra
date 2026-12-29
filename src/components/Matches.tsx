@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { useState } from 'react';
 import { cue } from '../lib/feedback';
 import { kooz } from '../lib/kooz';
@@ -10,7 +11,7 @@ const names = (players: Player[], ids: string[]) =>
   players
     .filter((p) => ids.includes(p.id))
     .map((p) => p.name)
-    .join(' و');
+    .join(t('list.and'));
 
 export function MatchList({
   players,
@@ -40,27 +41,32 @@ export function MatchList({
             <Icon name="cup" />
           </span>
           <span>
-            الكوز: <b>{names(players, worst.ids)}</b>
-            <small>لبس {worst.goals} جوان</small>
+            {t('results.koozLabel')} <b>{names(players, worst.ids)}</b>
+            <small>{t('results.conceded', { n: worst.goals })}</small>
           </span>
         </button>
       )}
       <Sheets>
         {sheet === 'kooz' && worst.ids.length > 0 && (
-          <Dialog title="الكوز" onClose={close}>
+          <Dialog title={t('results.kooz')} onClose={close}>
             <div className="kooz-stage">
               <span className="mug">
                 <Icon name="cup" />
               </span>
               <b>{names(players, worst.ids)}</b>
-              <p>لبس {worst.goals} جوان</p>
+              <p>{t('results.conceded', { n: worst.goals })}</p>
             </div>
           </Dialog>
         )}
       </Sheets>
       <Sheets>
         {sheet === 'unscore' && of && onRemove && (
-          <Confirm title="تمسح النتيجة دي؟" yes="امسح النتيجة" onClose={close} onYes={() => onRemove(of)} />
+          <Confirm
+            title={t('results.deleteAsk')}
+            yes={t('results.delete')}
+            onClose={close}
+            onYes={() => onRemove(of)}
+          />
         )}
       </Sheets>
       {matches.map((m) => (
@@ -72,7 +78,11 @@ export function MatchList({
           </b>
           <span className="min-w-0 flex-1 text-end text-soft">{names(players, m.loserIds)}</span>
           {onRemove && (
-            <button className="ghost w-11 px-0" aria-label="امسح النتيجة" onClick={() => open('unscore', { of: m.id })}>
+            <button
+              className="ghost w-11 px-0"
+              aria-label={t('results.delete')}
+              onClick={() => open('unscore', { of: m.id })}
+            >
               <Icon name="close" />
             </button>
           )}
@@ -100,7 +110,7 @@ export function MatchForm({
         onSave(winners, losers, [Number(won), Number(lost)]);
       }}
     >
-      <p className="muted">دوس على اللي كسبوا</p>
+      <p className="muted">{t('results.pickWinners')}</p>
       <div className="items">
         {players.map((p) => (
           <button
@@ -115,7 +125,7 @@ export function MatchForm({
         ))}
       </div>
       <label>
-        جوان الكسبان
+        {t('results.winnerGoals')}
         <input
           type="number"
           inputMode="numeric"
@@ -127,7 +137,7 @@ export function MatchForm({
         />
       </label>
       <label>
-        جوان الخسران
+        {t('results.loserGoals')}
         <input
           type="number"
           inputMode="numeric"
@@ -138,7 +148,7 @@ export function MatchForm({
           onChange={(e) => setLost(e.target.value)}
         />
       </label>
-      <button disabled={!winners.length || !losers.length}>احفظ النتيجة</button>
+      <button disabled={!winners.length || !losers.length}>{t('results.save')}</button>
     </form>
   );
 }

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { MODE } from '../lib/format';
+import { t } from '../i18n';
 import { modeOf } from '../lib/money';
 import { useHold } from './useHold';
 
@@ -31,28 +31,28 @@ export function ActionBar({ picked, running, changed, canUndo, onApply, onUndo, 
         <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
           {holdHint && running && (
             <p className="hint" role="status">
-              دوس مطوّل علشان توقف
+              {t('actions.holdToStop')}
             </p>
           )}
           {!running && picked > 0 && (
             <p className="hint" role="status">
-              العداد لسه واقف، دوس ابدأ
+              {t('actions.notStarted')}
             </p>
           )}
           {changed && picked > 0 && (
             <motion.button className="go" initial={{ y: 30 }} animate={{ y: 0 }} onClick={onApply}>
-              {running ? 'طبّق' : 'ابدأ'} {MODE[modeOf(picked)]}
+              {t(running ? 'actions.apply' : 'actions.start', { mode: t(`mode.${modeOf(picked)}`) })}
             </motion.button>
           )}
           {canUndo && !changed && (
             <button className="go" onClick={onUndo}>
-              رجّع العداد
+              {t('clock.undo')}
             </button>
           )}
           {/* while the match runs and nothing is pending, the check sits here */}
           {running && !changed && (
             <button className="go" onClick={onCheck}>
-              الحساب
+              {t('actions.check')}
             </button>
           )}
           {running && (
@@ -62,7 +62,7 @@ export function ActionBar({ picked, running, changed, canUndo, onApply, onUndo, 
               // a keyboard press has no finger to hold down, so it stops at once
               onClick={(e) => (e.detail ? setHoldHint(true) : stop())}
             >
-              إيقاف
+              {t('actions.stop')}
             </button>
           )}
         </motion.div>

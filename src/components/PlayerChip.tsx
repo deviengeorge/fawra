@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { Avatar } from './Avatar';
 import { motion } from 'motion/react';
 import type { BillLine } from '../lib/money';
@@ -33,13 +34,13 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap, hold
       {change && (
         <span className={`sub ${change}`}>
           <Icon name={change} />
-          {change === 'in' ? 'داخل' : 'خارج'}
+          {t(`common.${change}`)}
         </span>
       )}
       {!idle && <Clock ms={line.singleMs + line.multiMs} />}
       {!idle && (
         <small>
-          <Count value={line.total} /> ج
+          <Count value={line.total} /> {t('egp')}
         </small>
       )}
     </motion.button>

@@ -1,5 +1,6 @@
 import type { Debt } from './debts';
-import { date, duration, MODE, time } from './format';
+import { t } from '../i18n';
+import { date, duration, time } from './format';
 import { computeBill, modeOf, type Bill, type BillLine } from './money';
 import type { Mode, Session } from './types';
 
@@ -32,10 +33,11 @@ export function timeline(session: Session, playerId: string, now: number) {
   return out;
 }
 
-export const company = (s: Stretch) => (s.others.length ? `مع ${s.others.join('، ')}` : 'لوحدك');
+export const company = (s: Stretch) =>
+  s.others.length ? t('message.with', { names: s.others.join(t('list.comma')) }) : t('message.alone');
 /** Unrounded, so the stretches add up to the play cost before its one round-up. */
-export const pounds = (n: number) => `${Math.round(n * 100) / 100} ج`;
-export const span = (s: Stretch) => `${time(s.start)} لـ ${time(s.end)}`;
+export const pounds = (n: number) => t('money', { n: Math.round(n * 100) / 100 });
+export const span = (s: Stretch) => t('message.span', { from: time(s.start), to: time(s.end) });
 
 /** "لعب ساعة، بيبسي ×2" */
 const detail = (l: BillLine, time = true) => {
@@ -43,9 +45,9 @@ const detail = (l: BillLine, time = true) => {
   for (const o of l.items) counts.set(o.name, (counts.get(o.name) ?? 0) + 1);
   const ms = l.singleMs + l.multiMs;
   return [
-    ...(time && ms ? [`لعب ${duration(ms)}`] : []),
+    ...(time && ms ? [t('message.played', { time: duration(ms) })] : []),
     ...[...counts].map(([name, n]) => (n > 1 ? `${name} ×${n}` : name)),
-  ].join('، ');
+  ].join(t('list.comma'));
 };
 
 // chat apps take a line's direction from its first letter: the mark keeps Latin names and digits from flipping it
@@ -55,29 +57,38 @@ const rtl = (lines: string[]) =>
     .map((l) => `\u200F${l}`)
     .join('\n');
 
-const transfer = (payTo?: string) => (payTo ? `حوّل على: ${payTo}` : '');
+const transfer = (payTo?: string) => (payTo ? t('message.payTo', { payTo }) : '');
 
 /** One WhatsApp message for the whole group. */
 export const summaryText = (session: Session, bill: Bill, payTo?: string) =>
   rtl([
-    `فورة · ${session.room.name}`,
+    `${t('app.name')} · ${session.room.name}`,
     ...bill.lines
       .filter((l) => l.total > 0)
-      .map((l) => `${l.name}: ${l.total} ج (${detail(l)})${session.paidIds?.includes(l.id) ? ' ✓ دفع' : ''}`),
-    `الإجمالي: ${bill.collected} ج`,
+      .map(
+        (l) =>
+          `${t('message.line', { name: l.name, total: l.total, detail: detail(l) })}${session.paidIds?.includes(l.id) ? t('message.paid') : ''}`,
+      ),
+    t('message.total', { total: bill.collected }),
     transfer(payTo),
   ]);
 
 /** One player's own share, to send to them alone. `detailed` adds each stretch they played. */
 export const playerText = (session: Session, line: BillLine, live: boolean, detailed = false, payTo?: string) =>
   rtl([
-    `فورة · ${session.room.name}`,
-    `يا ${line.name}، عليك ${line.total} ج${live ? ' لحد دلوقتي' : ''}`,
+    `${t('app.name')} · ${session.room.name}`,
+    `${t('message.youOwe', { name: line.name, total: line.total })}${live ? t('message.soFar') : ''}`,
     // the stretches carry the time, so only the orders are left to list
-    detailed ? (line.items.length ? `طلبات: ${detail(line, false)}` : '') : detail(line),
+    detailed ? (line.items.length ? t('message.orders', { items: detail(line, false) }) : '') : detail(line),
     ...(detailed
-      ? timeline(session, line.id, Date.now()).map(
-          (s) => `من ${span(s)}: ${duration(s.end - s.start)} ${MODE[s.mode]} ${company(s)} = ${pounds(s.price)}`,
+      ? timeline(session, line.id, Date.now()).map((s) =>
+          t('message.stretch', {
+            span: span(s),
+            time: duration(s.end - s.start),
+            mode: t(`mode.${s.mode}`),
+            company: company(s),
+            price: pounds(s.price),
+          }),
         )
       : []),
     transfer(payTo),
@@ -86,7 +97,7 @@ export const playerText = (session: Session, line: BillLine, live: boolean, deta
 /** A reminder for money left over from earlier sessions. */
 export const debtText = (debt: Debt, payTo?: string) =>
   rtl([
-    `يا ${debt.name}، لسه عليك ${debt.total} ج`,
-    ...debt.items.map((i) => `${i.room} · ${date(i.createdAt)}: ${i.amount} ج`),
+    t('message.debt', { name: debt.name, total: debt.total }),
+    ...debt.items.map((i) => `${i.room} · ${date(i.createdAt)}: ${t('money', { n: i.amount })}`),
     transfer(payTo),
   ]);

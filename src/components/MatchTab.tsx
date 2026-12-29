@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import type { BillLine } from '../lib/money';
@@ -69,7 +70,7 @@ export function MatchTab({ session, lines, draft, current, onDraft, patch }: Pro
       {idle(line.id) && (
         <button
           className="ghost w-11 px-0"
-          aria-label={`شيل ${line.name}`}
+          aria-label={t('match.removePlayer', { name: line.name })}
           onClick={() => patch(removePlayer(line.id))}
         >
           <Icon name="close" />
@@ -81,39 +82,43 @@ export function MatchTab({ session, lines, draft, current, onDraft, patch }: Pro
   return (
     <>
       <h2>
-        في الملعب{' '}
+        {t('match.onPitch')}{' '}
         <small>
-          <bdi>{pitch.length} من 4</bdi>
+          <bdi>{t('match.ofFour', { n: pitch.length })}</bdi>
         </small>
       </h2>
       {pitch.length === 0 && !session.periods.length ? (
-        <Empty icon="history" title="العداد لسه ما اشتغلش">
-          <p className="muted">دوس على زبون من الدكة ينزل، وبعدين دوس ابدأ.</p>
+        <Empty icon="history" title={t('match.notStarted')}>
+          <p className="muted">{t('match.notStartedHint')}</p>
         </Empty>
       ) : (
         <div className="pitch">
           {pitch.map(player)}
-          {pitch.length === 0 && <div className="slot">دوس على زبون من الدكة ينزل</div>}
+          {pitch.length === 0 && <div className="slot">{t('match.emptyPitch')}</div>}
         </div>
       )}
-      <h2>على الدكة</h2>
+      <h2>{t('match.bench')}</h2>
       <div className="bench">
         {bench.map(player)}
         <button className="chip add" onClick={() => open('join')}>
-          + ضيف للروم
+          {t('match.addToRoom')}
         </button>
       </div>
-      {queue.length > 0 && <p className="muted">الدور: {queue.map((l, i) => `${i + 1}. ${l.name}`).join('، ')}</p>}
-      <p className="muted">دوس مطوّل على زبون للاختصارات</p>
+      {queue.length > 0 && (
+        <p className="muted">
+          {t('match.queue', { names: queue.map((l, i) => `${i + 1}. ${l.name}`).join(t('list.comma')) })}
+        </p>
+      )}
+      <p className="muted">{t('match.holdPlayer')}</p>
       {session.players.length > 1 && (
         <button className="ghost" onClick={() => open('shuffle')}>
-          قرعة: مين يلعب؟
+          {t('match.shuffle')}
         </button>
       )}
-      {(current.length > 1 || !!session.matches?.length) && <h2>الماتشات</h2>}
+      {(current.length > 1 || !!session.matches?.length) && <h2>{t('match.results')}</h2>}
       {current.length > 1 && (
         <button className="ghost" onClick={() => open('score')}>
-          + سجّل نتيجة
+          {t('match.addResult')}
         </button>
       )}
       <MatchList

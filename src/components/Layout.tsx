@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { MotionConfig, motion } from 'motion/react';
 import { useLayoutEffect } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
@@ -11,11 +12,11 @@ import { Rooms } from '../pages/Rooms';
 import { Settings } from '../pages/Settings';
 
 const NAV = [
-  ['/', 'home', 'الرئيسية'],
-  ['/players', 'players', 'الزباين'],
-  ['/rooms', 'rooms', 'الرومات'],
-  ['/history', 'history', 'السجل'],
-  ['/settings', 'settings', 'الإعدادات'],
+  ['/', 'home', 'nav.home'],
+  ['/players', 'players', 'nav.players'],
+  ['/rooms', 'rooms', 'nav.rooms'],
+  ['/history', 'history', 'nav.history'],
+  ['/settings', 'settings', 'nav.settings'],
 ] as const;
 
 export function Layout() {
@@ -52,7 +53,7 @@ export function Layout() {
                   />
                 )}
                 <Icon name={icon} />
-                {label}
+                {t(label)}
               </>
             )}
           </NavLink>

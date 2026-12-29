@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
 import type { Order, Player } from '../lib/types';
 import { Avatar } from './Avatar';
@@ -24,7 +25,7 @@ export function OrderLog({ players, orders, hold, onAdd, onRemove }: Props) {
         return (
           <motion.section
             key={player.id}
-            aria-label={`طلبات ${player.name}`}
+            aria-label={t('orders.of', { name: player.name })}
             className="rounded-card bg-deep p-3"
             layout
             initial={{ y: 16 }}
@@ -36,7 +37,7 @@ export function OrderLog({ players, orders, hold, onAdd, onRemove }: Props) {
                 <Avatar id={player.id} />
                 <strong className="font-display text-title wrap-anywhere">{player.name}</strong>
               </span>
-              <b className="money">{mine.reduce((sum, o) => sum + o.price, 0)} ج</b>
+              <b className="money">{t('money', { n: mine.reduce((sum, o) => sum + o.price, 0) })}</b>
             </header>
             <ul className="mt-2 gap-0">
               <AnimatePresence>
@@ -60,11 +61,11 @@ export function OrderLog({ players, orders, hold, onAdd, onRemove }: Props) {
                           </bdi>
                         )}
                       </span>
-                      <span className="text-soft">{list.length * last.price} ج</span>
-                      <button className="icon" aria-label="امسح الطلب" onClick={() => onRemove(last)}>
+                      <span className="text-soft">{t('money', { n: list.length * last.price })}</span>
+                      <button className="icon" aria-label={t('orders.delete')} onClick={() => onRemove(last)}>
                         {list.length > 1 ? '−' : <Icon name="trash" />}
                       </button>
-                      <button className="icon" aria-label="زود واحد" onClick={() => onAdd(last)}>
+                      <button className="icon" aria-label={t('orders.more')} onClick={() => onAdd(last)}>
                         +
                       </button>
                     </motion.li>

@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { Avatar } from './Avatar';
 import { useState } from 'react';
 import { validatePeriods, type PeriodError } from '../lib/session';
@@ -8,13 +9,6 @@ import { useSheet } from './useSheet';
 
 const toInput = (ms: number) => new Date(ms - new Date(ms).getTimezoneOffset() * 60_000).toISOString().slice(0, 19);
 
-const ERRORS: Record<PeriodError, string> = {
-  order: 'النهاية لازم تبقى بعد البداية',
-  future: 'الوقت ده لسه ما جاش',
-  overlap: 'في فترتين داخلين في بعض',
-  players: 'كل فترة لازم فيها من 1 لـ 4 زباين',
-};
-
 type Props = { session: Session; onSave: (p: Period[]) => void };
 
 export function PeriodEditor(props: Props) {
@@ -22,7 +16,7 @@ export function PeriodEditor(props: Props) {
   return (
     <>
       <button className="ghost" onClick={() => open('periods')}>
-        نسيت توقف أو تحوّل؟ عدّل الأوقات
+        {t('periods.open')}
       </button>
       <Sheets>{sheet === 'periods' && <PeriodSheet {...props} onClose={close} />}</Sheets>
     </>
@@ -52,12 +46,12 @@ function PeriodSheet({ session, onSave, onClose }: Props & { onClose: () => void
   };
 
   return (
-    <Dialog title="الفترات" onClose={onClose}>
+    <Dialog title={t('periods.title')} onClose={onClose}>
       {draft.map((p) => (
         <fieldset key={p.id}>
           {(['start', 'end'] as const).map((key) => (
             <label key={key}>
-              {key === 'start' ? 'من' : 'لحد'} {nextDay(p[key]!) && <em>تاني يوم</em>}
+              {t(key === 'start' ? 'periods.from' : 'periods.to')} {nextDay(p[key]!) && <em>{t('periods.nextDay')}</em>}
               <input
                 type="datetime-local"
                 step="1"
@@ -88,19 +82,19 @@ function PeriodSheet({ session, onSave, onClose }: Props & { onClose: () => void
             })}
           </div>
           <button className="ghost danger" onClick={() => setDraft(draft.filter((x) => x.id !== p.id))}>
-            امسح الفترة
+            {t('periods.delete')}
           </button>
         </fieldset>
       ))}
       <button className="ghost" onClick={add}>
-        + فترة
+        {t('periods.add')}
       </button>
       {error && (
         <p className="error" role="alert">
-          {ERRORS[error]}
+          {t(`periods.error.${error}`)}
         </p>
       )}
-      <button onClick={save}>احفظ الأوقات</button>
+      <button onClick={save}>{t('periods.save')}</button>
     </Dialog>
   );
 }

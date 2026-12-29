@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { Avatar } from '../components/Avatar';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
@@ -54,7 +55,7 @@ export function Check() {
     <>
       <header className="bug">
         <div>
-          <h1>{live ? 'الحساب لحد دلوقتي' : 'صفارة النهاية'}</h1>
+          <h1>{t(live ? 'check.live' : 'check.final')}</h1>
           <span className="badge">
             {session.room.name} · {date(session.createdAt)}
           </span>
@@ -66,22 +67,22 @@ export function Check() {
 
       <div className="totals">
         <div>
-          <span>تشيك المحل</span>
+          <span>{t('check.roomCheck')}</span>
           <b>
-            <Count value={bill.roomCheck} /> ج
+            <Count value={bill.roomCheck} /> {t('egp')}
           </b>
         </div>
         <div>
-          <span>المتجمع</span>
+          <span>{t('check.collected')}</span>
           <b>
-            <Count value={bill.collected} /> ج
+            <Count value={bill.collected} /> {t('egp')}
           </b>
         </div>
         {!!session.paidIds?.length && (
           <div className="wide">
-            <span>لسه ما اتدفعش</span>
+            <span>{t('check.owed')}</span>
             <b>
-              <Count value={owed} /> ج
+              <Count value={owed} /> {t('egp')}
             </b>
           </div>
         )}
@@ -109,21 +110,21 @@ export function Check() {
                       ✓
                     </span>
                   )}
-                  <b className="money">{line.total} ج</b>
+                  <b className="money">{t('money', { n: line.total })}</b>
                   <Icon name="next" />
                 </span>
               </summary>
               <div className="flex flex-col gap-2 pt-2">
                 <div className="chips">
                   <span>
-                    لعب <b>{line.play} ج</b>
+                    {t('check.play')} <b>{t('money', { n: line.play })}</b>
                   </span>
                   <span>
-                    طلبات <b>{line.orders} ج</b>
+                    {t('check.orders')} <b>{t('money', { n: line.orders })}</b>
                   </span>
                 </div>
                 <span className="meta">
-                  سنجل <Clock ms={line.singleMs} /> · مالتي <Clock ms={line.multiMs} />
+                  {t('mode.single')} <Clock ms={line.singleMs} /> · {t('mode.multi')} <Clock ms={line.multiMs} />
                 </span>
                 <div className="acts mt-1">
                   {line.total > 0 && (
@@ -131,26 +132,26 @@ export function Check() {
                       className="button fill"
                       target="_blank"
                       rel="noopener"
-                      aria-label="ابعتله واتساب"
+                      aria-label={t('whatsapp.send')}
                       href={waLink(
                         data.players.find((p) => p.id === line.id)?.phone,
                         playerText(session, line, live, false, data.payTo),
                       )}
                     >
                       <Icon name="send" />
-                      واتساب
+                      {t('whatsapp.name')}
                     </a>
                   )}
                   {!live && (
                     <button className="ghost" onClick={() => open('receipt', { of: line.id })}>
                       <Icon name="receipt" />
-                      الإيصال
+                      {t('receipt.title')}
                     </button>
                   )}
                 </div>
                 {!live && line.total > 0 && (
                   <button className={done ? 'toggle on' : 'ghost'} aria-pressed={done} onClick={() => tick(line.id)}>
-                    {done ? 'دفع ✓' : 'علّم إنه دفع'}
+                    {t(done ? 'check.paid' : 'check.markPaid')}
                   </button>
                 )}
               </div>
@@ -159,9 +160,9 @@ export function Check() {
         );
       })}
 
-      {out.length > 0 && <p className="muted">ما لعبوش: {out.join('، ')}</p>}
+      {out.length > 0 && <p className="muted">{t('check.didNotPlay', { names: out.join(t('list.comma')) })}</p>}
 
-      {!!session.matches?.length && <h2>الماتشات</h2>}
+      {!!session.matches?.length && <h2>{t('match.results')}</h2>}
       <MatchList players={session.players} matches={session.matches ?? []} />
 
       <div className="stack mt-4">
@@ -169,20 +170,20 @@ export function Check() {
           <>
             <button onClick={async () => setCopied(await shareText(summaryText(session, bill, data.payTo)))}>
               <Icon name="send" />
-              ابعت الملخص للجروب
+              {t('check.shareGroup')}
             </button>
             {copied && (
               <p role="status" className="muted text-center">
-                الملخص اتنسخ، الزقه في الجروب
+                {t('check.copied')}
               </p>
             )}
             <button className="ghost" onClick={() => open('payto')}>
               {data.payTo ? (
                 <span>
-                  التحويل على <bdi>{data.payTo}</bdi> · عدّل
+                  {t('payto.to')} <bdi>{data.payTo}</bdi> · {t('common.edit')}
                 </span>
               ) : (
-                'ضيف رقم إنستاباي أو محفظة'
+                t('payto.add')
               )}
             </button>
           </>
@@ -190,7 +191,7 @@ export function Check() {
         {!live && !paid && (
           <>
             <button className="ghost" onClick={() => open('actual')}>
-              التشيك طلع رقم تاني؟
+              {t('check.otherNumber')}
             </button>
             <PeriodEditor
               session={session}
@@ -203,12 +204,12 @@ export function Check() {
         )}
         {!paid && (
           <button className="ghost" onClick={() => navigate('/session')}>
-            رجوع للقعدة
+            {t('check.backToSession')}
           </button>
         )}
         {paid && (
           <button className="ghost danger" onClick={() => open('delete')}>
-            امسح القعدة من السجل
+            {t('check.deleteFromHistory')}
           </button>
         )}
       </div>
@@ -218,13 +219,13 @@ export function Check() {
           <motion.div className="actions" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '250%' }}>
             {live ? (
               <button className="go" onClick={stop}>
-                وقّف العداد وحاسب
+                {t('check.stopAndSettle')}
               </button>
             ) : (
               <>
-                {clock.canUndo && <button onClick={undoStop}>رجّع العداد</button>}
+                {clock.canUndo && <button onClick={undoStop}>{t('clock.undo')}</button>}
                 <button className="go" onClick={() => open('pay')}>
-                  تم الدفع
+                  {t('check.settle')}
                 </button>
               </>
             )}
@@ -261,8 +262,8 @@ export function Check() {
       <Sheets>
         {sheet === 'delete' && (
           <Confirm
-            title="تمسح القعدة دي خالص؟"
-            yes="امسح القعدة"
+            title={t('session.deleteAsk')}
+            yes={t('session.delete')}
             onClose={close}
             onYes={() => {
               update(deleteSession(session.id));
@@ -274,15 +275,15 @@ export function Check() {
       <Sheets>
         {staff && (
           <Dialog title={staff}>
-            <button onClick={() => setStaff('')}>تمام، قولتله</button>
+            <button onClick={() => setStaff('')}>{t('staff.done')}</button>
           </Dialog>
         )}
       </Sheets>
       <Sheets>
         {sheet === 'pay' && (
           <Confirm
-            title="تقفل الحساب؟ مش هتقدر تعدّل الأوقات بعد كده"
-            yes="أيوه، اتدفع"
+            title={t('check.closeAsk')}
+            yes={t('check.closeYes')}
             tone="go"
             onClose={close}
             onYes={() => {

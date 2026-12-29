@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { AnimatePresence, motion, useIsPresent } from 'motion/react';
 import * as Radix from '@radix-ui/react-dialog';
 import { Fragment, useState, type ReactNode } from 'react';
@@ -70,7 +71,7 @@ export function Dialog({ title, onClose, alert = !onClose, x = true, children }:
             <div className="sheet-head">
               <Radix.Title>{title}</Radix.Title>
               {onClose && x && (
-                <Radix.Close className="icon" aria-label="إقفل">
+                <Radix.Close className="icon" aria-label={t('common.close')}>
                   <Icon name="close" />
                 </Radix.Close>
               )}
@@ -108,7 +109,7 @@ export function Confirm({
         >
           {yes}
         </button>
-        <Radix.Close className="ghost">إقفل</Radix.Close>
+        <Radix.Close className="ghost">{t('common.close')}</Radix.Close>
       </div>
     </Dialog>
   );

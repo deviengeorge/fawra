@@ -22,7 +22,7 @@ import { Shuffle } from '../components/Shuffle';
 import { useSheet } from '../components/useSheet';
 import { useStop } from '../components/useStop';
 import { cue } from '../lib/feedback';
-import { MODE } from '../lib/format';
+import { t } from '../i18n';
 import { computeBill, modeOf } from '../lib/money';
 import {
   addMatch,
@@ -38,8 +38,6 @@ import type { Order, Player, Session } from '../lib/types';
 import { uid } from '../lib/uid';
 import { addPlayer, deleteSession } from '../lib/services/data';
 import { useStore } from '../store';
-
-const ALERTS = { single: 'قول للستاف يشغّل سنجل', multi: 'قول للستاف يحوّل مالتي', stop: 'قول للستاف يوقف العداد' };
 
 export function Live() {
   const session = useStore().data.sessions.find((s) => s.status === 'open');
@@ -75,7 +73,7 @@ function Board({ session }: { session: Session }) {
     cue(kind && current.length ? 'alarm' : 'kickoff');
     const joined = ids.filter((id) => !current.includes(id));
     const left = current.filter((id) => !ids.includes(id));
-    if (kind) setAlert({ text: ALERTS[kind], subs: { in: names(joined), out: names(left) } });
+    if (kind) setAlert({ text: t(`staff.${kind}`), subs: { in: names(joined), out: names(left) } });
   };
 
   const join = (...players: Player[]) => {
@@ -128,7 +126,7 @@ function Board({ session }: { session: Session }) {
         <div>
           <h1>{session.room.name}</h1>
           <span className={`badge ${current.length ? modeOf(current.length) : ''}`}>
-            {current.length ? `شغال ${MODE[modeOf(current.length)]}` : 'واقف'}
+            {current.length ? t('clock.running', { mode: t(`mode.${modeOf(current.length)}`) }) : t('clock.stopped')}
           </span>
         </div>
         <div className="time">
@@ -138,34 +136,35 @@ function Board({ session }: { session: Session }) {
 
       {forgotten(session.periods, now) && (
         <p className="error" role="alert">
-          العداد شغال بقاله أكتر من 3 ساعات، نسيتوه؟
+          {t('live.forgot')}
         </p>
       )}
 
       <button className="ghost small" onClick={() => open('prices')}>
-        سنجل {session.room.singlePrice} ج · مالتي {session.room.multiPrice} ج · عدّل
+        {t('mode.single')} {t('money', { n: session.room.singlePrice })} · {t('mode.multi')}{' '}
+        {t('money', { n: session.room.multiPrice })} · {t('common.edit')}
       </button>
 
       {session.players.length === 0 ? (
-        <Empty icon="players" title="الروم فاضية">
-          <p className="muted">ضيف اللي معاك، وبعدين نزّلهم الملعب.</p>
+        <Empty icon="players" title={t('live.emptyRoom')}>
+          <p className="muted">{t('live.emptyHint')}</p>
           {crew.length > 0 && (
             <button className="go w-full" onClick={() => join(...crew)}>
-              نفس شلة المرة اللي فاتت: {crew.map((p) => p.name).join('، ')}
+              {t('live.sameCrew', { names: crew.map((p) => p.name).join(t('list.comma')) })}
             </button>
           )}
           <button className={crew.length ? 'ghost w-full' : 'go w-full'} onClick={() => open('join')}>
-            + ضيف للروم
+            {t('match.addToRoom')}
           </button>
         </Empty>
       ) : (
         <>
           <div className="tabs">
             <button aria-pressed={tab === 'match'} onClick={() => setTab('match')}>
-              الماتش <bdi>{picked}</bdi>
+              {t('live.matchTab')} <bdi>{picked}</bdi>
             </button>
             <button aria-pressed={tab === 'orders'} onClick={() => setTab('orders')}>
-              الطلبات{' '}
+              {t('orders.title')}{' '}
               <bdi key={session.orders.length} className="bump">
                 {session.orders.length}
               </bdi>
@@ -192,9 +191,9 @@ function Board({ session }: { session: Session }) {
         </>
       )}
       <div className="stack mt-6">
-        {!(current.length > 0 && !changed) && <button onClick={toCheck}>الحساب</button>}
+        {!(current.length > 0 && !changed) && <button onClick={toCheck}>{t('actions.check')}</button>}
         <button className="ghost danger" onClick={() => open('discard')}>
-          إلغاء القعدة
+          {t('session.discard')}
         </button>
       </div>
 
@@ -259,7 +258,7 @@ function Board({ session }: { session: Session }) {
       </Sheets>
       <Sheets>
         {sheet === 'shuffle' && (
-          <Dialog title="القرعة" onClose={close}>
+          <Dialog title={t('shuffle.title')} onClose={close}>
             <Shuffle
               players={session.players}
               onClose={close}
@@ -275,7 +274,7 @@ function Board({ session }: { session: Session }) {
       </Sheets>
       <Sheets>
         {sheet === 'score' && (
-          <Dialog title="مين كسب؟" onClose={close}>
+          <Dialog title={t('results.whoWon')} onClose={close}>
             <MatchForm
               players={session.players.filter((p) => current.includes(p.id))}
               onSave={(winnerIds, loserIds, goals) => {
@@ -290,8 +289,8 @@ function Board({ session }: { session: Session }) {
       <Sheets>
         {sheet === 'discard' && (
           <Confirm
-            title="تلغي القعدة وتمسحها؟"
-            yes="امسح القعدة"
+            title={t('session.discardAsk')}
+            yes={t('session.delete')}
             onClose={close}
             onYes={() => update(deleteSession(session.id))}
           />

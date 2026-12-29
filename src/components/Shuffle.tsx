@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MODE } from '../lib/format';
+import { t } from '../i18n';
 import { shuffle } from '../lib/session';
 import type { Mode, Player } from '../lib/types';
 
@@ -19,24 +19,24 @@ export function Shuffle({
   const size = mode === 'multi' ? 4 : 2;
   const inRoom = players.filter((p) => !out.includes(p.id));
   const draw = () => setDrawn(shuffle(inRoom));
-  const names = (list: Player[]) => list.map((p) => p.name).join(' و');
+  const names = (list: Player[]) => list.map((p) => p.name).join(t('list.and'));
 
   if (drawn) {
     const playing = drawn.slice(0, size);
     const waiting = drawn.slice(size);
     return (
       <>
-        <p className="muted">في الماتش · {MODE[mode]}</p>
+        <p className="muted">{t('shuffle.playing', { mode: t(`mode.${mode}`) })}</p>
         <p className="text-center text-2xl font-extrabold">
           {names(playing.slice(0, size / 2))}
           <br />
-          <small>ضد</small>
+          <small>{t('shuffle.vs')}</small>
           <br />
           {names(playing.slice(size / 2))}
         </p>
         {waiting.length > 0 && (
           <>
-            <p className="muted">الدور</p>
+            <p className="muted">{t('shuffle.queue')}</p>
             <ol className="list-inside list-decimal">
               {waiting.map((p) => (
                 <li key={p.id}>{p.name}</li>
@@ -44,10 +44,10 @@ export function Shuffle({
             </ol>
           </>
         )}
-        <button onClick={onClose}>إغلاق</button>
+        <button onClick={onClose}>{t('shuffle.close')}</button>
         <div className="flex justify-center gap-2">
           <button className="ghost small" onClick={draw}>
-            لخبط تاني
+            {t('shuffle.again')}
           </button>
           <button
             className="ghost small"
@@ -58,7 +58,7 @@ export function Shuffle({
               )
             }
           >
-            طبّق
+            {t('common.apply')}
           </button>
         </div>
       </>
@@ -67,7 +67,7 @@ export function Shuffle({
 
   return (
     <>
-      <p className="muted">دوس على اللي مش هيلعب</p>
+      <p className="muted">{t('shuffle.pickOut')}</p>
       <div className="items">
         {players.map((p) => (
           <button
@@ -83,12 +83,12 @@ export function Shuffle({
       <div className="tabs">
         {(['single', 'multi'] as const).map((m) => (
           <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>
-            {MODE[m]}
+            {t(`mode.${m}`)}
           </button>
         ))}
       </div>
       <button disabled={inRoom.length < size} onClick={draw}>
-        اعمل القرعة
+        {t('shuffle.draw')}
       </button>
     </>
   );
