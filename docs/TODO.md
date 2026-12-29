@@ -13,9 +13,9 @@ From screenshots of every screen at 412x839 and 360x640
 - [x] Arabic backup file picker
 - [x] Empty states for players and rooms
 - [x] Content peeking between action bar and nav
+- [x] Real phone check: install, offline, WhatsApp share (image and text)
+- [x] Period editor date format checked on an Arabic phone
 
 ## Open
 - [ ] Shared order split between several زباين
 - [ ] Keep the screen awake during a match
-- [ ] Try on a real phone: install, offline, WhatsApp share (image and text)
-- [ ] Period editor date format follows the phone's language, check on an Arabic phone
