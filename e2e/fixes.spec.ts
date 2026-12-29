@@ -325,6 +325,11 @@ test('a result is saved and both sides keep playing', async ({ page }) => {
   await expect(dialog(page)).toHaveCount(0);
   await page.reload();
   await expect(page.locator('.match')).toContainText('منى');
+  // a result goes only after a yes
+  await button(page, 'امسح النتيجة').click();
+  await expect(page.locator('.match')).toHaveCount(1);
+  await dialog(page).getByRole('button', { name: 'امسح النتيجة' }).click();
+  await expect(page.locator('.match')).toHaveCount(0);
 });
 
 test('undoing a stop on the check drops the typed number', async ({ page }) => {

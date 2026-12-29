@@ -77,7 +77,7 @@ export function Rooms() {
                 <Icon name="edit" />
                 عدّل
               </button>
-              <button className="ghost" onClick={() => open('remove', { of: r.id })}>
+              <button className="ghost danger" onClick={() => open('remove', { of: r.id })}>
                 <Icon name="trash" />
                 امسح
               </button>

@@ -11,6 +11,7 @@ const SHEETS = [
   'shuffle',
   'score',
   'discard',
+  'unscore',
   'kooz',
   'actual',
   'payto',

@@ -15,6 +15,7 @@
   --color-soft: var(--soft);
   --color-clock: var(--clock);
   --color-live: var(--live);
+  --color-alert: var(--alert);
   --color-rule: var(--rule);
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -144,6 +145,10 @@
   button.danger {
     @apply bg-live text-fg;
   }
+  /* opens a confirm: red outline, solid red is kept for the yes */
+  button.ghost.danger {
+    @apply bg-transparent text-alert ring-alert;
+  }
   button.small {
     @apply min-h-10 text-sm;
   }
@@ -151,7 +156,7 @@
     @apply size-tap flex-none rounded-full bg-fg/8 p-0 text-fg;
   }
   button.icon.trash {
-    @apply text-[#ff8a7f];
+    @apply text-alert;
   }
 
   button.hold {

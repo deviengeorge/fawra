@@ -193,7 +193,7 @@ function Board({ session }: { session: Session }) {
       )}
       <div className="stack mt-6">
         {!(current.length > 0 && !changed) && <button onClick={toCheck}>الحساب</button>}
-        <button className="ghost" onClick={() => open('discard')}>
+        <button className="ghost danger" onClick={() => open('discard')}>
           إلغاء القعدة
         </button>
       </div>

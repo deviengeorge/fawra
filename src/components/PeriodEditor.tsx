@@ -87,7 +87,7 @@ function PeriodSheet({ session, onSave, onClose }: Props & { onClose: () => void
               );
             })}
           </div>
-          <button className="ghost" onClick={() => setDraft(draft.filter((x) => x.id !== p.id))}>
+          <button className="ghost danger" onClick={() => setDraft(draft.filter((x) => x.id !== p.id))}>
             امسح الفترة
           </button>
         </fieldset>

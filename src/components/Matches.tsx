@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { cue } from '../lib/feedback';
 import { kooz } from '../lib/kooz';
 import type { Match, Player } from '../lib/types';
-import { Dialog, Sheets } from './Dialog';
+import { Confirm, Dialog, Sheets } from './Dialog';
 import { Icon } from './Icon';
 import { useSheet } from './useSheet';
 
@@ -22,7 +22,7 @@ export function MatchList({
   onRemove?: (id: string) => void;
 }) {
   const worst = kooz(matches);
-  const { sheet, open, close } = useSheet();
+  const { sheet, of, open, close } = useSheet();
   return (
     <>
       {worst.ids.length > 0 && (
@@ -58,6 +58,11 @@ export function MatchList({
           </Dialog>
         )}
       </Sheets>
+      <Sheets>
+        {sheet === 'unscore' && of && onRemove && (
+          <Confirm title="تمسح النتيجة دي؟" yes="امسح النتيجة" onClose={close} onYes={() => onRemove(of)} />
+        )}
+      </Sheets>
       {matches.map((m) => (
         <div className="card row match" key={m.id}>
           <strong className="min-w-0 flex-1">{names(players, m.winnerIds)}</strong>
@@ -67,7 +72,7 @@ export function MatchList({
           </b>
           <span className="min-w-0 flex-1 text-end text-soft">{names(players, m.loserIds)}</span>
           {onRemove && (
-            <button className="ghost w-11 px-0" aria-label="امسح النتيجة" onClick={() => onRemove(m.id)}>
+            <button className="ghost w-11 px-0" aria-label="امسح النتيجة" onClick={() => open('unscore', { of: m.id })}>
               <Icon name="close" />
             </button>
           )}

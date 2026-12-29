@@ -207,7 +207,7 @@ export function Check() {
           </button>
         )}
         {paid && (
-          <button className="ghost" onClick={() => open('delete')}>
+          <button className="ghost danger" onClick={() => open('delete')}>
             امسح القعدة من السجل
           </button>
         )}
