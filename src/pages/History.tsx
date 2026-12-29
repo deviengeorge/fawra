@@ -7,7 +7,7 @@ import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
 import { useHold } from '../components/useHold';
 import { useSheet } from '../components/useSheet';
-import { debts } from '../lib/debts';
+import { debts, unsettled } from '../lib/debts';
 import { date } from '../lib/format';
 import { computeBill } from '../lib/money';
 import { deleteSession } from '../lib/services/data';
@@ -26,11 +26,12 @@ export function History() {
       <h1>{t('history.title')}</h1>
       {owed.length > 0 && <h2>{t('history.owed')}</h2>}
       {owed.map((d) => (
-        <div className="card" key={d.id}>
+        <div className="card" key={`${d.id} ${d.to?.id}`}>
           <div className="row">
             <span className="flex min-w-0 items-center gap-3">
               <Avatar id={d.id} />
               <strong>{d.name}</strong>
+              {d.to && <span className="meta">{t('history.owesTo', { name: d.to.name })}</span>}
             </span>
             <b className="money">{t('money', { n: d.total })}</b>
           </div>
@@ -65,7 +66,7 @@ export function History() {
       )}
       {paid.map((s, i) => {
         const bill = computeBill(s, 0);
-        const owing = !!s.paidIds?.length && bill.lines.some((l) => l.total > 0 && !s.paidIds!.includes(l.id));
+        const owing = unsettled(s, bill.lines).length > 0;
         return (
           <motion.div key={s.id} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ delay: i * 0.05 }}>
             <Link className="card" to={`/check/${s.id}`} {...hold(() => open('delete', { of: s.id }))}>

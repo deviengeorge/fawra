@@ -41,6 +41,7 @@ const session = obj({
   paidIds: (v) => v === undefined || list(str)(v),
   matches: (v) => v === undefined || list(match)(v),
   queue: (v) => v === undefined || list(str)(v),
+  payerId: (v) => v === undefined || str(v),
   budgets: (v) => v === undefined || moneyBy(v),
 });
 const data = obj({

@@ -225,5 +225,8 @@
   "settings.language": "English",
   "budget.label": "معاه كام؟ (اختياري)",
   "budget.near": "قرب يخلص",
-  "budget.over": "عدّى اللي معاه"
+  "budget.over": "عدّى اللي معاه",
+  "check.whoPaid": "مين دفع للمحل؟",
+  "history.owesTo": "لـ {name}",
+  "message.owedTo": "لـ {name}"
 }

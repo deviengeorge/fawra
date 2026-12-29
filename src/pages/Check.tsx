@@ -9,6 +9,7 @@ import { PlayerCard } from '../components/PlayerCard';
 import { Total } from '../components/Total';
 import { useSheet } from '../components/useSheet';
 import { useStop } from '../components/useStop';
+import { WhoPaid } from '../components/WhoPaid';
 import { t } from '../i18n';
 import { cue } from '../lib/feedback';
 import { date } from '../lib/format';
@@ -32,7 +33,7 @@ export function Check() {
 
   const bill = computeBill(session, now);
   const didNotPlayNames = bill.lines.filter((l) => !hasCharges(l)).map((l) => l.name);
-  const unpaid = unpaidTotal(bill.lines, session.paidIds);
+  const unpaid = unpaidTotal(bill.lines, [...(session.paidIds ?? []), session.payerId ?? '']);
   /** The player whose receipt is open, if any. */
   const receiptLine = sheet === 'receipt' ? bill.lines.find((l) => l.id === of) : undefined;
 
@@ -68,8 +69,10 @@ export function Check() {
       <div className="totals">
         <Total label={t('check.roomCheck')} value={bill.roomCheck} />
         <Total label={t('check.collected')} value={bill.collected} />
-        {!!session.paidIds?.length && <Total wide label={t('check.owed')} value={unpaid} />}
+        {(!!session.paidIds?.length || !!session.payerId) && <Total wide label={t('check.owed')} value={unpaid} />}
       </div>
+
+      {!live && session.players.length > 1 && <WhoPaid session={session} />}
 
       {bill.lines.filter(hasCharges).map((line, index) => (
         <PlayerCard

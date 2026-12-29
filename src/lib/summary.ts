@@ -98,6 +98,7 @@ export const playerText = (session: Session, line: BillLine, live: boolean, deta
 export const debtText = (debt: Debt, payTo?: string) =>
   rtl([
     t('message.debt', { name: debt.name, total: debt.total }),
+    debt.to ? t('message.owedTo', { name: debt.to.name }) : '',
     ...debt.items.map((i) => `${i.room} · ${date(i.createdAt)}: ${t('money', { n: i.amount })}`),
-    transfer(payTo),
+    debt.to ? '' : transfer(payTo),
   ]);

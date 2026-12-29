@@ -19,6 +19,8 @@ export type Session = {
   matches?: Match[];
   /** Who plays next, in order, from the last draw. */
   queue?: string[];
+  /** Who paid the shop for everyone: the others owe them. */
+  payerId?: string;
   /** What a player said they can spend tonight, by player id. */
   budgets?: Record<string, number>;
 };

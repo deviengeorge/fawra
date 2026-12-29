@@ -225,5 +225,8 @@
   "settings.language": "عربي",
   "budget.label": "Budget tonight (optional)",
   "budget.near": "Almost out",
-  "budget.over": "Over budget"
+  "budget.over": "Over budget",
+  "check.whoPaid": "Who paid the shop?",
+  "history.owesTo": "owes {name}",
+  "message.owedTo": "You owe it to {name}"
 }

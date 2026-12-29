@@ -88,7 +88,7 @@ export function PlayerCard({ session, line, index, live, onReceipt, onTogglePaid
               </button>
             )}
           </div>
-          {!live && line.total > 0 && (
+          {!live && line.total > 0 && session.payerId !== line.id && (
             <button className={done ? 'toggle on' : 'ghost'} aria-pressed={done} onClick={onTogglePaid}>
               {t(done ? 'check.paid' : 'check.markPaid')}
             </button>

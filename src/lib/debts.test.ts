@@ -30,3 +30,13 @@ it('adds up what each player still owes, and skips settled or open sessions', ()
   expect(text).toContain('لسه عليك 60 ج');
   expect(text).toContain('حوّل على: ali@instapay');
 });
+
+it('nets what two people paid for each other across nights', () => {
+  const night = (id: string, createdAt: number, payerId: string): Session => ({ ...session(id, createdAt), payerId });
+  expect(debts([night('1', 1, 'a')]).map((d) => [d.name, d.to?.name, d.total])).toEqual([['عمر', 'علي', 30]]);
+  expect(debts([night('1', 1, 'a'), night('2', 2, 'b')])).toEqual([]);
+  const turned = debts([night('1', 1, 'a'), night('2', 2, 'b'), night('3', 3, 'b')]);
+  expect(turned.map((d) => [d.name, d.to?.name, d.total, d.items.map((i) => i.amount)])).toEqual([
+    ['علي', 'عمر', 30, [30, 30, -30]],
+  ]);
+});

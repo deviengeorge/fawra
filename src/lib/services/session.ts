@@ -18,7 +18,11 @@ export const addPlayers =
 
 export const removePlayer =
   (id: string): Change =>
-  (s) => ({ ...s, players: s.players.filter((p) => p.id !== id) });
+  (s) => ({
+    ...s,
+    players: s.players.filter((p) => p.id !== id),
+    payerId: s.payerId === id ? undefined : s.payerId,
+  });
 
 export const addOrders =
   (...orders: Order[]): Change =>
@@ -47,6 +51,11 @@ export const setPrices =
 export const setActual =
   (actual: number | undefined): Change =>
   (s) => ({ ...s, actual });
+
+/** Picking the same player again takes it back. */
+export const togglePayer =
+  (playerId: string): Change =>
+  (s) => ({ ...s, payerId: s.payerId === playerId ? undefined : playerId });
 
 /** Zero takes the limit away. */
 export const setBudget =

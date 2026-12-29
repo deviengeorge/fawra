@@ -191,3 +191,10 @@ Football broadcast sounds, made with Web Audio (`src/lib/feedback.ts`): no audio
 - Optional per زبون, per session (`budgets`, data version 7), set from their card on the check or their long-press menu.
 - From 80% of it: amber "قرب يخلص". At 100%: red, and one alarm on the live screen.
 - A warning only: the clock never stops by itself.
+
+## Who paid the shop
+
+- Optional per session (`payerId`), picked on the check once the clock stops. Picking again clears it.
+- With a payer, everyone not ticked owes them; no ticks needed. Sessions without one work as before.
+- السجل nets the two directions between each pair across nights.
+- The debt message names the payer and leaves out the saved transfer number, which may not be theirs.
