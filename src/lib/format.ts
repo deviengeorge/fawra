@@ -9,6 +9,10 @@ export function clock(ms: number) {
 const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
 export const date = (ms: number) => dateFormat.format(ms);
 
+// the period editor needs seconds: a stopped clock is rarely on a whole minute
+const exactFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'medium' });
+export const exactDate = (ms: number) => exactFormat.format(ms);
+
 const timeFormat = new Intl.DateTimeFormat(locale, { timeStyle: 'short' });
 export const time = (ms: number) => timeFormat.format(ms);
 

@@ -3,6 +3,7 @@ import { Avatar } from './Avatar';
 import { useState } from 'react';
 import { validatePeriods, type PeriodError } from '../lib/session';
 import type { Period, Session } from '../lib/types';
+import { exactDate } from '../lib/format';
 import { uid } from '../lib/uid';
 import { Dialog, Sheets } from './Dialog';
 import { useSheet } from './useSheet';
@@ -52,12 +53,18 @@ function PeriodSheet({ session, onSave, onClose }: Props & { onClose: () => void
           {(['start', 'end'] as const).map((key) => (
             <label key={key}>
               {t(key === 'start' ? 'periods.from' : 'periods.to')} {nextDay(p[key]!) && <em>{t('periods.nextDay')}</em>}
-              <input
-                type="datetime-local"
-                step="1"
-                value={toInput(p[key]!)}
-                onChange={(e) => e.target.value && set(p.id, { [key]: new Date(e.target.value).getTime() })}
-              />
+              {/* the native field formats by the phone's language: keep its picker, draw our own text */}
+              <span className="relative flex min-h-tap items-center rounded-btn bg-strap px-3 text-base text-ink focus-within:outline-3 focus-within:outline-clock">
+                <bdi>{exactDate(p[key]!)}</bdi>
+                <input
+                  className="absolute inset-0 size-full opacity-0"
+                  type="datetime-local"
+                  step="1"
+                  value={toInput(p[key]!)}
+                  onClick={(e) => e.currentTarget.showPicker?.()}
+                  onChange={(e) => e.target.value && set(p.id, { [key]: new Date(e.target.value).getTime() })}
+                />
+              </span>
             </label>
           ))}
           <div className="items">
