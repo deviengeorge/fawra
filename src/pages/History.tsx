@@ -1,17 +1,23 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { Confirm, Sheets } from '../components/Dialog';
 import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
+import { useHold } from '../components/useHold';
+import { useSheet } from '../components/useSheet';
 import { debts } from '../lib/debts';
 import { date } from '../lib/format';
 import { computeBill } from '../lib/money';
+import { deleteSession } from '../lib/services/data';
 import { waLink } from '../lib/share';
 import { debtText } from '../lib/summary';
 import { useStore } from '../store';
 
 export function History() {
-  const { data } = useStore();
+  const { data, update } = useStore();
+  const hold = useHold();
+  const { sheet, of, open, close } = useSheet();
   const paid = data.sessions.filter((s) => s.status === 'paid').sort((a, b) => b.createdAt - a.createdAt);
   const owed = debts(data.sessions);
   return (
@@ -61,7 +67,7 @@ export function History() {
         const owing = !!s.paidIds?.length && bill.lines.some((l) => l.total > 0 && !s.paidIds!.includes(l.id));
         return (
           <motion.div key={s.id} initial={{ y: 24 }} animate={{ y: 0 }} transition={{ delay: i * 0.05 }}>
-            <Link className="card" to={`/check/${s.id}`}>
+            <Link className="card" to={`/check/${s.id}`} {...hold(() => open('delete', { of: s.id }))}>
               <div className="row">
                 <strong>{s.room.name}</strong>
                 <b className="money">{bill.collected} ج</b>
@@ -83,6 +89,17 @@ export function History() {
           </motion.div>
         );
       })}
+      {paid.length > 0 && <p className="muted">دوس مطوّل على قعدة علشان تمسحها</p>}
+      <Sheets>
+        {sheet === 'delete' && of && (
+          <Confirm
+            title="تمسح القعدة دي خالص؟"
+            yes="امسح القعدة"
+            onClose={close}
+            onYes={() => update(deleteSession(of))}
+          />
+        )}
+      </Sheets>
     </>
   );
 }

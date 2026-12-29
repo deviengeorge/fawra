@@ -62,7 +62,7 @@
 </tr>
 </table>
 
-Shortcuts: long press a player or a menu item. **إيقاف** (stop) needs a long press,
+Shortcuts: long press a player, a menu item, a room, a customer or a saved check (to delete it). **إيقاف** (stop) needs a long press,
 so a stray tap never stops the clock.
 
 ## How the money is split

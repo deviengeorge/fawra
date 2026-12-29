@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
+import { useHold } from '../components/useHold';
 import { useSheet } from '../components/useSheet';
 import type { Item, Room } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -30,6 +31,7 @@ const price = { type: 'number', inputMode: 'numeric', min: 0, step: 1, required:
 
 export function Rooms() {
   const { data, update } = useStore();
+  const hold = useHold();
   const { sheet, of, open, close } = useSheet();
   const chosen = data.rooms.find((r) => r.id === of);
 
@@ -51,6 +53,7 @@ export function Rooms() {
           <motion.div
             className="card"
             key={r.id}
+            {...hold(() => open('room', { of: r.id }))}
             layout
             initial={{ y: 24 }}
             animate={{ y: 0 }}

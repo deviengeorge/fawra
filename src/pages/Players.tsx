@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
 import { Empty } from '../components/Empty';
 import { Icon } from '../components/Icon';
+import { useHold } from '../components/useHold';
 import { useSheet } from '../components/useSheet';
 import type { Player } from '../lib/types';
 import { uid } from '../lib/uid';
@@ -12,6 +13,7 @@ import { useStore } from '../store';
 
 export function Players() {
   const { data, update } = useStore();
+  const hold = useHold();
   const [name, setName] = useState('');
   const { sheet, of, open, close } = useSheet();
   const chosen = data.players.find((p) => p.id === of);
@@ -54,6 +56,7 @@ export function Players() {
             <motion.li
               className="flex items-center gap-3 rounded-row bg-deep py-2 ps-4 pe-2"
               key={p.id}
+              {...hold(() => open('edit', { of: p.id }))}
               layout
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}

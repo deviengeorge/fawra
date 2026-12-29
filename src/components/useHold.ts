@@ -14,6 +14,12 @@ export function useHold() {
   const cancel = () => clearTimeout(timer.current);
   useEffect(() => cancel, []);
 
+  // a press on a button inside a held row is that button's, not the row's
+  const inner = (e: MouseEvent) => {
+    const control = (e.target as Element).closest('button, a');
+    return !!control && control !== e.currentTarget;
+  };
+
   return (fn: () => void) => {
     const fire = () => {
       cancel();
@@ -27,7 +33,7 @@ export function useHold() {
       onPointerDown: (e: PointerEvent) => {
         cancel();
         fired.current = false;
-        if (e.button !== 0) return;
+        if (e.button !== 0 || inner(e)) return;
         from.current = { x: e.clientX, y: e.clientY };
         timer.current = setTimeout(fire, HOLD_MS);
       },
@@ -41,7 +47,7 @@ export function useHold() {
       onContextMenu: (e: MouseEvent) => {
         e.preventDefault();
         // Android sends this during a touch hold too; `fired` keeps it to once
-        if (e.button === 2 || !e.button) fire();
+        if (!inner(e) && (e.button === 2 || !e.button)) fire();
       },
       onClickCapture: (e: MouseEvent) => {
         if (!fired.current) return;
