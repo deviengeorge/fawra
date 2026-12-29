@@ -185,3 +185,9 @@ Football broadcast sounds, made with Web Audio (`src/lib/feedback.ts`): no audio
 - From the match screen: untick who is not playing, pick Single (2) or Multi (4), draw.
 - Result shows the two teams and the waiting order. Drawing alone changes nothing.
 - إغلاق closes. طبّق (small) puts the drawn players on the pitch, pending, and saves the order as the session's `queue` (data version 6). The clock starts only from the usual button.
+
+## Budget cap
+
+- Optional per زبون, per session (`budgets`, data version 7), set from their card on the check or their long-press menu.
+- From 80% of it: amber "قرب يخلص". At 100%: red, and one alarm on the live screen.
+- A warning only: the clock never stops by itself.

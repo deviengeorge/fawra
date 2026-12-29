@@ -7,6 +7,7 @@ import { playerText } from '../lib/summary';
 import type { Item, Player, Session } from '../lib/types';
 import { useStore } from '../store';
 import { Avatar } from './Avatar';
+import { BudgetForm } from './BudgetForm';
 import { Dialog } from './Dialog';
 import { Icon } from './Icon';
 
@@ -222,6 +223,7 @@ export function PlayerMenu({
           );
         })}
       </div>
+      <BudgetForm session={session} playerId={line.id} />
       <a
         className="button"
         target="_blank"

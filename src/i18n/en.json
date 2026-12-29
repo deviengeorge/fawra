@@ -222,5 +222,8 @@
   "message.orders": "Orders: {items}",
   "message.stretch": "{span}: {time} {mode} {company} = {price}",
   "message.debt": "{name}, you still owe {total} EGP",
-  "settings.language": "عربي"
+  "settings.language": "عربي",
+  "budget.label": "Budget tonight (optional)",
+  "budget.near": "Almost out",
+  "budget.over": "Over budget"
 }

@@ -1,7 +1,7 @@
 import { t } from '../i18n';
 import { Avatar } from './Avatar';
 import { motion } from 'motion/react';
-import type { BillLine } from '../lib/money';
+import { budgetLevel, type BillLine } from '../lib/money';
 import { Clock } from './Clock';
 import { Count } from './Count';
 import { Icon } from './Icon';
@@ -12,14 +12,16 @@ type Props = {
   selected: boolean;
   playing: boolean;
   shake: number;
+  budget?: number;
   change?: 'in' | 'out';
   onTap: () => void;
   holding: ReturnType<ReturnType<typeof useHold>>;
 };
 
-export function PlayerChip({ line, selected, playing, shake, change, onTap, holding }: Props) {
+export function PlayerChip({ line, selected, playing, shake, budget, change, onTap, holding }: Props) {
   // never played: just a name, so a full bench does not push orders off screen
   const idle = !selected && !change && line.singleMs + line.multiMs === 0 && line.total === 0;
+  const level = budgetLevel(line.total, budget);
   return (
     <motion.button
       key={shake}
@@ -37,6 +39,7 @@ export function PlayerChip({ line, selected, playing, shake, change, onTap, hold
           {t(`common.${change}`)}
         </span>
       )}
+      {level && <span className={`budget ${level}`}>{t(`budget.${level}`)}</span>}
       {!idle && <Clock ms={line.singleMs + line.multiMs} />}
       {!idle && (
         <small>

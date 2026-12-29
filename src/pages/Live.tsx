@@ -1,5 +1,5 @@
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Clock, useNow } from '../components/Clock';
 import { Confirm, Dialog, Sheets } from '../components/Dialog';
@@ -23,7 +23,7 @@ import { useSheet } from '../components/useSheet';
 import { useStop } from '../components/useStop';
 import { cue } from '../lib/feedback';
 import { t } from '../i18n';
-import { computeBill, modeOf } from '../lib/money';
+import { budgetLevel, computeBill, modeOf } from '../lib/money';
 import {
   addMatch,
   addOrders,
@@ -60,6 +60,17 @@ function Board({ session }: { session: Session }) {
   const { sheet, of, price, open, close } = useSheet();
   const clock = useStop(session);
   const bill = computeBill(session, now);
+  // buzz once when someone reaches their limit; those already over on arrival stay quiet
+  const over = bill.lines
+    .filter((l) => budgetLevel(l.total, session.budgets?.[l.id]) === 'over')
+    .map((l) => l.id)
+    .join();
+  const wasOver = useRef(over);
+  useEffect(() => {
+    const before = wasOver.current.split(',');
+    if (over.split(',').some((id) => id && !before.includes(id))) cue('alarm');
+    wasOver.current = over;
+  }, [over]);
   const changed = draft.length !== current.length || draft.some((id) => !current.includes(id));
   const patch = (fn: (s: Session) => Session) => updateSession(session.id, fn);
 

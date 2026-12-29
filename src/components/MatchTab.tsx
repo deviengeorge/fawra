@@ -55,6 +55,7 @@ export function MatchTab({ session, lines, draft, current, onDraft, patch }: Pro
           line={line}
           selected={draft.includes(line.id)}
           playing={current.includes(line.id)}
+          budget={session.budgets?.[line.id]}
           shake={shake.id === line.id ? shake.n : 0}
           onTap={() => tap(line.id)}
           holding={hold(() => open('player', { of: line.id }))}

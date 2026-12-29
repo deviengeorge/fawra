@@ -90,6 +90,12 @@ export type BillLine = Bill['lines'][number];
 /** True when the player has something on the check: playing time or an order. */
 export const hasCharges = (line: BillLine) => line.singleMs + line.multiMs > 0 || line.items.length > 0;
 
+/** How close a total is to what the player can spend: from 80% it is near. */
+export function budgetLevel(total: number, budget?: number) {
+  if (!budget || total < budget * 0.8) return undefined;
+  return total < budget ? ('near' as const) : ('over' as const);
+}
+
 /** Money still to collect: totals of players not marked paid. */
 export const unpaidTotal = (lines: BillLine[], paidIds: string[] = []) =>
   lines.filter((l) => !paidIds.includes(l.id)).reduce((sum, l) => sum + l.total, 0);

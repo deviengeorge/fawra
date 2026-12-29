@@ -1,7 +1,7 @@
 import type { Data } from './types';
 
 export const KEY = 'ps-room';
-export const emptyData = (): Data => ({ version: 6, players: [], rooms: [], sessions: [] });
+export const emptyData = (): Data => ({ version: 7, players: [], rooms: [], sessions: [] });
 
 type Check = (v: unknown) => boolean;
 const str: Check = (v) => typeof v === 'string';
@@ -17,6 +17,8 @@ const obj =
     typeof v === 'object' &&
     v !== null &&
     Object.entries(shape).every(([k, c]) => c((v as Record<string, unknown>)[k]));
+
+const moneyBy: Check = (v) => typeof v === 'object' && v !== null && Object.values(v).every(money);
 
 const player = obj({ id: str, name: str, phone: (v) => v === undefined || str(v) });
 const item = obj({ id: str, name: str, price: money });
@@ -39,9 +41,10 @@ const session = obj({
   paidIds: (v) => v === undefined || list(str)(v),
   matches: (v) => v === undefined || list(match)(v),
   queue: (v) => v === undefined || list(str)(v),
+  budgets: (v) => v === undefined || moneyBy(v),
 });
 const data = obj({
-  version: (v) => v === 1 || v === 2 || v === 3 || v === 4 || v === 5 || v === 6,
+  version: (v) => v === 1 || v === 2 || v === 3 || v === 4 || v === 5 || v === 6 || v === 7,
   players: list(player),
   rooms: list(room),
   sessions: list(session),
@@ -51,8 +54,8 @@ const data = obj({
 export function parseBackup(json: string): Data {
   const value: unknown = JSON.parse(json);
   if (!data(value)) throw new Error('invalid backup');
-  // v2 to v6 only added optional fields
-  return { ...(value as Data), version: 6 };
+  // v2 to v7 only added optional fields
+  return { ...(value as Data), version: 7 };
 }
 
 export function load(): Data {

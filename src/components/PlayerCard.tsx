@@ -1,11 +1,13 @@
 import { motion } from 'motion/react';
 import { t } from '../i18n';
 import type { BillLine } from '../lib/money';
+import { budgetLevel } from '../lib/money';
 import { waLink } from '../lib/share';
 import { playerText } from '../lib/summary';
 import type { Session } from '../lib/types';
 import { useStore } from '../store';
 import { Avatar } from './Avatar';
+import { BudgetForm } from './BudgetForm';
 import { Clock } from './Clock';
 import { Icon } from './Icon';
 
@@ -24,6 +26,7 @@ type Props = {
 export function PlayerCard({ session, line, index, live, onReceipt, onTogglePaid }: Props) {
   const { data } = useStore();
   const done = !!session.paidIds?.includes(line.id);
+  const level = budgetLevel(line.total, session.budgets?.[line.id]);
 
   return (
     <motion.div
@@ -44,6 +47,7 @@ export function PlayerCard({ session, line, index, live, onReceipt, onTogglePaid
                 ✓
               </span>
             )}
+            {level && <span className={`budget ${level}`}>{t(`budget.${level}`)}</span>}
             <b className="money">{t('money', { n: line.total })}</b>
             <Icon name="next" />
           </span>
@@ -60,6 +64,7 @@ export function PlayerCard({ session, line, index, live, onReceipt, onTogglePaid
           <span className="meta">
             {t('mode.single')} <Clock ms={line.singleMs} /> · {t('mode.multi')} <Clock ms={line.multiMs} />
           </span>
+          {session.status === 'open' && <BudgetForm session={session} playerId={line.id} />}
           <div className="acts mt-1">
             {line.total > 0 && (
               <a

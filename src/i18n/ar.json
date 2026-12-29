@@ -222,5 +222,8 @@
   "message.orders": "طلبات: {items}",
   "message.stretch": "من {span}: {time} {mode} {company} = {price}",
   "message.debt": "يا {name}، لسه عليك {total} ج",
-  "settings.language": "English"
+  "settings.language": "English",
+  "budget.label": "معاه كام؟ (اختياري)",
+  "budget.near": "قرب يخلص",
+  "budget.over": "عدّى اللي معاه"
 }

@@ -48,6 +48,14 @@ export const setActual =
   (actual: number | undefined): Change =>
   (s) => ({ ...s, actual });
 
+/** Zero takes the limit away. */
+export const setBudget =
+  (playerId: string, budget: number): Change =>
+  (s) => {
+    const { [playerId]: _, ...rest } = s.budgets ?? {};
+    return { ...s, budgets: budget > 0 ? { ...rest, [playerId]: budget } : rest };
+  };
+
 export const togglePaid =
   (playerId: string): Change =>
   (s) => {
