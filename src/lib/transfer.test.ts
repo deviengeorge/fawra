@@ -39,3 +39,10 @@ it('refuses junk and oversized bodies', async () => {
   expect((await ask('POST', '', 'x'.repeat(70_000))).status).toBe(413);
   expect((await ask('GET', 'bad')).status).toBe(400);
 });
+
+it('finds the id in a pasted message, and nothing in other text', async () => {
+  const { idIn } = await import('./transfer');
+  const id = '11111111-2222-3333-4444-55555555abcd';
+  expect(idIn(`take it https://fowra.vercel.app/app/?transfer=${id.toUpperCase()} now`)).toBe(id);
+  expect(idIn('https://fowra.vercel.app/app/')).toBeUndefined();
+});

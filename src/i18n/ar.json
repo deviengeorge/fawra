@@ -235,6 +235,7 @@
   "transfer.send": "انقل القعدة لموبايل تاني",
   "transfer.title": "انقل القعدة",
   "transfer.scan": "صوّر الكود بالموبايل التاني أو ابعتله اللينك. شغال 5 دقايق.",
+  "transfer.code": "كود QR",
   "transfer.share": "ابعت اللينك",
   "transfer.copied": "اللينك اتنسخ",
   "transfer.cancel": "إلغاء النقل",

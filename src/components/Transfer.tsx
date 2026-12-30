@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { renderSVG } from 'uqr';
 import { t, type Key } from '../i18n';
 import { deleteSession, receiveSession, setTransfer } from '../lib/services/data';
+import { qrSVG } from '../lib/qr';
 import { shareText } from '../lib/share';
 import { cancel, download, idIn, linkFor, take, upload, type Fail } from '../lib/transfer';
 import type { Session } from '../lib/types';
@@ -125,10 +125,11 @@ function Outgoing({ id, onEnd }: { id: string; onEnd: (result: 'sent' | 'expired
   return (
     <Dialog title={t('transfer.title')}>
       <p>{t('transfer.scan')}</p>
-      {/* cameras need dark on light; the panel stays off pure white */}
       <div
-        className="mx-auto w-56 rounded-btn bg-[#e8efe6] p-2"
-        dangerouslySetInnerHTML={{ __html: renderSVG(link, { whiteColor: '#e8efe6', blackColor: '#10261c' }) }}
+        role="img"
+        aria-label={t('transfer.code')}
+        className="mx-auto aspect-square w-full max-w-80 overflow-hidden rounded-btn [&>svg]:size-full"
+        dangerouslySetInnerHTML={{ __html: qrSVG(link) }}
       />
       <button onClick={async () => setCopied(await shareText(link))}>{t('transfer.share')}</button>
       {copied && <p role="status">{t('transfer.copied')}</p>}

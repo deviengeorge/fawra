@@ -235,6 +235,7 @@
   "transfer.send": "Move to another phone",
   "transfer.title": "Move this session",
   "transfer.scan": "Scan with the other phone or send the link. It works for 5 minutes.",
+  "transfer.code": "QR code",
   "transfer.share": "Send the link",
   "transfer.copied": "Link copied",
   "transfer.cancel": "Cancel the move",
