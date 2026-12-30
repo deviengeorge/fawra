@@ -198,3 +198,11 @@ Football broadcast sounds, made with Web Audio (`src/lib/feedback.ts`): no audio
 - With a payer, everyone not ticked owes them; no ticks needed. Sessions without one work as before.
 - السجل nets the two directions between each pair across nights.
 - The debt message names the payer and leaves out the saved transfer number, which may not be theirs.
+
+## Moving a session to another phone
+
+- Settings holds the phone owner's name; a session remembers who started it.
+- The sender uploads the session and shows a QR and link, valid for 5 minutes. The dialog blocks, so the session cannot change meanwhile.
+- The receiver previews, then takes it. Only the first taker wins. It cannot be taken while another session is open there.
+- Once taken, the sender's copy is removed. Cancel or expiry keeps it.
+- On iPhone a scanned link opens Safari, not the installed app: Home has "receive by link" to paste it.
