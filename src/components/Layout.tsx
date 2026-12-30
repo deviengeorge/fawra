@@ -3,6 +3,7 @@ import { MotionConfig, motion } from 'motion/react';
 import { useLayoutEffect } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router';
 import { Icon } from './Icon';
+import { Transfers } from './Transfer';
 import { Check } from '../pages/Check';
 import { History } from '../pages/History';
 import { Home } from '../pages/Home';
@@ -40,6 +41,7 @@ export function Layout() {
           <Route path="*" element={<Home />} />
         </Routes>
       </motion.main>
+      <Transfers />
       <nav>
         {NAV.map(([to, icon, label]) => (
           <NavLink key={to} to={to} end>

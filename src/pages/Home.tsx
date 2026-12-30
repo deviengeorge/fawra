@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { Clock, useNow } from '../components/Clock';
+import { Sheets } from '../components/Dialog';
 import { Icon } from '../components/Icon';
+import { PasteDialog } from '../components/Transfer';
 import { useHold } from '../components/useHold';
 import { t } from '../i18n';
 import { debts } from '../lib/debts';
@@ -19,6 +21,7 @@ export function Home() {
   const navigate = useNavigate();
   const hold = useHold();
   const [muted, showMuted] = useState(isMuted);
+  const [pasting, setPasting] = useState(false);
   const toggleSound = () => {
     setMuted(!muted);
     showMuted(!muted);
@@ -29,7 +32,7 @@ export function Home() {
   const owed = debts(data.sessions).reduce((sum, d) => sum + d.total, 0);
 
   const start = (room: Room) => {
-    update(addSession(newSession(room, Date.now())));
+    update(addSession(newSession(room, Date.now(), data.myName)));
     navigate('/session');
   };
 
@@ -60,6 +63,9 @@ export function Home() {
               {t('home.firstRoom')} <Icon name="next" />
             </Link>
           )}
+          <button className="ghost" onClick={() => setPasting(true)}>
+            {t('transfer.paste')}
+          </button>
           <div className="carousel">
             {data.rooms.map((room) => (
               <button
@@ -96,6 +102,7 @@ export function Home() {
           {t('home.backupHint')} <Icon name="next" />
         </Link>
       )}
+      <Sheets>{pasting && <PasteDialog onClose={() => setPasting(false)} />}</Sheets>
       {stats && (
         <div className="tiles mt-2">
           <Link className="card" to="/history">

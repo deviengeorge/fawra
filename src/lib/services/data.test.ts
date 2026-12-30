@@ -8,6 +8,7 @@ import {
   deleteRoom,
   deleteSession,
   newSession,
+  receiveSession,
   saveRoom,
   setPayTo,
   updatePlayer,
@@ -46,4 +47,17 @@ it('saveRoom adds a new room and replaces a known one', () => {
 it('setPayTo trims, and blank removes it', () => {
   expect(setPayTo(' 010 ')(emptyData()).payTo).toBe('010');
   expect(setPayTo('  ')(emptyData()).payTo).toBeUndefined();
+});
+
+it('takes in a session with only the friends this phone does not know', () => {
+  const session = {
+    ...newSession(room, 0, 'Sara'),
+    players: [
+      { id: 'x', name: 'Ali' },
+      { id: 'y', name: 'Omar' },
+    ],
+  };
+  const next = receiveSession(session)({ ...emptyData(), players: [{ id: 'mine', name: 'Ali' }] });
+  expect(next.players.map((p) => p.id)).toEqual(['mine', 'y']);
+  expect(next.sessions).toEqual([session]);
 });

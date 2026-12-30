@@ -8,13 +8,14 @@ import { shareFile } from '../lib/share';
 import { emptyData, parseBackup } from '../lib/storage';
 import { BACKUP_KEY } from '../lib/stats';
 import type { Data } from '../lib/types';
-import { setPayTo } from '../lib/services/data';
+import { setMyName, setPayTo } from '../lib/services/data';
 import { useStore } from '../store';
 
 export function Settings() {
   const { data, update } = useStore();
   const [muted, showMuted] = useState(isMuted);
   const [payTo, setTyped] = useState(data.payTo ?? '');
+  const [myName, setName] = useState(data.myName ?? '');
   const [incoming, setIncoming] = useState<Data | null>(null);
   const { sheet, open, close } = useSheet();
   const [message, setMessage] = useState('');
@@ -49,6 +50,7 @@ export function Settings() {
     localStorage.removeItem(BACKUP_KEY);
     localStorage.removeItem('ps-room-broken'); // the copy kept when the data would not load
     setTyped('');
+    setName('');
     close();
     setMessage(t('settings.erased'));
   };
@@ -67,6 +69,21 @@ export function Settings() {
       <button className="ghost" lang={lang === 'ar' ? 'en' : 'ar'} onClick={switchLanguage}>
         {t('settings.language')}
       </button>
+
+      <h2>{t('settings.you')}</h2>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          update(setMyName(myName));
+          setMessage(t('settings.nameSaved'));
+        }}
+      >
+        <label>
+          {t('settings.myName')}
+          <input value={myName} onChange={(e) => setName(e.target.value)} />
+        </label>
+        <button>{t('common.save')}</button>
+      </form>
 
       <h2>{t('settings.transfer')}</h2>
       <form
@@ -113,6 +130,7 @@ export function Settings() {
             onYes={() => {
               update(() => incoming);
               setTyped(incoming.payTo ?? '');
+              setName(incoming.myName ?? '');
               backedUp();
               setMessage(t('settings.restored'));
             }}

@@ -59,6 +59,7 @@ export function Check() {
           <h1>{t(live ? 'check.live' : 'check.final')}</h1>
           <span className="badge">
             {session.room.name} · {date(session.createdAt)}
+            {session.startedBy && ` · ${t('transfer.startedBy', { name: session.startedBy })}`}
           </span>
         </div>
         <div className="time">

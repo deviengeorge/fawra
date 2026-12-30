@@ -23,13 +23,19 @@ export type Session = {
   payerId?: string;
   /** What a player said they can spend tonight, by player id. */
   budgets?: Record<string, number>;
+  /** Name of whoever started it, kept when it moves to another phone. */
+  startedBy?: string;
+  /** Id of the link waiting for another phone to take it. */
+  transfer?: string;
 };
 export type Data = {
-  version: 7;
+  version: 8;
   players: Player[];
   rooms: Room[];
   sessions: Session[];
   /** InstaPay address or wallet number people send their share to. */
   payTo?: string;
+  /** The owner of this phone. */
+  myName?: string;
 };
 export type Mode = 'single' | 'multi';

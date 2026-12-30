@@ -5,7 +5,7 @@ import { uid } from '../uid';
 type Change = (d: Data) => Data;
 
 /** Copies the room: later price or menu edits never change this session. */
-export const newSession = (room: Room, now: number): Session => ({
+export const newSession = (room: Room, now: number, startedBy?: string): Session => ({
   id: uid(),
   room: structuredClone(room),
   players: [],
@@ -13,6 +13,7 @@ export const newSession = (room: Room, now: number): Session => ({
   orders: [],
   status: 'open',
   createdAt: now,
+  startedBy,
 });
 
 export const addSession =
@@ -51,6 +52,23 @@ export const saveRoom =
       ? d.rooms.map((r) => (r.id === room.id ? room : r))
       : [...d.rooms, room],
   });
+
+export const setMyName =
+  (myName: string): Change =>
+  (d) => ({ ...d, myName: myName.trim() || undefined });
+
+/** Marks the session as waiting on a link, or takes the mark away. */
+export const setTransfer =
+  (id: string, transfer: string | undefined): Change =>
+  (d) => ({ ...d, sessions: d.sessions.map((s) => (s.id === id ? { ...s, transfer } : s)) });
+
+/** Takes in a session from another phone, with the friends this phone does not know yet. */
+export const receiveSession =
+  (session: Session): Change =>
+  (d) => {
+    const unknown = session.players.filter((p) => !d.players.some((x) => x.id === p.id || x.name === p.name));
+    return { ...d, players: [...d.players, ...unknown], sessions: [...d.sessions, session] };
+  };
 
 export const deleteRoom =
   (id: string): Change =>

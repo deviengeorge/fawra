@@ -1,7 +1,7 @@
-import type { Data } from './types';
+import type { Data, Session } from './types';
 
 export const KEY = 'ps-room';
-export const emptyData = (): Data => ({ version: 7, players: [], rooms: [], sessions: [] });
+export const emptyData = (): Data => ({ version: 8, players: [], rooms: [], sessions: [] });
 
 type Check = (v: unknown) => boolean;
 const str: Check = (v) => typeof v === 'string';
@@ -43,20 +43,29 @@ const session = obj({
   queue: (v) => v === undefined || list(str)(v),
   payerId: (v) => v === undefined || str(v),
   budgets: (v) => v === undefined || moneyBy(v),
+  startedBy: (v) => v === undefined || str(v),
+  transfer: (v) => v === undefined || str(v),
 });
 const data = obj({
-  version: (v) => v === 1 || v === 2 || v === 3 || v === 4 || v === 5 || v === 6 || v === 7,
+  version: (v) => v === 1 || v === 2 || v === 3 || v === 4 || v === 5 || v === 6 || v === 7 || v === 8,
   players: list(player),
   rooms: list(room),
   sessions: list(session),
   payTo: (v) => v === undefined || str(v),
+  myName: (v) => v === undefined || str(v),
 });
+
+/** A session received from another phone. */
+export function parseSession(value: unknown): Session {
+  if (!session(value)) throw new Error('invalid session');
+  return value as Session;
+}
 
 export function parseBackup(json: string): Data {
   const value: unknown = JSON.parse(json);
   if (!data(value)) throw new Error('invalid backup');
-  // v2 to v7 only added optional fields
-  return { ...(value as Data), version: 7 };
+  // v2 to v8 only added optional fields
+  return { ...(value as Data), version: 8 };
 }
 
 export function load(): Data {

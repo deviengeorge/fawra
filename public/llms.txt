@@ -1,6 +1,6 @@
 # فورة (Fowra)
 
-> Free web app, Egyptian Arabic or English, that splits a PlayStation room bill among friends by each person's actual playing time, plus their own orders. Works offline, no account, data stays on the phone. Not affiliated with Sony.
+> Free web app, Egyptian Arabic or English, that splits a PlayStation room bill among friends by each person's actual playing time, plus their own orders. Works offline, no account, data stays on the phone (moving a session to another phone uses the server for 5 minutes). Not affiliated with Sony.
 
 - Site: https://fowra.vercel.app/
 - App: https://fowra.vercel.app/app/
@@ -49,7 +49,7 @@
 أيوه، بعد ما تفتحه أول مرة بيشتغل من غير إنترنت، وتقدر تضيفه على الشاشة الرئيسية زي أي تطبيق.
 
 ### بياناتنا بتروح فين؟
-بتفضل على موبايلك بس. مفيش سيرفر ولا حساب. وتقدر تعمل نسخة احتياطية في ملف.
+بتفضل على موبايلك، ومن غير حساب. لو نقلت قعدة لموبايل تاني بتتشال مؤقتًا على السيرفر 5 دقايق وتتمسح. وتقدر تعمل نسخة احتياطية في ملف.
 
 ### ينفع أستخدمه على الكمبيوتر أو التابلت؟
 أيوه، بيشتغل في أي متصفح حديث على الموبايل والتابلت والكمبيوتر، وتقدر تثبته كتطبيق.

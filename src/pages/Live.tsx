@@ -15,6 +15,7 @@ import {
   type StaffAlertInfo,
 } from '../components/LiveSheets';
 import { MatchForm } from '../components/Matches';
+import { SendButton } from '../components/Transfer';
 import { ActionBar } from '../components/ActionBar';
 import { MatchTab } from '../components/MatchTab';
 import { OrdersTab } from '../components/OrdersTab';
@@ -145,6 +146,8 @@ function Board({ session }: { session: Session }) {
         </div>
       </header>
 
+      {session.startedBy && <p className="muted">{t('transfer.startedBy', { name: session.startedBy })}</p>}
+
       {forgotten(session.periods, now) && (
         <p className="error" role="alert">
           {t('live.forgot')}
@@ -203,6 +206,7 @@ function Board({ session }: { session: Session }) {
       )}
       <div className="stack mt-6">
         {!(current.length > 0 && !changed) && <button onClick={toCheck}>{t('actions.check')}</button>}
+        <SendButton session={session} />
         <button className="ghost danger" onClick={() => open('discard')}>
           {t('session.discard')}
         </button>
